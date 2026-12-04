@@ -15,6 +15,9 @@ state={
 		add_core_of = ANG
 		add_core_of = UNI
 
+		UNI = {
+			set_province_controller = 13406
+		}
 	}
 
 	provinces={

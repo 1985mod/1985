@@ -1,0 +1,97 @@
+﻿air_wings = {
+	1080 = { 
+		small_plane_airframe_1 = {
+			owner = "USA" 
+			amount = 300
+			version_name = "F-4 Phantom II"
+		}
+		small_plane_airframe_2 = {
+			owner = "USA" 
+			amount = 50
+			version_name = "F-15 Eagle"
+		}
+	}
+
+	1077 = { 
+		small_plane_airframe_1 = {
+			owner = "USA" 
+			amount = 250
+			version_name = "F-4 Phantom II"
+		}
+	}
+
+	378 = { 
+		small_plane_airframe_2 = {
+			owner = "USA" 
+			amount = 150
+			version_name = "F-16 Falcon"
+		}
+	}
+
+	366 = { 
+		medium_plane_airframe_1 = {
+			owner = "USA" 
+			amount = 200
+			version_name = "F-111 Aardvark"
+		}
+		small_plane_cas_airframe_2 = {
+			owner = "USA" 
+			amount = 80
+			version_name = "A-10 Thunderbolt II"
+		}
+	}
+
+	371 = { 
+		large_plane_airframe_0 = {
+			owner = "USA" 
+			amount = 120
+			version_name = "B-52 Stratofortress"
+		}
+	}
+
+	629 = {
+		small_plane_airframe_1 = {
+			owner = "USA" 
+			amount = 24
+			version_name = "F-4 Phantom II"
+		}
+	}
+}
+
+	#########################
+	## STARTING PRODUCTION ##
+	#########################
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = small_plane_airframe_2
+			creator = "USA" 
+			version_name = "F-16 Falcon"
+		}
+		requested_factories = 15
+		progress = 0.40
+		efficiency = 30
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = small_plane_airframe_2
+			creator = "USA" 
+			version_name = "F-15 Eagle"
+		}
+		requested_factories = 12
+		progress = 0.25
+		efficiency = 20
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = small_plane_cas_airframe_2
+			creator = "USA" 
+			version_name = "A-10 Thunderbolt II"
+		}
+		requested_factories = 13
+		progress = 0.30
+		efficiency = 35
+	}
+}

@@ -4,7 +4,7 @@
     country = {
         factor = 0
         modifier = {
-            add = 2
+            add = 1
             tag = SOV
         }
     }
@@ -443,6 +443,42 @@
                     is_core_of = LIT
                 }
                 add_core_of = SOV
+            }
+            if = {
+                limit = {
+                    country_exists = LIT
+                    LIT = {
+                        has_government = communism
+                    }
+                }
+                annex_country = {
+                    target = LIT
+                    transfer_troops = yes
+                }
+            }
+            if = {
+                limit = {
+                    country_exists = LAT
+                    LAT = {
+                        has_government = communism
+                    }
+                }
+                annex_country = {
+                    target = LAT
+                    transfer_troops = yes
+                }
+            }
+            if = {
+                limit = {
+                   country_exists = EST
+                    EST = {
+                        has_government = communism
+                    }
+                }
+                annex_country = {
+                    target = EST
+                    transfer_troops = yes
+                }
             }
         }
     }

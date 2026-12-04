@@ -30,7 +30,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 2
 		}
-		location = 13373
+		location = 2126
 		division_template = "Infantry brigade"
 		start_equipment_factor = 0.4
 
@@ -52,7 +52,7 @@ units = {
 		}
 		location = 8248
 		division_template = "Infantry brigade"
-		start_equipment_factor = 0.1
+		start_equipment_factor = 0.2
 
 	}
 	division = {
@@ -62,7 +62,7 @@ units = {
 		}
 		location = 2115
 		division_template = "Infantry brigade"
-		start_equipment_factor = 0.2
+		start_equipment_factor = 0.4
 
 	}
 	division = {
@@ -72,7 +72,7 @@ units = {
 		}
 		location = 13371
 		division_template = "Infantry brigade"
-		start_equipment_factor = 0.5
+		start_equipment_factor = 0.7
 
 	}
 	division = {
@@ -80,9 +80,9 @@ units = {
 			is_name_ordered = yes
 			name_order = 7
 		}
-		location = 8054
+		location = 13400
 		division_template = "Infantry brigade"
-		start_equipment_factor = 0.4
+		start_equipment_factor = 0.5
 
 	}
 	division = {
@@ -92,7 +92,7 @@ units = {
 		}
 		location = 12391
 		division_template = "Infantry brigade"
-		start_equipment_factor = 0.2
+		start_equipment_factor = 0.4
 
 	}
 	
@@ -101,9 +101,9 @@ units = {
 			is_name_ordered = yes
 			name_order = 9
 		}
-		location = 13406
+		location = 13405
 		division_template = "Infantry brigade"
-		start_equipment_factor = 0.2
+		start_equipment_factor = 0.3
 
 	}	
 	division = {
@@ -144,7 +144,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 13
 		}
-		location = 13406
+		location = 13408
 		division_template = "Infantry brigade"
 		start_equipment_factor = 0.7
 
@@ -166,7 +166,7 @@ units = {
 			is_name_ordered = yes
 			name_order = 15
 		}
-		location = 12958
+		location = 13403
 		division_template = "Infantry brigade"
 		start_equipment_factor = 0.6
 

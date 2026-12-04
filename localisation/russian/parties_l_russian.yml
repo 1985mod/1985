@@ -1,4 +1,5 @@
 ﻿l_russian:
+
   communism: "Социализм"
   communism_noun: "Социализм"
   communism_desc: "Социалистическое государство"
@@ -1017,14 +1018,6 @@
   RUS_neutrality_party_long: "Либерально-демократическая партия России"
   RUS_fascism_party: "НПФ «Память»"
   RUS_fascism_party_long: "Национально-патриотический фронт «Память»"
-  peoples_deputies_desc: "Народные депутаты России"
-  peoples_deputies_desc_2: "Съезд народных депутатов Российской Федерации - высший орган государственной власти РСФСР (Российской Федерации)"
-  peoples_deputies_member_text: "[GetPeoplesDeputiesPartyName]"
-  block_russian_unity_text: "- Блок §RРоссийское единство§!"
-  block_creative_forces_text: "- Блок §OСозидательные силы§!"
-  outside_the_blocks_text: "- §YВне блоков§!"
-  block_democratic_union_text: "- Блок §GДемократический центр§!"
-  block_reform_coalition_text: "- Блок §CКоалиция реформ§!"
   
   ACE_communism_party: "§RЗапрещено§!"
   ACE_communism_party_long: "§RЗапрещено§!"
@@ -1081,7 +1074,7 @@
   
   POL_polish_socialist_party: "Польская социалистическая партия"
   POL_pps: "ППС"
-  POL_social_democracy of_the_republic_of_poland: "Социал-демократия Республики Польша"
+  POL_social_democracy_of_the_republic_of_poland: "Социал-демократия Республики Польша"
   POL_sdrp: "ПЗРП"
   POL_independent_self_governing_trade_union_solidarity: "Независимый самоуправляемый профсоюз «Солидарность»"
   POL_solidarity: "Солидарность"

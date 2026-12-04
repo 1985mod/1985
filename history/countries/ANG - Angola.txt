@@ -3,15 +3,27 @@
 oob = "ANG_1985"
 
 set_technology = {
-	infantry_weapons = 1
+	infantry_1960_weapon = 1
+	infantry_1970_weapon = 1
+	light_machine_guns = 1
 	anti_tank_grenade_launcher = 1
-	tech_support = 1		
-	tech_engineers = 1
-	tech_military_police = 1
+	upgraded_grenade_launcher = 1
 	tech_trucks = 1
 	motorised_infantry = 1
-	armored_car1 = 1
 	mechanised_infantry = 1
+	armored_car1 = 1
+	artillery1 = 1
+	rocket_artillery = 1
+	antiair1 = 1
+	transistor_computers = 1
+	integrated_systems = 1
+	pulse_radars = 1
+	standardization_and_assembly_lines = 1
+	cnc_machines = 1
+	precast_reinforced_concrete = 1
+	heavy_construction_equipment = 1
+	quarrying = 1
+	fuel_storage_system = 1
 }
 
 recruit_character = ANG_Jose_Eduardo_dos_Santos
@@ -20,24 +32,54 @@ set_convoys = 5
 
 if = {
 	limit = {
-		NOT = { has_dlc = "No Step Back" }
-	}
-	set_technology = {
-		basic_light_tank = 1
-		main_battle_tank = 1
-	}
-}
-
-if = {
-	limit = {
 		has_dlc = "No Step Back"
 	}
 	set_technology = {
 		gwtank_chassis = 1
-		basic_light_tank_chassis = 1
-		main_battle_tank_chassis = 1
+		rifled_gun_of_medium_tank = 1
+		armor_tech_1 = 1
+		engine_tech_1 = 1
+	}
+
+	create_equipment_variant = {
+		name = "T-54B"
+		type = modern_tank_chassis_1
+		modules = {
+			main_armament_slot = tank_basic_medium_gun
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_armor_steel_1960
+			engine_type_slot = tank_engine_basic_gasoline
+			special_type_slot_1 = additional_machine_guns
+			special_type_slot_2 = empty
+		}
+		upgrades = {
+			tank_nsb_armor_upgrade = 1
+			tank_nsb_engine_upgrade = 1
+		}
+		icon = "GFX_SOV_medium_tank_1_medium"
+	}
+
+	create_equipment_variant = {
+		name = "T-55"
+		type = modern_tank_chassis_1
+		modules = {
+			main_armament_slot = tank_basic_medium_gun
+			turret_type_slot = tank_medium_three_man_tank_turret
+			suspension_type_slot = tank_torsion_bar_suspension
+			armor_type_slot = tank_armor_steel_1960
+			engine_type_slot = tank_engine_basic_gasoline
+			special_type_slot_1 = additional_machine_guns
+			special_type_slot_2 = smoke_launchers
+		}
+		upgrades = {
+			tank_nsb_armor_upgrade = 2
+			tank_nsb_engine_upgrade = 2
+		}
+		icon = "GFX_SOV_medium_tank_2_medium"
 	}
 }
+
 
 set_politics = {
 	ruling_party = communism

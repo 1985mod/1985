@@ -67,7 +67,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_engine
 
 		add_stats = {
-			build_cost_ic = 1.0
+			build_cost_ic = 1
 			fuel_consumption = 3.0
 			reliability = -0.10
 		}
@@ -82,7 +82,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_engine
 
 		add_stats = {
-			build_cost_ic = 2.0
+			build_cost_ic = 2
 			fuel_consumption = 4.5
 			reliability = -0.20
 			maximum_speed = 0.3
@@ -98,7 +98,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_engine
 
 		add_stats = {
-			build_cost_ic = 1.0
+			build_cost_ic = 1
 			fuel_consumption = 1.0
 			reliability = 0.40
 		}
@@ -111,7 +111,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_engine
 
 		add_stats = {
-			build_cost_ic = 3.0
+			build_cost_ic = 2.5
 			fuel_consumption = 2.5
 			reliability = 0.15
 			maximum_speed = 0.1
@@ -127,7 +127,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_engine
 
 		add_stats = {
-			build_cost_ic = 1.5
+			build_cost_ic = 1.2
 			fuel_consumption = 2
 			reliability = 0.15
 		}
@@ -142,7 +142,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_engine
 
 		add_stats = {
-			build_cost_ic = 2
+			build_cost_ic = 1.5
 			fuel_consumption = 1.5
 			reliability = 0.25
 		}
@@ -157,7 +157,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_engine
 
 		add_stats = {
-			build_cost_ic = 2.5
+			build_cost_ic = 2.7
 			fuel_consumption = 2
 			reliability = 0.30
 			maximum_speed = 0.2
@@ -173,7 +173,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_engine
 
 		add_stats = {
-			build_cost_ic = 4
+			build_cost_ic = 3.5
 			fuel_consumption = 4
 			reliability = -0.1
 			maximum_speed = 0.3
@@ -189,7 +189,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_engine
 
 		add_stats = {
-			build_cost_ic = 5
+			build_cost_ic = 4
 			fuel_consumption = 2.5
 			reliability = 0.35
 			maximum_speed = 0.4
@@ -230,7 +230,7 @@ equipment_modules = {
 		category = tank_armor_type
 		sfx = sfx_ui_sd_module_armor
 		add_stats = {
-			build_cost_ic = 4.5
+			build_cost_ic = 3
 			armor_value = 50
 			defense = 12
 			hardness = 0.90
@@ -242,11 +242,11 @@ equipment_modules = {
 		category = tank_armor_type
 		sfx = sfx_ui_sd_module_armor
 		add_stats = {
-			build_cost_ic = 7.0
+			build_cost_ic = 6
 			armor_value = 75
 			defense = 20
 			hardness = 0.95
-			reliability = -0.05 # Блоки могут отлетать при движении по бездорожью
+			reliability = -0.05
 		}
 	}
 
@@ -255,7 +255,7 @@ equipment_modules = {
 		category = tank_armor_type
 		sfx = sfx_ui_sd_module_armor
 		add_stats = {
-			build_cost_ic = 10.0
+			build_cost_ic = 8
 			armor_value = 110
 			defense = 30
 			hardness = 0.98
@@ -756,7 +756,7 @@ equipment_modules = {
 			soft_attack = 10
 			hard_attack = 8
 			ap_attack = 25
-			build_cost_ic = 2.0
+			build_cost_ic = 2
 		}
 		dismantle_cost_ic = 1.0
 		xp_cost = 1
@@ -771,7 +771,7 @@ equipment_modules = {
 			soft_attack = 25
 			hard_attack = 10
 			ap_attack = 15
-			build_cost_ic = 4.0
+			build_cost_ic = 4
 			maximum_speed = -0.15
 		}
 		dismantle_cost_ic = 2.0
@@ -787,7 +787,7 @@ equipment_modules = {
 			soft_attack = 16
 			hard_attack = 8
 			ap_attack = 35
-			build_cost_ic = 2.0
+			build_cost_ic = 1.5
 			maximum_speed = -0.1
 			reliability = -0.05
 		}
@@ -803,9 +803,9 @@ equipment_modules = {
 		parent = tank_autocannon_30mm_1970
 		add_stats = {
 			soft_attack = 22
-			hard_attack = 25 # Высокий урон за счет ПТРК
+			hard_attack = 25
 			ap_attack = 60
-			build_cost_ic = 3.5
+			build_cost_ic = 3
 			maximum_speed = -0.15
 			reliability = -0.1
 		}
@@ -822,8 +822,8 @@ equipment_modules = {
 			soft_attack = 25
 			hard_attack = 30
 			ap_attack = 80
-			build_cost_ic = 6.0
-			reliability = -0.1 # Советские пушки были капризными
+			build_cost_ic = 4.5
+			reliability = -0.1
 		}
 		dismantle_cost_ic = 3
 		xp_cost = 2
@@ -838,8 +838,8 @@ equipment_modules = {
 			soft_attack = 22
 			hard_attack = 32
 			ap_attack = 85
-			build_cost_ic = 7.0
-			reliability = 0.05 # Немецкое качество
+			build_cost_ic = 6
+			reliability = 0.05
 		}
 		dismantle_cost_ic = 3
 		xp_cost = 2
@@ -853,9 +853,9 @@ equipment_modules = {
 		parent = tank_gun_125mm_1970
 		add_stats = {
 			soft_attack = 30
-			hard_attack = 48 # Огромный урон за счет ракет
+			hard_attack = 48
 			ap_attack = 115
-			build_cost_ic = 9.0
+			build_cost_ic = 8
 			reliability = -0.15
 		}
 		dismantle_cost_ic = 3
@@ -872,7 +872,7 @@ equipment_modules = {
 			soft_attack = 26
 			hard_attack = 45
 			ap_attack = 120
-			build_cost_ic = 9.5
+			build_cost_ic = 8.3
 			reliability = 0.0
 		}
 		dismantle_cost_ic = 4
@@ -889,7 +889,7 @@ equipment_modules = {
 			soft_attack = 35
 			hard_attack = 60
 			ap_attack = 145
-			build_cost_ic = 12.0
+			build_cost_ic = 10
 			reliability = -0.05
 		}
 		dismantle_cost_ic = 4
@@ -905,7 +905,7 @@ equipment_modules = {
 			soft_attack = 55
 			hard_attack = 20
 			ap_attack = 60
-			build_cost_ic = 11.0
+			build_cost_ic = 11
 			maximum_speed = -0.25
 		}
 		dismantle_cost_ic = 4
@@ -922,7 +922,7 @@ equipment_modules = {
 			soft_attack = 75
 			hard_attack = 30
 			ap_attack = 90
-			build_cost_ic = 14.0
+			build_cost_ic = 13
 			maximum_speed = -0.2
 		}
 		dismantle_cost_ic = 5
@@ -1196,7 +1196,7 @@ equipment_modules = {
 		}
 		xp_cost = 1
 		multiply_stats = {
-			breakthrough = 0.1
+			breakthrough = 0.03
 		}	
 	}
 	

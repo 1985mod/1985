@@ -3,12 +3,12 @@
 oob = "GEN_1985"
 
 set_technology = {
-	infantry_weapons = 1
+	infantry_1960_weapon = 1
 	tech_support = 1		
 	tech_engineers = 1
 	tech_trucks = 1
-	gw_artillery = 1
-	interwar_antiair = 1
+	artillery1 = 1
+	antiair1 = 1
 }
 
 recruit_character = COL_belisario_betancourt

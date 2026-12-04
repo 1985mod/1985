@@ -11,12 +11,12 @@ declare_war_on = {
 }
 
 set_technology = {
-	infantry_weapons = 1
-	infantry_weapons1 = 1
+	infantry_1960_weapon = 1
+	infantry_1970_weapon = 1
 	tech_mountaineers = 1
 	tech_trucks = 1
-	gw_artillery = 1
-	interwar_antiair = 1
+	artillery1 = 1
+	antiair1 = 1
 }
 set_politics = {
 	ruling_party = conservatism

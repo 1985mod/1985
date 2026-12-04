@@ -359,7 +359,7 @@ technologies = {
 		start_year = 1975
 		folder = {
 			name = artillery_folder
-			position = { x = 5 y = 2 }
+			position = { x = 6 y = 4 }
 		}
 		categories = {
 			artillery
@@ -389,7 +389,7 @@ technologies = {
 		start_year = 1980
 		folder = {
 			name = artillery_folder
-			position = { x = 5 y = 4 }
+			position = { x = 6 y = 6 }
 		}
 		categories = {
 			artillery
@@ -419,7 +419,7 @@ technologies = {
 		start_year = 1990
 		folder = {
 			name = artillery_folder
-			position = { x = 5 y = 6 }
+			position = { x = 6 y = 8 }
 		}
 		categories = {
 			artillery
@@ -444,7 +444,7 @@ technologies = {
 		start_year = 1990
 		folder = {
 			name = artillery_folder
-			position = { x = 5 y = 8 }
+			position = { x = 6 y = 10 }
 		}
 		categories = {
 			artillery

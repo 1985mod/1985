@@ -2213,7 +2213,7 @@ country_event = {
 			limit = {
 				has_idea = SOV_economic_stagnation
 			}
-			remove_idea = SOV_economic_stagnation
+			remove_ideas = SOV_economic_stagnation
 		}
     }
 }

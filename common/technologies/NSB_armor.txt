@@ -31,6 +31,7 @@ technologies = {
 			modern_tank_aa_chassis_1
 		}
 		enable_equipment_modules = {
+			tank_armor_steel_1960
 			tank_engine_basic_gasoline
 			tank_engine_powerful_gasoline
 			tank_basic_small_gun
@@ -63,6 +64,7 @@ technologies = {
 			light_armor
 			medium_armor
 			heavy_armor
+			modern_armor
 		}
 		on_research_complete_limit = {
 			NOT = {	has_template_containing_unit = light_armor }
@@ -210,16 +212,9 @@ technologies = {
 			modifier = {
 				factor = 2
 				is_major = yes
-				NOT = {
-					AND = {
-						tag = JAP
-						num_of_military_factories < 50
-					}
-				}
 			}
 			modifier = {
 				is_major = yes
-				not = { tag = JAP }
 				has_war = yes
 				factor = 10 #you are embarassing yourself
 			}
@@ -350,9 +345,6 @@ technologies = {
 
 		enable_equipments = {
 			modern_tank_chassis_2
-		}
-		enable_subunits = {
-			modern_armor
 		}
 
 		path = {

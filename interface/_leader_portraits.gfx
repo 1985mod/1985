@@ -1369,4 +1369,11 @@ spriteTypes = {
 		name = "GFX_Portrait_torez_kulumbegov"
 		texturefile = "gfx/leaders/SOO/Portrait_torez_kulumbegov.dds"
 	}
+
+	### ESH ###
+
+	SpriteType = {
+		name = "GFX_Portrait_mohamed_abdelaziz"
+		texturefile = "gfx/leaders/ESH/Portrait_mohamed_abdelaziz.dds"
+	}
 }

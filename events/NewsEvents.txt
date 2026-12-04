@@ -167,7 +167,7 @@ news_event = {
 	}
 
 	option = {
-		name = news.7.a
+		name = news.6.a
 	}
 }
 

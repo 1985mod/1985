@@ -254,6 +254,10 @@ economy_category = {
 		allowed = { always = yes }
 
 		visible = { is_ai = yes }
+
+		available = {
+			check_variable = { current_debt > 1 }
+		}
 		
 		custom_cost_trigger = {
 			check_variable = { var = treasury value = 1 compare = greater_than }
@@ -284,6 +288,10 @@ economy_category = {
 		allowed = { always = yes }
 
 		visible = { is_ai = yes }
+
+		available = {
+			check_variable = { current_debt > 1 }
+		}
 		
 		custom_cost_trigger = {
 			check_variable = { var = treasury value = 10 compare = greater_than }
@@ -314,6 +322,10 @@ economy_category = {
 		allowed = { always = yes }
 
 		visible = { is_ai = yes }
+
+		available = {
+			check_variable = { current_debt > 1 }
+		}
 		
 		custom_cost_trigger = {
 			check_variable = { var = treasury value = 100 compare = greater_than }

@@ -32,8 +32,8 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
-		start_year = 1975
+		research_cost = 1.8
+		start_year = 1960
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = -1 }
@@ -59,8 +59,8 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
-		start_year = 1975
+		research_cost = 2.1
+		start_year = 1970
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1975 }
@@ -123,8 +123,8 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
-		start_year = 1980
+		research_cost = 1.9
+		start_year = 1075
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = @1978 }
@@ -234,7 +234,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 2
+		research_cost = 2.3
 		start_year = 1990
 		folder = {
 			name = infantry_folder
@@ -247,12 +247,6 @@ technologies = {
 
 		ai_will_do = {
 			base = 1
-
-
-			modifier = {
-				tag = GER
-				factor = 2.5
-			}
 
 			modifier = {
 				factor = 2
@@ -295,8 +289,8 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
-		start_year = 2000
+		research_cost = 1.8
+		start_year = 1995
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = 11 }
@@ -337,7 +331,7 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 2
+		research_cost = 2.6
 		start_year = 2000
 		folder = {
 			name = infantry_folder
@@ -379,7 +373,7 @@ technologies = {
 			infantry_equipment_5
 		}
 
-		research_cost = 2
+		research_cost = 3.2
 		start_year = 2010
 		folder = {
 			name = infantry_folder
@@ -460,7 +454,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1978
+		start_year = 1970
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = 2 }
@@ -508,7 +502,7 @@ technologies = {
 		}
 
 		research_cost = 1.5
-		start_year = 1987
+		start_year = 1975
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = 4 }
@@ -576,8 +570,8 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
-		start_year = 1987
+		research_cost = 2.2
+		start_year = 1990
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = 9 }
@@ -603,8 +597,8 @@ technologies = {
 			research_cost_coeff = 1
 		}
 
-		research_cost = 1.5
-		start_year = 1990
+		research_cost = 2.5
+		start_year = 2000
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = 13 }
@@ -625,8 +619,8 @@ technologies = {
 			anti_tank_grenade_launcher_equipment_4
 		}
 
-		research_cost = 1.5
-		start_year = 1990
+		research_cost = 3
+		start_year = 2010
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = 16 }
@@ -1221,7 +1215,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 1987
+		start_year = 1970
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = 2 }
@@ -1265,7 +1259,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 1990
+		start_year = 1980
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = 6 }
@@ -1314,7 +1308,7 @@ technologies = {
 		}
 
 		research_cost = 2
-		start_year = 1990
+		start_year = 1995
 		folder = {
 			name = infantry_folder
 			position = { x = 0 y = 11 }

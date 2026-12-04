@@ -4,8 +4,7 @@
  MAPMODE_UNEMPLOYMENT_MAP_MODE_DESCRIPTION:0 "Показывает долю безработных среди рабочей силы."
 
  unemployment_map_mode_tooltip:0 "[FROM.owner.GetNameWithFlag]\nБезработица: §Y[?FROM.CONTROLLER:unemployment_rate|1Y]%§!\nЦелевой уровень: §Y[?FROM.CONTROLLER:target_unemployment_down|1Y]% - [?FROM.CONTROLLER:target_unemployment_up|1Y]%§!"
- unemployment_map_mode_tooltip_delayed:0 "§YЭкономический режим карты§!\nПоказывает долю безработных среди трудоспособного населения.\n\n§GЗеленый: §!Менее 5% (Здоровый рынок)\n§YЖелтый: §!5% - 10% (Естественный уровень)\n§OОранжевый: §!10% - 20% (Высокая безработица)\n§RКрасный: §!Более 20% (Кризис и нищета)"
-
+ unemployment_map_mode_tooltip_delayed:0 "§YЭкономический режим карты§!\nПоказывает долю безработных среди трудоспособного населения.\n\n§G■ Темно-зеленый: §!Менее 2% (Дефицит рабочих рук)\n§GСветло-зеленый: §!2% - 5% (Здоровый рынок)\n§YЖелтый: §!5% - 10% (Естественный уровень)\n§OПерсиковый: §!10% - 15% (Умеренная)\n§OОранжевый: §!15% - 20% (Высокая)\n§RСветло-красный: §!20% - 30% (Тяжелый кризис)\n§RКрасный: §!30% - 40% (Массовая безработица)\n§RТемно-красный: §!Более 40% (Коллапс рынка)"
  MAPMODE_GDP_PER_CAPITA_MAP_MODE:0 "ВВП на душу"
  MAPMODE_GDP_PER_CAPITA_MAP_MODE_NAME:0 "ВВП на душу населения"
  MAPMODE_GDP_PER_CAPITA_MAP_MODE_DESCRIPTION:0 "Показывает уровень экономического благосостояния граждан."

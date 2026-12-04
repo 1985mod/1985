@@ -28,6 +28,7 @@ state = {
 		buildings = {
 			infrastructure = 3 #was: 5
 			air_base = 3
+			synthetic_refinery = 1
 
 			# Kakhovka Dam
 			#737 = { dam = 1 }

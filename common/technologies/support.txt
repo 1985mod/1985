@@ -1501,7 +1501,7 @@ technologies = {
 		}
 
 		dependencies = {
-			radio = 1
+			integrated_systems = 1
 			motorised_infantry = 1
 		}
 

@@ -160,14 +160,19 @@ spriteTypes = {
 	}	
 
 	SpriteType = {
-		name = "GFX_JAP_motorized_equipment_1_medium"
-		texturefile = "gfx/interface/technologies/JAP_motorized_equipment_1.dds"
-	}
+		name = "GFX_motorised_infantry2_medium"
+		texturefile = "gfx/interface/technologies/motorized_equipment_2.dds"
+	}	
 
-	#SpriteType = { # Re-skin of the generic motorized icon, never used afaik
-	#	name = "GFX_USA_UNUSED_motorized_equipment_1_medium" #Rename to "UNUSED" to prevent showing up in searches
-	#	texturefile = "gfx/interface/technologies/USA_motorized_equipment_1.dds"
-	#}
+	SpriteType = {
+		name = "GFX_motorised_infantry3_medium"
+		texturefile = "gfx/interface/technologies/motorized_equipment_3.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_switching_to_diesel_medium"
+		texturefile = "gfx/interface/technologies/switching_to_diesel.dds"
+	}	
 	
 	SpriteType = {
 		name = "GFX_advanced_infantry_weapons_medium"
@@ -181,27 +186,77 @@ spriteTypes = {
 
 	SpriteType = {
 		name = "GFX_infantry_weapons_medium"
-		texturefile = "gfx/interface/technologies/infantry_equipment_0.dds"
+		texturefile = "gfx/interface/technologies/infantry_1960_weapon.dds"
 	}		
 	
 	SpriteType = {
-		name = "GFX_infantry_weapons1_medium"
-		texturefile = "gfx/interface/technologies/infantry1.dds"
+		name = "GFX_infantry_1960_weapon_medium"
+		texturefile = "gfx/interface/technologies/infantry_1960_weapon.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_infantry_1970_weapon_medium"
+		texturefile = "gfx/interface/technologies/infantry_1970_weapon.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_light_machine_guns_medium"
+		texturefile = "gfx/interface/technologies/light_machine_guns.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_infantry_1980_weapon_medium"
+		texturefile = "gfx/interface/technologies/infantry_1980_weapon.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_infantry_1990_weapon_medium"
+		texturefile = "gfx/interface/technologies/infantry_1990_weapon.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_modernized_mortars_medium"
+		texturefile = "gfx/interface/technologies/modernized_mortars.dds"
 	}	
 	
 	SpriteType = {
-		name = "GFX_mechanised_infantry3_medium"
-		texturefile = "gfx/interface/technologies/mechanized_equipment_3.dds"
+		name = "GFX_infantry_2000_weapon_medium"
+		texturefile = "gfx/interface/technologies/infantry_2000_weapon.dds"
 	}	
-	
+
+	SpriteType = {
+		name = "GFX_infantry_2010_weapon_medium"
+		texturefile = "gfx/interface/technologies/infantry_2010_weapon.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_mechanised_infantry_medium"
+		texturefile = "gfx/interface/technologies/mechanized_equipment_1.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_setting_up_auto_turrets_medium"
+		texturefile = "gfx/interface/technologies/setting_up_auto_turrets.dds"
+	}	
+
 	SpriteType = {
 		name = "GFX_mechanised_infantry2_medium"
 		texturefile = "gfx/interface/technologies/mechanized_equipment_2.dds"
 	}	
 	
 	SpriteType = {
-		name = "GFX_mechanised_infantry_medium"
-		texturefile = "gfx/interface/technologies/mechanized_equipment_1.dds"
+		name = "GFX_mechanised_infantry3_medium"
+		texturefile = "gfx/interface/technologies/mechanized_equipment_3.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_mechanised_infantry4_medium"
+		texturefile = "gfx/interface/technologies/mechanised_infantry4.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_screen_armor_medium"
+		texturefile = "gfx/interface/technologies/screen_armor.dds"
 	}	
 	
 	SpriteType = {
@@ -290,30 +345,36 @@ spriteTypes = {
 		name = "GFX_rocket_artillery2_medium"
 		texturefile = "gfx/interface/technologies/rocket_artillery2.dds"
 	}	
-	
+
 	SpriteType = {
-		name = "GFX_artillery5_medium"
-		texturefile = "gfx/interface/technologies/artillery5.dds"
+		name = "GFX_artillery1_medium"
+		texturefile = "gfx/interface/technologies/Art_2_comintern.dds"
 	}	
-	
-	SpriteType = {
-		name = "GFX_artillery4_medium"
-		texturefile = "gfx/interface/technologies/Art_3_comintern.dds"
-	}	
-	
-	SpriteType = {
-		name = "GFX_artillery3_medium"
-		texturefile = "gfx/interface/technologies/artillery3.dds"
-	}	
+
 	
 	SpriteType = {
 		name = "GFX_artillery2_medium"
 		texturefile = "gfx/interface/technologies/artillery2.dds"
 	}	
+
+	SpriteType = {
+		name = "GFX_artillery_shells_1975_medium"
+		texturefile = "gfx/interface/technologies/artillery_shells_1975.dds"
+	}	
 	
 	SpriteType = {
-		name = "GFX_artillery1_medium"
-		texturefile = "gfx/interface/technologies/Art_2_comintern.dds"
+		name = "GFX_artillery3_medium"
+		texturefile = "gfx/interface/technologies/artillery3.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_artillery4_medium"
+		texturefile = "gfx/interface/technologies/artillery4.dds"
+	}		
+
+	SpriteType = {
+		name = "GFX_artillery5_medium"
+		texturefile = "gfx/interface/technologies/artillery5.dds"
 	}	
 	
 	SpriteType = {
@@ -2407,22 +2468,9 @@ spriteTypes = {
 	}
 	
 	spriteType = {
-		name = "GFX_armored_car3_medium"
-		texturefile = "gfx/interface/technologies/ger_armored_car_equipment_3.dds"
+		name = "GFX_armored_car4_medium"
+		texturefile = "gfx/interface/technologies/armored_car4.dds"
 	}
-	
-	spriteType = {
-        name = "GFX_armored_car1_medium"
-        texturefile = "gfx/interface/technologies/armored_car_equipment_1.dds"
-    }
-	spriteType = {
-        name = "GFX_armored_car2_medium"
-        texturefile = "gfx/interface/technologies/armored_car_equipment_2.dds"
-    }
-	spriteType = {
-        name = "GFX_armored_car3_medium"
-        texturefile = "gfx/interface/technologies/armored_car_equipment_3.dds"
-    }
 
     spriteType = {
 		name = "GFX_subtech_td"
@@ -8972,8 +9020,13 @@ spriteTypes = {
 	}
 
 	SpriteType = {
-		name = "GFX_anti_tank_grenade_launcher1_medium"
-		texturefile = "gfx/interface/technologies/anti_tank_grenade_launcher1.dds"
+		name = "GFX_upgraded_grenade_launcher_medium"
+		texturefile = "gfx/interface/technologies/upgraded_grenade_launcher.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_light_atgms_medium"
+		texturefile = "gfx/interface/technologies/light_atgms.dds"
 	}
 
 	SpriteType = {
@@ -8984,6 +9037,11 @@ spriteTypes = {
 	SpriteType = {
 		name = "GFX_anti_tank_grenade_launcher3_medium"
 		texturefile = "gfx/interface/technologies/anti_tank_grenade_launcher3.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_anti_tank_grenade_launcher4_medium"
+		texturefile = "gfx/interface/technologies/anti_tank_grenade_launcher4.dds"
 	}
 
 }
