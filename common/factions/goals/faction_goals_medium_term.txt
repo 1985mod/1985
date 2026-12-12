@@ -1196,12 +1196,7 @@ faction_goal_marine_corps = {
 					operators = { 
 						faction_members 
 						limit = {
-							OR = {
-								has_tech = marines
-								has_tech = amphibious_mechanized_infantry
-								has_tech = amphibious_tank
-								has_tech = amphibious_tank_chassis
-							}
+							has_tech = marines
 						}
 					}
 					name = ALL_FACTION_MEMBERS_WITH_AMPHIBIOUS_TECH
@@ -1812,15 +1807,15 @@ faction_goal_industrial_research = {
 	group = FOCUS_FILTER_RESEARCH
 	visible = {
 		any_allied_country = {
-			NOT = { has_tech = construction4 }
+			NOT = { has_tech = underground_construction_and_tunnels }
 		}
 	}
 	completed = {
 		ROOT = {
-			has_tech = construction4
+			has_tech = underground_construction_and_tunnels
 		}
 		all_allied_country = {
-			has_tech = construction4
+			has_tech = underground_construction_and_tunnels
 		}
 
 		collection_size = {

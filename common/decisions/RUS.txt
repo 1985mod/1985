@@ -577,3 +577,347 @@ RUS_lisbon_protocol = {
 		}
 	}
 }
+
+RUS_balance_of_power_category = {
+
+	RUS_bop_tv_propaganda = {
+		icon = generic_political_discourse
+		cost = 25
+		days_re_enable = 60
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = RUS_dual_power_bop
+				value = 0.05
+			}
+			add_stability = -0.03
+		}
+	}
+
+	RUS_bop_bribe_governors = {
+		icon = generic_ignite_civil_war
+		cost = 75
+		days_re_enable = 90
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = RUS_dual_power_bop
+				value = 0.2
+			}
+			if = {
+				limit = {
+					has_idea = significant_corruption
+				}
+				swap_ideas = {
+					remove_idea = significant_corruption
+					add_idea = horrific_corruption
+				}  
+			}
+			if = {
+				limit = {
+					has_idea = moderate_corruption
+				}
+				swap_ideas = {
+					remove_idea = moderate_corruption
+					add_idea = significant_corruption
+				}  
+			}	
+			if = {
+				limit = {
+					has_idea = low_corruption
+				}
+				swap_ideas = {
+					remove_idea = low_corruption
+					add_idea = moderate_corruption
+				}  
+			}
+			if = {
+				limit = {
+					has_idea = minor_corruption
+				}
+				swap_ideas = {
+					remove_idea = minor_corruption
+					add_idea = low_corruption
+				}  
+			}
+		}
+	}
+
+	RUS_bop_secure_army_loyalty = {
+		icon = generic_army_support
+		cost = 50
+		fire_only_once = yes
+
+		available = {
+			has_completed_focus = RUS_appointment_of_pavel_grachev
+		}
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = RUS_dual_power_bop
+				value = 0.1
+			}
+			army_experience = 10
+		}
+	}
+
+	RUS_bop_white_house_rally = {
+		icon = generic_civil_support
+		cost = 35
+		days_re_enable = 60
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = RUS_dual_power_bop
+				value = -0.05
+			}
+			add_war_support = 0.02
+		}
+	}
+
+	RUS_bop_block_presidential_decree = {
+		icon = generic_break_treaty
+		cost = 50
+		days_re_enable = 75
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = RUS_dual_power_bop
+				value = -0.1
+			}
+			add_stability = -0.03
+		}
+	}
+
+	RUS_bop_rutskoy_appeal_to_troops = {
+		icon = generic_military
+		cost = 85
+		fire_only_once = yes
+
+		complete_effect = {
+			add_power_balance_value = {
+				id = RUS_dual_power_bop
+				value = -0.2
+			}
+			add_manpower = 5000
+		}
+	}
+}
+
+RUS_post_soviet_conflicts = {
+
+	RUS_support_south_ossetia_weapons = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		days_re_enable = 60
+
+		available = {
+			country_exists = SOO
+			SOO = { has_war_with = GEO }
+			has_equipment = { infantry_equipment > 999 }
+		}
+
+		visible = {
+			country_exists = SOO
+		}
+
+		complete_effect = {
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 1000
+				target = SOO
+			}
+			army_experience = 5
+			add_power_balance_value = {
+				id = RUS_dual_power_bop
+				value = -0.05
+			}
+		}
+	}
+
+	RUS_dagomys_accords_ossetia = {
+		icon = generic_treaty
+		cost = 50
+		fire_only_once = yes
+
+		available = {
+			country_exists = SOO
+			SOO = { has_war_with = GEO }
+			has_army_manpower = { size > 250000 }
+		}
+
+		visible = {
+			country_exists = SOO
+			SOO = { has_war_with = GEO }
+		}
+
+		complete_effect = {
+			GEO = {
+				white_peace = SOO
+			}
+			give_guarantee = SOO
+			add_political_power = 40
+			add_war_support = 0.03
+		}
+	}
+
+	RUS_send_volunteers_abkhazia = {
+		icon = generic_military
+		cost = 35
+		fire_only_once = yes
+
+		available = {
+			country_exists = ABK
+			ABK = { has_war_with = GEO }
+		}
+
+		visible = {
+			country_exists = ABK
+		}
+
+		complete_effect = {
+			ABK = {
+				add_manpower = 4000
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1500
+					producer = RUS
+				}
+			}
+			army_experience = 10
+		}
+	}
+
+	RUS_force_peace_abkhazia = {
+		icon = generic_ignite_civil_war
+		cost = 60
+		fire_only_once = yes
+
+		available = {
+			country_exists = ABK
+			ABK = { has_war_with = GEO }
+			ABK = { controls_state = 826 }
+		}
+
+		visible = {
+			country_exists = ABK
+			ABK = { has_war_with = GEO }
+		}
+
+		complete_effect = {
+			GEO = {
+				white_peace = ABK
+			}
+			give_guarantee = ABK
+			add_political_power = 50
+		}
+	}
+
+	RUS_transfer_kolbasna_depots = {
+		icon = generic_industry
+		cost = 30
+		fire_only_once = yes
+
+		available = {
+			country_exists = PMR
+			PMR = { has_war_with = MOL }
+		}
+
+		ai_will_do = {
+			factor = 5
+            modifier = {
+                add = 30
+				date > 1992.07.10
+            }
+		}
+
+		visible = {
+			country_exists = PMR
+		}
+
+		complete_effect = {
+			PMR = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 2000
+					producer = RUS
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = 150
+					producer = RUS
+				}
+			}
+			army_experience = 10
+		}
+	}
+
+	RUS_lebed_14th_army_intervention = {
+		icon = generic_tank
+		cost = 50
+		fire_only_once = yes
+		days_remove = 5
+
+		available = {
+			country_exists = PMR
+			PMR = { has_war_with = MOL }
+		}
+
+		visible = {
+			country_exists = PMR
+			PMR = { has_war_with = MOL }
+		}
+
+		ai_will_do = {
+			factor = 5
+            modifier = {
+                add = 30
+				date > 1992.08.21
+            }
+		}
+
+		remove_effect = {
+			MOL = {
+				white_peace = PMR
+				add_stability = -0.05
+			}
+			give_guarantee = PMR
+			add_war_support = 0.05
+			add_power_balance_value = {
+				id = RUS_dual_power_bop
+				value = -0.10
+			}
+		}
+	}
+
+	RUS_reinforce_201st_division = {
+		icon = generic_army_support
+		cost = 50
+		fire_only_once = yes
+
+		available = {
+			has_completed_focus = RUS_sign_the_tashkent_treaty
+			country_exists = TAJ
+			TAJ = { has_war_with = UTO }
+		}
+
+		visible = {
+			country_exists = TAJ
+		}
+
+		complete_effect = {
+			TAJ = {
+				add_stability = 0.15
+				add_war_support = 0.10
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1500
+					producer = RUS
+				}
+			}
+			army_experience = 15
+			add_political_power = 30
+		}
+	}
+}
+

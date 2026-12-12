@@ -132,10 +132,7 @@ generic_modern_tanks = {
 			}
 			upgrades = {
 				tank_nsb_engine_upgrade = 5
-				tank_nsb_armor_upgrade = {
-					base = 3
-					modifier = { add = 2 has_war = yes }
-				}
+				tank_nsb_armor_upgrade = 3
 			}
 		}
 	}
@@ -145,7 +142,7 @@ generic_modern_tanks = {
 		history = yes
 		target_variant = {
 			match_value = 3000
-			type = modern_tank_chassis_1
+			type = modern_tank_chassis_2
 			modules = {
 				main_armament_slot = { 
 					any_of = { 
@@ -166,10 +163,7 @@ generic_modern_tanks = {
 			}
 			upgrades = {
 				tank_nsb_engine_upgrade = 5
-				tank_nsb_armor_upgrade = {
-					base = 4
-					modifier = { add = 3 has_war = yes }
-				}
+				tank_nsb_armor_upgrade = 4
 			}
 		}
 	}
@@ -179,7 +173,7 @@ generic_modern_tanks = {
 		history = yes
 		target_variant = {
 			match_value = 4000
-			type = modern_tank_chassis_1
+			type = modern_tank_chassis_3
 			modules = {
 				main_armament_slot = { 
 					any_of = { 
@@ -198,8 +192,8 @@ generic_modern_tanks = {
 				special_type_slot_4 = auto_loader
 			}
 			upgrades = {
-				tank_nsb_engine_upgrade = { base = 5 modifier = { add = 3 has_war = yes } }
-				tank_nsb_armor_upgrade = { base = 6 modifier = { add = 4 has_war = yes } }
+				tank_nsb_engine_upgrade = 5
+				tank_nsb_armor_upgrade = 6
 			}
 		}
 	}
@@ -209,7 +203,7 @@ generic_modern_tanks = {
 		history = yes
 		target_variant = {
 			match_value = 5000
-			type = modern_tank_chassis_1
+			type = modern_tank_chassis_4
 			modules = {
 				main_armament_slot = { 
 					any_of = { 
@@ -227,7 +221,63 @@ generic_modern_tanks = {
 			}
 			upgrades = {
 				tank_nsb_engine_upgrade = 8
-				tank_nsb_armor_upgrade = { base = 8 modifier = { add = 5 has_war = yes } }
+				tank_nsb_armor_upgrade = 8
+			}
+		}
+	}
+
+	superior_modern_tank_default = {
+		priority = { factor = 100 }
+		history = yes
+		target_variant = {
+			match_value = 6000
+			type = modern_tank_chassis_5
+			modules = {
+				main_armament_slot = { 
+					any_of = { 
+						tank_gun_125mm_advanced_1995
+					} 
+				}
+				turret_type_slot = tank_modern_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_armor_aps_1990
+				engine_type_slot = tank_engine_advanced
+				special_type_slot_1 = tank_radio_3
+				special_type_slot_2 = smoke_launchers
+				special_type_slot_3 = stabilizer
+				special_type_slot_4 = auto_loader
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 8
+				tank_nsb_armor_upgrade = 8
+			}
+		}
+	}
+
+	ultimate_modern_tank_default = {
+		priority = { factor = 100 }
+		history = yes
+		target_variant = {
+			match_value = 7000
+			type = modern_tank_chassis_6
+			modules = {
+				main_armament_slot = { 
+					any_of = { 
+						tank_gun_125mm_advanced_1995
+					} 
+				}
+				turret_type_slot = tank_modern_tank_turret
+				suspension_type_slot = tank_torsion_bar_suspension
+				armor_type_slot = tank_armor_aps_1990
+				engine_type_slot = tank_engine_advanced
+				special_type_slot_1 = tank_radio_3
+				special_type_slot_2 = smoke_launchers
+				special_type_slot_3 = stabilizer
+				special_type_slot_4 = auto_loader
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 8
+				tank_nsb_armor_upgrade = 8
 			}
 		}
 	}

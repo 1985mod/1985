@@ -56,10 +56,6 @@ economy_category = {
 
 		ai_will_do = {
             factor = 10
-            modifier = {
-                add = 30
-                check_variable = { var = pop_rate value = pop_optimal compare = greater_than }
-            }
         }		
 	}
 

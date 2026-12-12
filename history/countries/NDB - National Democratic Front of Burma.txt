@@ -22,7 +22,7 @@ set_convoys = 5
 
 recruit_character = NDB_saw_bo
 
-add_manpower = 3000
+add_manpower = 6500
 
 set_politics = {
 	ruling_party = fascism

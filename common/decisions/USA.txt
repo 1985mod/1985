@@ -5,7 +5,7 @@ USA_cold_war = {
 
     USA_propose_to_sign_the_inf_treaty = {
 	
-		icon = generic_speech
+		icon = generic_break_treaty
 
 		fire_only_once = yes
 
@@ -36,12 +36,16 @@ USA_cold_war = {
 
 	USA_supply_of_weaponry_to_afghanistan = {
 
-		icon = eng_propaganda_campaigns
+		icon = generic_civil_support
 
 	    visible = {
         	AFN = { has_war_with = AFS }
 			original_tag = USA
 	    }
+
+		available = {
+			AFN = { has_war_with = AFS }
+		}
 
 		ai_will_do = {
 			factor = 20
@@ -74,6 +78,10 @@ USA_cold_war = {
 			original_tag = USA
 	    }
 
+		available = {
+			ANG = { has_war_with = UNI }
+		}
+
 		ai_will_do = {
 			factor = 20
 		}
@@ -88,12 +96,16 @@ USA_cold_war = {
 
 	USA_supply_of_weaponry_to_unita = {
 
-		icon = eng_propaganda_campaigns
+		icon = generic_industry
 
 	    visible = {
         	ANG = { has_war_with = UNI }
 			original_tag = USA
 	    }
+
+		available = {
+			ANG = { has_war_with = UNI }
+		}
 
 		ai_will_do = {
 			factor = 20
@@ -126,6 +138,10 @@ USA_cold_war = {
 			original_tag = USA
 	    }
 
+		available = {
+			MZB = { has_war_with = REN }
+		}
+
 		ai_will_do = {
 			factor = 20
 		}
@@ -140,12 +156,16 @@ USA_cold_war = {
 
 	USA_supply_of_weaponry_to_reno = {
 
-		icon = eng_propaganda_campaigns
+		icon = generic_industry
 
 	    visible = {
         	MZB = { has_war_with = REN }
 			original_tag = USA
 	    }
+
+		available = {
+			MZB = { has_war_with = REN }
+		}
 
 		ai_will_do = {
 			factor = 20
@@ -168,12 +188,16 @@ USA_cold_war = {
 
 	USA_supply_of_weaponry_to_somalia = {
 
-		icon = eng_propaganda_campaigns
+		icon = generic_industry
 
 	    visible = {
 			ETH = { has_war_with = SOM }
 			original_tag = USA
 	    }
+
+		available = {
+			ETH = { has_war_with = SOM }
+		}
 
 		ai_will_do = {
 			factor = 20
@@ -196,7 +220,7 @@ USA_cold_war = {
 
 	USA_shadow_arms_shipments_to_iran = {
 
-		icon = eng_propaganda_campaigns
+		icon = generic_operation
 
 	    visible = {
 			IRQ = { has_war_with = PER }
@@ -225,6 +249,38 @@ USA_cold_war = {
            		equipment = artillery_equipment
            		amount = 50
            		target = PER
+			}
+		}
+	}
+
+	USA_supply_of_weapons_to_democratic_kampuchea = {
+
+		icon = generic_prepare_civil_war
+
+	    visible = {
+			CGK = { has_war_with = CAM }
+			original_tag = USA
+	    }
+
+		available = {
+			CGK = { has_war_with = CAM }
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		custom_cost_trigger = {
+			has_equipment = { infantry_equipment > 500 }
+		}
+		custom_cost_text = decision_cost_ie_500
+		days_remove = 30
+
+		remove_effect = {
+        	send_equipment = {
+           		equipment = infantry_equipment
+           		amount = 500
+           		target = CGK
 			}
 		}
 	}

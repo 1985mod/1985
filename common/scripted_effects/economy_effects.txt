@@ -642,6 +642,8 @@ tax_effect = {
     subtract_from_variable = { var = money_supply value = income_budget }
     add_to_variable = { var = money_supply value = resource_revenue }
 
+    subtract_from_variable = { var = money_supply value = debt_service_cost }
+
     if = {
         limit = { check_variable = { money_supply < 0 } }
         set_variable = { var = money_supply value = 0 }
@@ -719,12 +721,18 @@ velocity_effect = {
             set_temp_variable = { var = inflation_rate_temp value = -149 }
         }
 
-        set_variable = { var = velocity value = 1.157 } 
+        set_variable = { var = velocity value = 1.15 } 
 
         set_temp_variable = { var = temp_velocity_interest_rate value = interest_rate }
-        add_to_temp_variable = { var = temp_velocity_interest_rate value = 5 }
-        set_temp_variable = { var = temp_velocity_interest_rate_2 value = interest_rate }
-        add_to_temp_variable = { var = temp_velocity_interest_rate_2 value = 25 }
+        multiply_temp_variable = { var = temp_velocity_interest_rate value = interest_rate }
+        divide_temp_variable = { var = temp_velocity_interest_rate value = 200 } 
+        
+        if = {
+            limit = { check_variable = { temp_velocity_interest_rate > 1.0 } }
+            set_temp_variable = { var = temp_velocity_interest_rate value = 1.0 }
+        }
+        
+        subtract_from_variable = { var = velocity value = temp_velocity_interest_rate }
         
         if = {
             limit = { check_variable = { temp_velocity_interest_rate_2 < 0.1 } }

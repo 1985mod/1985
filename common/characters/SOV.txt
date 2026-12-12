@@ -88,7 +88,7 @@ characters = {
 				has_country_flag = the_position_of_vice_president_was_introduced
 			}
 			traits = {
-				an_heir_without_ambitions
+				SOV_nomenklatura_apparatchik
 			}
 			ai_will_do = {
 				base = 1.5
@@ -143,6 +143,42 @@ characters = {
 			army = {
 				large = GFX_Portrait_KPSS
 				small = GFX_Portrait_KPSS_small
+			}
+		}
+		country_leader = {
+			ideology = marxism_leninism
+			traits = {}
+			expire = "2009.05.28.1"
+			id = -1
+		}
+	}
+
+	SOV_vladimir_kryuchkov = {
+		name = SOV_vladimir_kryuchkov
+		portraits = {
+			civilian = {
+				large = GFX_Portrait_vladimir_kryuchkov
+			}
+			army = {
+				large = GFX_Portrait_vladimir_kryuchkov
+			}
+		}
+		country_leader = {
+			ideology = authoritarian_socialism
+			traits = {}
+			expire = "2009.05.28.1"
+			id = -1
+		}
+	}
+
+	SOV_oleg_shenin = {
+		name = SOV_oleg_shenin
+		portraits = {
+			civilian = {
+				large = GFX_Portrait_oleg_shenin
+			}
+			army = {
+				large = GFX_Portrait_oleg_shenin
 			}
 		}
 		country_leader = {

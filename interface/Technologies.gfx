@@ -330,6 +330,11 @@ spriteTypes = {
 		name = "GFX_antiair1_medium"
 		texturefile = "gfx/interface/technologies/antiair1.dds"
 	}	
+
+	SpriteType = {
+		name = "GFX_rocket_artillery5_medium"
+		texturefile = "gfx/interface/technologies/rocket_artillery5.dds"
+	}	
 	
 	SpriteType = {
 		name = "GFX_rocket_artillery4_medium"
@@ -381,7 +386,27 @@ spriteTypes = {
 		name = "GFX_interwar_artillery_medium"
 		texturefile = "gfx/interface/technologies/artillery1.dds"
 	}	
+
+	SpriteType = {
+		name = "GFX_fire_control_automation_1975_medium"
+		texturefile = "gfx/interface/technologies/fire_control_automation_1975.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_targeting_systems_1980_medium"
+		texturefile = "gfx/interface/technologies/targeting_systems_1980.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_digital_comms_1990_medium"
+		texturefile = "gfx/interface/technologies/digital_comms_1990.dds"
+	}	
 	
+	SpriteType = {
+		name = "GFX_satellite_navigation_1995_medium"
+		texturefile = "gfx/interface/technologies/satellite_navigation_1995.dds"
+	}
+
 	### infantry tech	###
 
 	SpriteType = {
@@ -1669,109 +1694,69 @@ spriteTypes = {
 	}
 	
 	SpriteType = {
-		name = "GFX_electronic_mechanical_engineering_medium"
-		texturefile = "gfx/interface/technologies/electronic_mechanical_engineering.dds"
+		name = "GFX_transistor_computers_medium"
+		texturefile = "gfx/interface/technologies/transistor_computers.dds"
 	}	
 	
 	SpriteType = {
-		name = "GFX_radio_medium"
-		texturefile = "gfx/interface/technologies/radio.dds"
+		name = "GFX_integrated_systems_medium"
+		texturefile = "gfx/interface/technologies/integrated_systems.dds"
 	}
 
 	SpriteType = {
-		name = "GFX_improved_radio_medium"
-		texturefile = "gfx/interface/technologies/radio.dds"
+		name = "GFX_microprocessors_medium"
+		texturefile = "gfx/interface/technologies/microprocessors.dds"
 	}
 
 	SpriteType = {
-		name = "GFX_advanced_radio_medium"
-		texturefile = "gfx/interface/technologies/radio.dds"
+		name = "GFX_network_technologies_medium"
+		texturefile = "gfx/interface/technologies/network_technologies.dds"
 	}
 
 	SpriteType = {
-		name = "GFX_radio_detection_medium"
-		texturefile = "gfx/interface/technologies/radio_detection.dds"
+		name = "GFX_satellite_recon_medium"
+		texturefile = "gfx/interface/technologies/satellite_recon.dds"
 	}	
 	
 	SpriteType = {
-		name = "GFX_cavity_magnatron_medium"
-		texturefile = "gfx/interface/technologies/decimetric_radar.dds"
+		name = "GFX_gps_technology_medium"
+		texturefile = "gfx/interface/technologies/gps_technology.dds"
 	}		
 	
 	SpriteType = {
-		name = "GFX_improved_cavity_magnatron_medium"
-		texturefile = "gfx/interface/technologies/advanced_centimetric_radar.dds"
+		name = "GFX_pulse_radars_medium"
+		texturefile = "gfx/interface/technologies/pulse_radars.dds"
 	}	
 
 	SpriteType = {
-		name = "GFX_centimetric_radar_medium"
-		texturefile = "gfx/interface/technologies/centimetric_radar.dds"
+		name = "GFX_doppler_radars_medium"
+		texturefile = "gfx/interface/technologies/doppler_radars.dds"
 	}	
 	
 	SpriteType = {
 		name = "GFX_phased_array_medium"
-		texturefile = "gfx/interface/technologies/improved_centimetric_radar.dds"
+		texturefile = "gfx/interface/technologies/phased_array.dds"
 	}	
 	
 	SpriteType = {
-		name = "GFX_monopulse_radar_medium"
-		texturefile = "gfx/interface/technologies/advanced_centimetric_radar.dds"
+		name = "GFX_digital_encryption_medium"
+		texturefile = "gfx/interface/technologies/digital_encryption.dds"
 	}	
 	
 	SpriteType = {
-		name = "GFX_mechanical_computing_medium"
-		texturefile = "gfx/interface/technologies/mechanical_computing.dds"
+		name = "GFX_cryptographic_machines_medium"
+		texturefile = "gfx/interface/technologies/cryptographic_machines.dds"
 	}	
 	
 	SpriteType = {
-		name = "GFX_computing_machine_medium"
-		texturefile = "gfx/interface/technologies/computing_machine.dds"
+		name = "GFX_cyberwarfare_medium"
+		texturefile = "gfx/interface/technologies/cyberwarfare.dds"
 	}	
 
 	SpriteType = {
-		name = "GFX_improved_computing_machine_medium"
-		texturefile = "gfx/interface/technologies/improved_computing_machine.dds"
+		name = "GFX_artificial_intelligence_medium"
+		texturefile = "gfx/interface/technologies/artificial_intelligence.dds"
 	}	
-	
-	SpriteType = {
-		name = "GFX_advanced_computing_machine_medium"
-		texturefile = "gfx/interface/technologies/advanced_computing_machine.dds"
-	}	
-	
-	SpriteType = {
-		name = "GFX_basic_encryption_medium"
-		texturefile = "gfx/interface/technologies/basic_encryption.dds"
-	}	
-	
-	SpriteType = {
-		name = "GFX_improved_encryption_medium"
-		texturefile = "gfx/interface/technologies/improved_encryption.dds"
-	}	
-	
-	SpriteType = {
-		name = "GFX_advanced_encryption_medium"
-		texturefile = "gfx/interface/technologies/advanced_encryption.dds"
-	}	
-	
-	SpriteType = {
-		name = "GFX_lar_decryption_bonus_tech_medium"
-		texturefile = "gfx/interface/technologies/basic_decryption.dds"
-	}
-
-	SpriteType = {
-		name = "GFX_basic_decryption_medium"
-		texturefile = "gfx/interface/technologies/basic_decryption.dds"
-	}	
-	
-	SpriteType = {
-		name = "GFX_improved_decryption_medium"
-		texturefile = "gfx/interface/technologies/improved_decryption.dds"
-	}	
-	
-	SpriteType = {
-		name = "GFX_advanced_decryption_medium"
-		texturefile = "gfx/interface/technologies/advanced_decryption.dds"
-	}
 
 	SpriteType = {
 		name = "GFX_experimental_rockets_medium"

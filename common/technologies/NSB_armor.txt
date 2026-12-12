@@ -152,26 +152,26 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			base = 1
 
 			modifier = {
-				factor = 2
+				factor = 1
 				is_major = yes
 			}
 
 			modifier = {
-				factor = 1.1
-				date > 1937.1.1
+				factor = 1
+				date > 1960.1.1
 			}
 
 			modifier = {
-				factor = 1.1
-				date > 1938.1.1
+				factor = 1
+				date > 1980.1.1
 			}
 
 			modifier = {
-				factor = 1.1
-				date > 1988.1.1
+				factor = 5
+				date > 1990.1.1
 			}
 		}
 
@@ -713,7 +713,27 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			base = 1
+
+			modifier = {
+				factor = 1
+				is_major = yes
+			}
+
+			modifier = {
+				factor = 1
+				date > 1960.1.1
+			}
+
+			modifier = {
+				factor = 1
+				date > 1980.1.1
+			}
+
+			modifier = {
+				factor = 5
+				date > 1990.1.1
+			}
 		}
 
 		categories = {
@@ -941,30 +961,26 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			base = 1
 
 			modifier = {
-				factor = 10
+				factor = 1
 				is_major = yes
 			}
+
 			modifier = {
-				has_war = yes
-				factor = 10
+				factor = 1
+				date > 1960.1.1
 			}
 
 			modifier = {
-				factor = 1.1
-				date > "1937.1.1"
+				factor = 1
+				date > 1980.1.1
 			}
 
 			modifier = {
-				factor = 1.5
-				date > "1938.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "1988.1.1"
+				factor = 5
+				date > 1990.1.1
 			}
 		}
 
@@ -1010,21 +1026,6 @@ technologies = {
 			modifier = {
 				has_war = yes
 				factor = 2
-			}
-
-			modifier = {
-				factor = 1.1
-				date > "1938.1.1"
-			}
-
-			modifier = {
-				factor = 1.5
-				date > "1988.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "1990.1.1"
 			}
 		}
 
@@ -1178,30 +1179,26 @@ technologies = {
 		}
 
 		ai_will_do = {
-			factor = 1
+			base = 1
 
 			modifier = {
-				factor = 2
+				factor = 1
 				is_major = yes
 			}
+
 			modifier = {
-				has_war = yes
-				factor = 2
+				factor = 1
+				date > 1960.1.1
 			}
 
 			modifier = {
-				factor = 1.1
-				date > "1937.1.1"
+				factor = 1
+				date > 1980.1.1
 			}
 
 			modifier = {
-				factor = 1.5
-				date > "1938.1.1"
-			}
-
-			modifier = {
-				factor = 2
-				date > "1988.1.1"
+				factor = 5
+				date > 1990.1.1
 			}
 		}
 

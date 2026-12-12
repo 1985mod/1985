@@ -29,8 +29,15 @@ focus_tree = {
             activate_advisor = RUS_egor_gaidar
             activate_advisor = RUS_andrey_kozyrev
             activate_advisor = RUS_victor_erin
+            custom_effect_tooltip = reveal_the_balance_of_power
             hidden_effect = {
                 country_event = { id = russia.10 days = 10 }
+                set_power_balance = {
+                    id = RUS_dual_power_bop
+                    left_side = RUS_bop_supreme_soviet
+                    right_side = RUS_bop_yeltsin
+                    set_value = 0.1
+                }
             }
 		}
     } 
@@ -81,6 +88,10 @@ focus_tree = {
                 idea = RUS_visit_to_the_usa
                 days = 45
             }
+			add_power_balance_value = {
+				id = RUS_dual_power_bop
+				value = 0.05
+			}
 		}
     } 
 
@@ -140,6 +151,10 @@ focus_tree = {
                 }
                 set_variable = { var = interest_rate value = 100 }
             }
+            add_power_balance_value = {
+                id = RUS_dual_power_bop
+                value = -0.15
+            }
             hidden_effect = {
                 velocity_effect = yes
 				set_variable = { var = pop_rate value = 20 }
@@ -161,6 +176,10 @@ focus_tree = {
 
 		completion_reward = {
             add_political_power = 50
+            add_power_balance_value = {
+                id = RUS_dual_power_bop
+                value = -0.1
+            }
 			if = {
 				limit = {
 					has_idea = significant_corruption
@@ -212,6 +231,10 @@ focus_tree = {
 
 		completion_reward = {
             add_ideas = RUS_free_trade_decree
+            add_power_balance_value = {
+                id = RUS_dual_power_bop
+                value = -0.1
+            }
 		}
     }  
 
@@ -235,7 +258,7 @@ focus_tree = {
                     add_idea = free_trade
                 }  
             }
-            if = {
+            if = {  
 				limit = {
                     has_idea = limited_exports
 				}
@@ -303,6 +326,10 @@ focus_tree = {
 				}  
 			}
             add_political_power = 75
+			add_power_balance_value = {
+				id = RUS_dual_power_bop
+				value = 0.1
+			}
 		}
     }    
     ### Army ###
@@ -317,6 +344,7 @@ focus_tree = {
         cost = 5
 
 		completion_reward = {
+            set_country_flag = post_soviet_conflicts_flag
             load_oob = "SOV_1985"
             add_ideas = RUS_plundered_army
 		}
@@ -334,6 +362,10 @@ focus_tree = {
 		completion_reward = {
             add_political_power = 12
             add_stability = 0.08
+			add_power_balance_value = {
+				id = RUS_dual_power_bop
+				value = 0.1
+			}
 		}
     }   
 
@@ -360,6 +392,10 @@ focus_tree = {
                 division_template = "Motostrelkovaya Diviziya 5"
             }
             add_war_support = 0.05
+            add_power_balance_value = {
+                id = RUS_dual_power_bop
+                value = -0.15
+            }
 		}
     }    
 

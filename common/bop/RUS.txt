@@ -1,0 +1,77 @@
+RUS_dual_power_bop = {
+	initial_value = 0.15
+	left_side = RUS_bop_supreme_soviet
+	right_side = RUS_bop_yeltsin
+	decision_category = RUS_balance_of_power_category
+
+	range = {
+		id = RUS_bop_balanced_range
+		min = -0.25
+		max = 0.25
+		modifier = {
+			political_power_factor = -0.25
+			stability_factor = -0.15
+			political_advisor_cost_factor = 0.5
+		}
+	}
+
+	side = {
+		id = RUS_bop_yeltsin
+		icon = GFX_bop_CZE_army_readiness_good_side
+
+		range = {
+			id = RUS_bop_yeltsin_influence
+			min = 0.25
+			max = 0.75
+			modifier = {
+				political_power_gain = 0.2
+				consumer_goods_factor = -0.03
+				production_speed_industrial_complex_factor = 0.05
+				stability_factor = -0.1
+			}
+		}
+
+		range = {
+			id = RUS_bop_yeltsin_dominance
+			min = 0.75
+			max = 1.0
+			modifier = {
+				political_power_gain = 0.3
+				consumer_goods_factor = -0.05
+				production_speed_industrial_complex_factor = 0.1
+				stability_factor = -0.2
+				war_support_factor = -0.1
+			}
+		}
+	}
+
+	side = {
+		id = RUS_bop_supreme_soviet
+		icon = GFX_bop_CZE_army_readiness_good_side
+
+		range = {
+			id = RUS_bop_soviet_influence
+			min = -0.75
+			max = -0.25
+			modifier = {
+				stability_factor = -0.1
+				production_speed_arms_factory_factor = 0.10
+				political_power_factor = -0.10
+				consumer_goods_factor = 0.15
+			}
+		}
+
+		range = {
+			id = RUS_bop_soviet_dominance
+			min = -1.0
+			max = -0.75
+			modifier = {
+				stability_factor = -0.2
+				war_support_factor = 0.10
+				production_speed_arms_factory_factor = 0.15
+				political_power_factor = -0.20
+				consumer_goods_factor = 0.3
+			}
+		}
+	}
+}

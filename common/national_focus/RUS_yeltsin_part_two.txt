@@ -173,6 +173,11 @@ focus_tree = {
                     expire = "2026.1.1.1"
                 }
             }
+            add_stability = 0.1
+            add_political_power = 100
+            hidden_effect = {
+                remove_power_balance = { id = RUS_dual_power_bop }
+            }
 		}
     } 
 
@@ -193,9 +198,14 @@ focus_tree = {
                 ideology = conservatism
                 portrait = GFX_Portrait_boris_yeltsin_1993
             }
-            set_global_flag = rus_black_october_october_flag
-            set_global_flag = super_event_visible
-            play_song = "spokojjnaya_noch_name"	
+            add_stability = 0.15
+            add_political_power = 100
+            hidden_effect = {
+                set_global_flag = rus_black_october_october_flag
+                set_global_flag = super_event_visible
+                play_song = "spokojjnaya_noch_name"	
+                remove_power_balance = { id = RUS_dual_power_bop }
+            }
 		}
     } 
 }

@@ -835,8 +835,8 @@ focus_tree = {
         cost = 10
         completion_reward = {
             add_timed_idea = {
-                idea = SOV_seven_days_to_the_rhine
-                days = 60
+                idea = SOV_yazov_rhine_offensive
+                days = 120
             }
         }
     }

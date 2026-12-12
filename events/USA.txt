@@ -2594,3 +2594,91 @@ country_event = {
 		}
 	}
 }
+
+country_event = {
+	id = usa.75
+	title = usa.75.t
+	desc = usa.75.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = usa_dukakis.75.a
+		ai_chance = {
+			factor = 45
+		}
+		every_country = {
+			limit = {
+				OR = {
+					tag = CRO
+					tag = BOS
+					tag = SLV
+				}
+			}
+			white_peace = YUG
+		}
+		add_stability = -0.10
+		add_war_support = -0.15
+		USA = {
+			country_event = { id = usa.76 days = 1 }
+		}
+	}
+
+	option = {
+		name = usa.75.b
+		ai_chance = {
+			factor = 55
+		}
+		add_war_support = 0.10
+		USA = {
+			country_event = { id = usa.77 days = 1 }
+		}
+	}
+}
+
+country_event = {
+	id = usa.76
+	title = usa.76.t
+	desc = usa.76.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = usa.76.a
+		add_political_power = 75
+		add_stability = 0.03
+		add_named_threat = { threat = -5 name = USA_balkan_peace }
+	}
+}
+
+country_event = {
+	id = usa.77
+	title = usa.77.t
+	desc = usa.77.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = usa.77.a
+		ai_chance = { factor = 80 }
+		air_experience = 25
+		YUG = {
+			add_timed_idea = {
+				idea = YUG_nato_air_strikes_debuff
+				days = 180
+			}
+		}
+		custom_effect_tooltip = USA_nato_air_strikes_tt
+	}
+
+	option = {
+		name = usa.77.b
+		ai_chance = { factor = 20 }
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = YUG
+		}
+		add_war_support = 0.05
+	}
+}
+

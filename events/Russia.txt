@@ -36,6 +36,10 @@ country_event = {
         name = russia.2.a
         add_political_power = 50
 		custom_effect_tooltip = we_will_sign_federal_treaty
+		add_power_balance_value = {
+			id = RUS_dual_power_bop
+			value = 0.1
+		}
 		hidden_effect = {
 			KAR = {
 				set_politics = {
@@ -107,10 +111,25 @@ country_event = {
 
     option = {
         name = russia.3.a
-        add_political_power = 25
-		add_popularity = {
-			ideology = conservatism
-			popularity = 0.03
+		add_stability = 0.05
+		add_political_power = 25
+		add_power_balance_value = {
+			id = RUS_dual_power_bop
+			value = -0.10
+		}
+    }
+
+    option = {
+        name = russia.3.b
+		add_stability = -0.10
+		add_political_power = -40
+		add_timed_idea = {
+			idea = RUS_shock_therapy_continued
+			days = 180
+		}
+		add_power_balance_value = {
+			id = RUS_dual_power_bop
+			value = 0.15
 		}
     }
 }
@@ -143,14 +162,37 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 
-    option = {
-        name = russia.5.a
-        add_political_power = 25
-		add_popularity = {
-			ideology = conservatism
-			popularity = 0.03
+	option = {
+		name = russia.5.a
+		trigger = {
+			power_balance_value = {
+				id = RUS_dual_power_bop
+				value > 0.0
+			}
 		}
-    }
+		add_political_power = 75
+		add_stability = 0.05
+		add_power_balance_value = {
+			id = RUS_dual_power_bop
+			value = 0.15
+		}
+	}
+
+	option = {
+		name = russia.5.b
+		trigger = {
+			power_balance_value = {
+				id = RUS_dual_power_bop
+				value < 0.01
+			}
+		}
+		add_political_power = -50
+		add_stability = -0.05
+		add_power_balance_value = {
+			id = RUS_dual_power_bop
+			value = -0.15
+		}
+	}
 }
 
 country_event = {
@@ -181,14 +223,33 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 
-    option = {
-        name = russia.7.a
-        add_political_power = 75
+	option = {
+		name = russia.7.a
+		add_stability = -0.15
+		set_country_flag = RUS_decree_1400_signed
+		add_power_balance_value = {
+			id = RUS_dual_power_bop
+			value = 0.10
+		}
 		add_popularity = {
 			ideology = conservatism
 			popularity = 0.1
 		}
-    }
+	}
+
+	option = {
+		name = russia.7.b
+		add_stability = -0.05
+		add_political_power = -75
+		add_power_balance_value = {
+			id = RUS_dual_power_bop
+			value = -0.25
+		}
+		add_popularity = {
+			ideology = communism
+			popularity = 0.1
+		}
+	}
 }
 
 country_event = {
@@ -223,18 +284,67 @@ country_event = {
 	is_triggered_only = yes
 	fire_only_once = yes
 
-    option = {
-        name = russia.9.a
-        add_political_power = 25
-		add_popularity = {
-			ideology = conservatism
-			popularity = 0.03
+	option = {
+		name = russia.9.a
+		trigger = {
+			power_balance_value = {
+				id = RUS_dual_power_bop
+				value > 0.05
+			}
 		}
-		add_popularity = {
-			ideology = socialism
-			popularity = 0.05
+		set_country_flag = RUS_yeltsin_won_october
+		add_stability = -0.05
+		add_manpower = -156
+		add_power_balance_value = {
+			id = RUS_dual_power_bop
+			value = 0.50
 		}
-    }
+		complete_national_focus = RUS_yeltsins_victory
+		custom_effect_tooltip = RUS_yeltsin_victory_tt
+	}
+
+	option = {
+		name = russia.9.b
+		trigger = {
+			power_balance_value = {
+				id = RUS_dual_power_bop
+				value < -0.05
+			}
+		}
+		set_country_flag = RUS_soviet_won_october
+		add_stability = -0.05
+		add_manpower = -156
+		add_power_balance_value = {
+			id = RUS_dual_power_bop
+			value = -0.50
+		}
+		complete_national_focus = RUS_victory_of_the_supreme_council
+		custom_effect_tooltip = RUS_soviet_victory_tt
+	}
+
+	option = {
+		name = russia.9.c
+		trigger = {
+			power_balance_value = {
+				id = RUS_dual_power_bop
+				value > -0.06
+			}
+			power_balance_value = {
+				id = RUS_dual_power_bop
+				value < 0.06
+			}
+		}
+		set_country_flag = RUS_yeltsin_won_october
+		add_stability = -0.15
+		add_political_power = -100
+		add_manpower = -658
+		add_power_balance_value = {
+			id = RUS_dual_power_bop
+			value = 0.50
+		}
+		complete_national_focus = RUS_yeltsins_victory
+		custom_effect_tooltip = RUS_yeltsin_victory_tt
+	}
 }
 
 country_event = {

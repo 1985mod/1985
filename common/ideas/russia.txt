@@ -236,5 +236,25 @@ ideas = {
 				production_factory_start_efficiency_factor = 0.05
 			}
 		}
+
+		RUS_shock_therapy_continued = {
+			picture = privatize_state_property
+			
+			allowed = {
+				original_tag = RUS
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = -0.05
+				inflation_rate_factor = 1
+				production_speed_buildings_factor = 0.1
+			}
+		}
     }
 }

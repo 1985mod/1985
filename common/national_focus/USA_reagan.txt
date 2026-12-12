@@ -519,15 +519,22 @@ focus_tree = {
         cost = 6.5
 
         completion_reward = {
+			add_war_support = 0.03
+        	send_equipment = {
+           		equipment = infantry_equipment
+           		amount = 750
+           		target = CGK
+			}
 			CAM = {
 				add_popularity = {
 					ideology = liberalism
-					popularity = 0.02
+					popularity = 0.03
 				}
 				add_popularity = {
 					ideology = conservatism
-					popularity = 0.03
+					popularity = 0.05
 				}
+				add_war_support = -0.03
 			}
 	    }
 	}

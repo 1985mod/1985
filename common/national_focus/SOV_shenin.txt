@@ -1,0 +1,264 @@
+focus_tree = {
+	id = SOV_shenin_focus_tree
+	country = {
+		factor = 0
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 1200 }
+
+	focus = {
+		id = SOV_shenin_party_revival
+		icon = GFX_focus_generic_soviet_politics
+		x = 12
+		y = 0
+		cost = 5
+
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.05
+			custom_effect_tooltip = SOV_shenin_takes_power_tt
+		}
+	}
+
+	focus = {
+		id = SOV_shenin_great_party_purge
+		icon = GFX_goal_generic_war_with_comintern
+		prerequisite = { focus = SOV_shenin_party_revival }
+		relative_position_id = SOV_shenin_party_revival
+		x = -3
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			add_ideas = SOV_shenin_party_monolith_idea
+			add_stability = 0.10
+			add_political_power = -50
+		}
+	}
+
+	focus = {
+		id = SOV_shenin_gosplan_supremacy
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = SOV_shenin_great_party_purge }
+		relative_position_id = SOV_shenin_great_party_purge
+		x = -1
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
+			}
+			add_ideas = SOV_shenin_thirteenth_five_year_plan
+		}
+	}
+
+	focus = {
+		id = SOV_shenin_abolish_cooperatives
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = SOV_shenin_great_party_purge }
+		relative_position_id = SOV_shenin_great_party_purge
+		x = 1
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			add_ideas = SOV_shenin_socialist_property_idea
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = SOV_shenin_triumph_of_leninism
+		icon = GFX_focus_fra_loyalty_stalin
+		prerequisite = { focus = SOV_shenin_gosplan_supremacy }
+		prerequisite = { focus = SOV_shenin_abolish_cooperatives }
+		relative_position_id = SOV_shenin_great_party_purge
+		x = 0
+		y = 2
+		cost = 5
+
+		completion_reward = {
+			add_stability = 0.10
+			add_war_support = 0.10
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = SOV_shenin_rally_republican_cp
+		icon = GFX_goal_support_communism
+		prerequisite = { focus = SOV_shenin_party_revival }
+		relative_position_id = SOV_shenin_party_revival
+		x = 3
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = MOL }
+				MOL = { country_event = { id = soviet_union.91 days = 1 } }
+			}
+			if = {
+				limit = { country_exists = PMR }
+                annex_country = {
+                    target = PMR
+                    transfer_troops = no
+                }
+                add_named_threat = {
+                    threat = 5
+                    name = SOV_shenin_rally_republican_cp
+                }
+			}
+			add_political_power = 40
+		}
+	}
+
+	focus = {
+		id = SOV_shenin_liberate_georgian_workers
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		prerequisite = { focus = SOV_shenin_rally_republican_cp }
+		relative_position_id = SOV_shenin_rally_republican_cp
+		x = -1
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = GEO }
+				GEO = { country_event = { id = soviet_union.92 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_shenin_transcaucasian_brotherhood
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = SOV_shenin_rally_republican_cp }
+		relative_position_id = SOV_shenin_rally_republican_cp
+		x = 1
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			if = {
+				limit = { country_exists = ARM }
+				ARM = { country_event = { id = soviet_union.93 days = 1 } }
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_shenin_unbreakable_union
+		icon = GFX_focus_chi_mission_to_the_soviet_union
+		prerequisite = { focus = SOV_shenin_liberate_georgian_workers }
+		prerequisite = { focus = SOV_shenin_transcaucasian_brotherhood }
+		relative_position_id = SOV_shenin_rally_republican_cp
+		x = 0
+		y = 2
+		cost = 5
+
+		available = {
+			NOT = { country_exists = MOL }
+			NOT = { country_exists = GEO }
+			NOT = { country_exists = ARM }
+		}
+
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						is_core_of = MOL
+						is_core_of = GEO
+						is_core_of = ARM
+					}
+				}
+				add_core_of = SOV
+			}
+			add_stability = 0.15
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = SOV_shenin_revive_comintern
+		icon = GFX_goal_generic_soviet_construction
+		prerequisite = { focus = SOV_shenin_triumph_of_leninism }
+		prerequisite = { focus = SOV_shenin_unbreakable_union }
+		relative_position_id = SOV_shenin_party_revival
+		x = 0
+		y = 4
+		cost = 10
+
+		completion_reward = {
+            set_rule = {
+                desc = SOV_shenin_revive_comintern
+                can_create_factions = yes
+            }
+            create_faction_from_template = faction_template_COMINTERN
+			if = {
+				limit = { 
+                    country_exists = DDR 
+                    DDR = {
+                        has_government = communism
+                    }
+                }
+				DDR = { country_event = { id = soviet_union.94 days = 2 } }
+			}
+			if = {
+				limit = { country_exists = CUB }
+				add_to_faction = CUB
+			}
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = SOV_shenin_support_third_world_revolutions
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = SOV_shenin_revive_comintern }
+		relative_position_id = SOV_shenin_revive_comintern
+		x = 0
+		y = 1
+		cost = 10
+
+		completion_reward = {
+			add_ideas = SOV_shenin_world_revolution_idea
+			add_named_threat = { threat = 5 name = SOV_shenin_support_third_world_revolutions }
+		}
+	}
+
+	focus = {
+		id = SOV_shenin_red_banner_over_europe
+		icon = GFX_goal_generic_attack_allies
+		prerequisite = { focus = SOV_shenin_support_third_world_revolutions }
+		relative_position_id = SOV_shenin_support_third_world_revolutions
+		x = 0
+		y = 1
+		cost = 10
+
+		completion_reward = {
+			add_named_threat = { threat = 15 name = SOV_shenin_red_banner_over_europe }
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = WGR
+			}
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = ENG
+			}
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = USA
+			}
+			add_war_support = 0.15
+		}
+	}
+}

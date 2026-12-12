@@ -3,16 +3,46 @@
 set_oob = SYR_1985
 
 set_technology = {
-	infantry_1960_weapon = 1
-	anti_tank_grenade_launcher = 1
-	upgraded_grenade_launcher = 1
-	tech_mountaineers = 1
+    infantry_1960_weapon = 1
+    infantry_1970_weapon = 1
+    light_machine_guns = 1
+    anti_tank_grenade_launcher = 1
+    upgraded_grenade_launcher = 1
+    tech_trucks = 1
+    motorised_infantry = 1
+    switching_to_diesel = 1
+    mechanised_infantry = 1
+	setting_up_auto_turrets = 1
+    mechanised_infantry2 = 1
+    armored_car1 = 1
+    paratroopers = 1
+    paratroopers2 = 1
+    tech_mountaineers = 1
 	tech_support = 1		
 	tech_engineers = 1
-	artillery1 = 1
 	basic_train = 1
-	tech_trucks = 1
-	motorised_infantry = 1
+    artillery1 = 1
+    artillery2 = 1
+    rocket_artillery = 1
+    transistor_computers = 1
+    integrated_systems = 1
+    pulse_radars = 1
+    digital_encryption = 1
+    standardization_and_assembly_lines = 1
+    cnc_machines = 1
+    automatic_production_lines = 1
+    high_precision_machining = 1
+    processing_centers = 1
+    container_shipping = 1
+    precast_reinforced_concrete = 1
+    heavy_construction_equipment = 1
+    modular_design = 1
+    quarrying = 1
+    deepwater_drilling = 1
+    chemical_synthesis = 1
+    fuel_storage_system = 1
+    petrochemical_synthesis = 1
+    industrial_biofuel = 1
 }
 
 if = {
@@ -46,7 +76,18 @@ if = {
 	set_technology = {
 		gwtank_chassis = 1
 		basic_light_tank_chassis = 1
+		improved_light_tank_chassis = 1
 		main_battle_tank_chassis = 1
+		main_battle_tank_chassis_2 = 1
+		main_battle_tank_chassis_3 = 1
+		automatic_fire_suppression_systems = 1
+		rifled_gun_of_medium_tank = 1
+		first_smoothbore_gun = 1
+		second_generation_tank_gun = 1 
+		armor_tech_1 = 1
+		armor_tech_2 = 1
+		engine_tech_1 = 1
+		engine_tech_2 = 1
 	}
 }
 

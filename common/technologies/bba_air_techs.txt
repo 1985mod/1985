@@ -558,6 +558,7 @@ technologies = {
 	aa_lmg = {
 
 		enable_equipment_modules = { 
+			cw_gun_20mm_1960
 			cw_gun_23mm_1960 
 			cw_gun_30mm_1965 
 			cw_aam_1960

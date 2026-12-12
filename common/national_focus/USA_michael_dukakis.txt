@@ -527,6 +527,7 @@ focus_tree = {
                 ideology = liberalism
                 popularity = 0.03
             }
+            add_stability = 0.05
             add_political_power = 50
 	    }
 	}
@@ -541,7 +542,11 @@ focus_tree = {
         cost = 5
 		
         completion_reward = {
-
+            add_stability = 0.05
+            add_political_power = 25
+            IRQ = {
+                add_ideas = IRQ_frozen_assets_idea
+            }
 	    }
 	}
 
@@ -555,6 +560,9 @@ focus_tree = {
         cost = 5
 		
         completion_reward = {
+            IRQ = {
+                add_ideas = IRQ_international_embargo_idea
+            }
 	    }
 	}
 
@@ -577,6 +585,10 @@ focus_tree = {
                 popularity = 0.03
             }
             add_political_power = -10
+            add_timed_idea = {
+                idea = USA_dukakis_gulf_humiliation_idea
+                days = 240
+            }
 	    }
 	}
 
@@ -595,7 +607,10 @@ focus_tree = {
                 ideology = conservatism
                 popularity = 0.02
             }
-            add_political_power = 25
+            army_experience = 15
+            add_war_support = 0.1
+            add_named_threat = { threat = 5 name = USA_we_need_to_act_more_decisively }
+            add_political_power = 75
 	    }
 	}
 
@@ -742,7 +757,7 @@ focus_tree = {
         cost = 5
 		
         completion_reward = {
-            unlock_decision_category_tooltip = USA_space_programs
+            add_research_slot = 1
 	    }
 	}
 
@@ -944,7 +959,20 @@ focus_tree = {
         }
 		
         completion_reward = {
-            add_war_support = 0.05
+			air_experience = 25
+			army_experience = 15
+			if = {
+				limit = {
+					country_exists = YUG
+					YUG = { has_war = yes }
+				}
+				send_embargo = YUG
+				YUG = {
+					add_stability = -0.10
+					add_war_support = -0.10
+                    country_event = { id = usa.75 days = 2 }
+				}
+			}
 	    }
 	}
 

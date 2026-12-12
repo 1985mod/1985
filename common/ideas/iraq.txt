@@ -85,5 +85,42 @@ ideas = {
 				army_morale_factor = -0.1
 			}
 		}
+
+
+		IRQ_frozen_assets_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				original_tag = IRQ
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				consumer_goods_factor = 0.1
+				production_speed_buildings_factor = -0.2
+			}
+		}
+
+		IRQ_international_embargo_idea = {
+			picture = generic_trade
+
+			allowed = {
+				original_tag = IRQ
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				trade_opinion_factor = -0.8
+				industrial_capacity_factory = -0.20
+				industrial_capacity_dockyard = -0.20
+				political_power_factor = -0.15
+			}
+		}
     }
 }

@@ -1,0 +1,48 @@
+add_namespace = kampuchea
+
+country_event = {
+    id = kampuchea.1
+    title = kampuchea.1.t
+    desc = kampuchea.1.desc
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = kampuchea.1.a
+		remove_ideas = CAM_plan_k5
+		remove_ideas = CAM_legacy_of_year_zero
+		add_stability = 0.15
+	}
+}
+
+country_event = {
+    id = kampuchea.2
+    title = kampuchea.2.t
+    desc = kampuchea.2.desc
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = kampuchea.2.a
+		if = {
+			limit = { has_war_with = VIN }
+			white_peace = VIN
+		}
+		set_capital = { state = 741 }
+		set_cosmetic_tag = CGK_united_kampuchea
+		remove_ideas = CGK_cardamom_strongholds
+		remove_ideas = CGK_thai_corridor
+		remove_ideas = CGK_fragile_coalition
+		add_ideas = CGK_tripartite_compromise
+		set_popularities = {
+			neutrality = 35
+			conservatism = 30
+			communism = 35
+		}
+		add_stability = 0.10
+	}
+}

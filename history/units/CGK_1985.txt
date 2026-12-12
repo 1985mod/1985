@@ -1,0 +1,149 @@
+
+division_template = {
+	name = "kangopl khmerokraham"
+
+	regiments = {
+        infantry = { x = 0 y = 0 }
+        infantry = { x = 0 y = 1 }
+        infantry = { x = 0 y = 2 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }   
+	}
+}
+
+division_template = {
+	name = "angkopheap KPNLF ning ANS"
+
+	regiments = {
+        infantry = { x = 0 y = 0 }
+        infantry = { x = 0 y = 1 }
+        infantry = { x = 0 y = 2 }
+	}
+
+	support = {
+		recon = { x = 0 y = 0 }   
+	}
+}
+
+units = {
+	division = {
+		name = "320. kangopl NADK"
+		location = 13610
+		division_template = "kangopl khmerokraham"	
+		start_experience_factor = 0.4
+	}
+
+	division = {
+		name = "320. kangopl NADK"
+		location = 13610
+		division_template = "kangopl khmerokraham"	
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.8
+	}
+
+	division = {
+		name = "415. kangopl NADK"
+		location = 13609
+		division_template = "kangopl khmerokraham"	
+		start_experience_factor = 0.4
+	}
+
+	division = {
+		name = "415. kangopl NADK"
+		location = 13609
+		division_template = "kangopl khmerokraham"	
+		start_experience_factor = 0.4
+		start_equipment_factor = 0.9
+	}
+
+	division = {
+		name = "450. kangopl NADK"
+		location = 13613
+		division_template = "kangopl khmerokraham"	
+		start_experience_factor = 0.5
+		start_equipment_factor = 0.7
+	}
+
+	division = {
+		name = "450. kangopl NADK"
+		location = 13613
+		division_template = "kangopl khmerokraham"	
+		start_experience_factor = 0.5
+	}
+
+	division = {
+		name = "450. kangopl NADK"
+		location = 13613
+		division_template = "kangopl khmerokraham"	
+		start_experience_factor = 0.5
+		start_equipment_factor = 0.4
+	}
+
+	division = {
+		name = "519. kangopl NADK"
+		location = 4359	
+		division_template = "kangopl khmerokraham"	
+		start_experience_factor = 0.5
+	}
+
+	division = {
+		name = "519. kangopl NADK"
+		location = 4359	
+		division_template = "kangopl khmerokraham"	
+		start_experience_factor = 0.5
+		start_equipment_factor = 0.65
+	}
+
+	division = {
+		name = "920. kangopl NADK"
+		location = 7404
+		division_template = "kangopl khmerokraham"	
+		start_experience_factor = 0.5
+	}
+
+	division = {
+		name = "920. kangopl NADK"
+		location = 7404
+		division_template = "kangopl khmerokraham"	
+		start_experience_factor = 0.5
+		start_equipment_factor = 0.9
+	}
+
+	division = {
+		name = "920. kangopl NADK"
+		location = 10467
+		division_template = "kangopl khmerokraham"	
+		start_experience_factor = 0.5
+		start_experience_factor = 0.2
+	}
+
+
+	division = {
+		name = "1. KPNLF brigade"
+		location = 13611
+		division_template = "angkopheap KPNLF ning ANS"	
+		start_experience_factor = 0.2
+	}
+
+	division = {
+		name = "2. KPNLF brigade"
+		location = 13611
+		division_template = "angkopheap KPNLF ning ANS"	
+		start_experience_factor = 0.2
+	}
+
+	division = {
+		name = "Sihanoukist Army"
+		location = 10467
+		division_template = "angkopheap KPNLF ning ANS"	
+		start_experience_factor = 0.2
+	}
+
+	division = {
+		name = "2. Sihanoukist Army"
+		location = 13612
+		division_template = "angkopheap KPNLF ning ANS"	
+		start_experience_factor = 0.3
+	}
+}

@@ -107,5 +107,27 @@ ideas = {
 				stability_factor = 0.1
 			}
 		}
+
+		YUG_nato_air_strikes_debuff = {
+			picture = generic_air_payment
+
+			allowed = {
+				original_tag = YUG
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_factor = -0.20
+				army_speed_factor = -0.15
+				supply_consumption_factor = 0.20
+				production_speed_buildings_factor = -0.25
+				war_support_weekly = -0.005
+			}
+		}
 	}
 }

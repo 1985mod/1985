@@ -515,6 +515,75 @@ on_actions = {
                     }
                 }
             }
+            if = {
+                limit = {
+                    FROM = {
+                        tag = CAM
+                    }
+                    ROOT = {
+                        tag = CGK
+                    }
+                }
+
+                CAM = {
+                    country_event = { id = kampuchea.1 days = 5 }
+                    white_peace = CGK
+                    annex_country = {
+                        target = CGK
+                        transfer_troops = no
+                    }
+                }
+				CGK = {
+					remove_state_core = 741
+					remove_state_core = 1087
+				}
+            }
+            if = {
+                limit = {
+                    FROM = {
+                        tag = VIN
+                    }
+                    ROOT = {
+                        tag = CGK
+                    }
+                }
+
+                CAM = {
+                    country_event = { id = kampuchea.1 days = 5 }
+                    white_peace = CKG
+                    annex_country = {
+                        target = CKG
+                        transfer_troops = no
+                    }
+                }
+				CKG = {
+					remove_state_core = 741
+					remove_state_core = 1087
+				}
+            }
+            if = {
+                limit = {
+                    FROM = {
+                        tag = CGK
+                    }
+                    ROOT = {
+                        tag = CAM
+                    }
+                }
+
+                CGK = {
+                    country_event = { id = kampuchea.2 days = 5 }
+                    white_peace = CAM
+                    annex_country = {
+                        target = CAM
+                        transfer_troops = no
+                    }
+                }
+				CAM = {
+					remove_state_core = 741
+					remove_state_core = 1087
+				}
+            }
         }
     }
 }

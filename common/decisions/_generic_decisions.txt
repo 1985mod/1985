@@ -48,7 +48,7 @@ corruption_category = {
 
         modifier = {
 			political_power_gain = -0.25
-            stability_weekly_factor = 0.0005
+            stability_weekly_factor = 0.003
         }
 
 		complete_effect = {

@@ -7,16 +7,91 @@ set_research_slots = 2
 set_technology = {
 	infantry_1960_weapon = 1
 	infantry_1970_weapon = 1
+	light_machine_guns = 1
 	anti_tank_grenade_launcher = 1
+	upgraded_grenade_launcher = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	switching_to_diesel = 1
+	mechanised_infantry = 1
+	armored_car1 = 1
+	paratroopers = 1
+	tech_mountaineers = 1
 	tech_recon = 1
 	tech_support = 1		
 	tech_engineers = 1
 	tech_military_police = 1
-	tech_mountaineers = 1
-	motorised_infantry = 1
-	paratroopers = 1
 	artillery1 = 1
+	artillery2 = 1
+	rocket_artillery = 1
+	antiair1 = 1
+	fire_control_automation_1975 = 1
+	transistor_computers = 1
+	pulse_radars = 1
+	standardization_and_assembly_lines = 1
+	cnc_machines = 1
+	precast_reinforced_concrete = 1
+	quarrying = 1
+}
 
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		basic_light_tank = 1
+		main_battle_tank = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		gwtank_chassis = 1
+		basic_light_tank_chassis = 1
+		main_battle_tank_chassis = 1
+		main_battle_tank_chassis_2 = 1
+		rifled_gun_of_medium_tank = 1
+		first_smoothbore_gun = 1
+		second_generation_tank_gun = 1 
+		armor_tech_1 = 1
+		engine_tech_1 = 1
+	}
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_air_oob = "SOV_1985_air"
+	set_technology = {
+		iw_small_airframe = 1
+		basic_small_airframe = 1
+		iw_medium_airframe = 1
+		basic_medium_airframe = 1
+		iw_large_airframe = 1
+		basic_large_airframe = 1
+		engines_1 = 1
+		engines_2 = 1
+		aa_lmg = 1
+		aa_hmg = 1
+		early_bombs = 1
+		aircraft_construction = 1
+		air_torpedoe_1 = 1
+		bba_early_transport_plane = 1
+	}
+
+	else = {
+		set_technology = {
+			early_fighter = 1
+			cv_early_fighter = 1
+			cv_naval_bomber1 = 1
+			cv_CAS1 = 1
+			naval_bomber1 = 1
+			CAS1 = 1
+			early_bomber = 1
+			early_transport_plane = 1
+		}
+	}
 }
 
 set_politics = {

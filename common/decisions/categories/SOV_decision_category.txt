@@ -156,3 +156,20 @@ SOV_baltic_negotiations = {
 		has_completed_focus = SOV_baltic_negotiations
 	}
 }
+
+SOV_august_coup_cat = {
+
+    icon = generic_democracy
+	  
+	priority = 90
+	  
+	allowed = {
+		original_tag = SOV
+	}
+	  
+	visible = {
+		country_exists = SOV
+		has_completed_focus = SOV_stick_to_yeltsins_side
+		has_country_flag = start_sec_country_flag
+	}
+}

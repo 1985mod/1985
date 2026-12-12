@@ -720,8 +720,8 @@ equipment_modules = {
 			}
 		}
 		add_stats = {
-			build_cost_ic = 10
-			breakthrough = 35
+			build_cost_ic = 7.5
+			breakthrough = 30
 		}
 		dismantle_cost_ic = 1
 		xp_cost = 2

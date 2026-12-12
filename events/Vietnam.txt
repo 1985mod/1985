@@ -1,0 +1,53 @@
+add_namespace = vietnam
+
+country_event = {
+    id = vietnam.1
+    title = vietnam.1.t
+    desc = vietnam.1.desc
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = VIN
+		date > 1989.9.20
+		CAM = {
+			exists = yes
+			has_war_with = CGK
+		}
+	}
+
+	option = {
+		name = vietnam.1.a
+
+		VIN = {
+			end_puppet = CAM
+		}
+
+		if = {
+			limit = { has_war_with = CGK }
+			white_peace = CGK
+		}
+
+		CAM = {
+			country_event = { id = vietnam.2 days = 1 }
+		}
+	}
+}
+
+country_event = {
+    id = vietnam.2
+    title = vietnam.2.t
+    desc = vietnam.2.desc
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = vietnam.2.a
+		set_cosmetic_tag = CAM_state_of_cambodia
+		remove_ideas = CAM_vietnamese_shield
+		add_stability = 0.10
+		add_war_support = 0.10
+	}
+}

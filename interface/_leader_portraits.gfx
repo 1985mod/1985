@@ -52,6 +52,16 @@ spriteTypes = {
 		textureFile = "gfx/leaders/SOV/Portrait_Zhirinovsky.dds"
 	}
 
+	spriteType = {
+		name = GFX_Portrait_vladimir_kryuchkov
+		textureFile = "gfx/leaders/SOV/Portrait_vladimir_kryuchkov.dds"
+	}
+
+	spriteType = {
+		name = GFX_Portrait_oleg_shenin
+		textureFile = "gfx/leaders/SOV/Portrait_oleg_shenin.dds"
+	}
+	
     ##USA##
 	spriteType = {
 		name = GFX_portrait_USA_ronald_reagan
@@ -780,6 +790,11 @@ spriteTypes = {
 	spriteType = {
 		name = GFX_Portrait_Heng_Samrin
 		texturefile = "gfx/leaders/CAM/Portrait_Heng_Samrin.dds"
+	}
+
+	spriteType = {
+		name = GFX_Portrait_pol_pot
+		texturefile = "gfx/leaders/CAM/Portrait_pol_pot.dds"
 	}
 	
 	## VIN ##

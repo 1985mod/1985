@@ -1,10 +1,10 @@
-﻿focus_tree = {
+focus_tree = {
     id = soviet_gorbachev_focus_part_three
 
     country = {
         factor = 0
         modifier = {
-            add = 1
+            add = 200000
             tag = SOV
         }
     }
@@ -623,6 +623,7 @@
 
         completion_reward = {
             add_ideas = SOV_arms_race
+            add_ideas = closed_economy
             add_political_power = 50
         }
     }
@@ -825,9 +826,19 @@
         }
 
         completion_reward = {
+			add_popularity = {
+				ideology = socialism
+				popularity = 0.4
+			}
             set_global_flag = ussr_not_collapsed
             set_cosmetic_tag = SOV_USS
-            load_focus_tree = soviet_gorbachev_victory
+            load_focus_tree = SOV_soviet_gorbachev_uss_focus
+            country_event = { id = soviet_union.45 }
+            hidden_effect = {
+                set_global_flag = sov_formation_uss
+                set_global_flag = super_event_visible
+                play_song = "born_in_ussr_name"
+            }
         }
     }
 
@@ -886,7 +897,7 @@
         completion_reward = {
             country_event = { id = soviet_union.38 }
             hidden_effect = {
-                country_event = { id = russia.28 days = 15 }
+                RUS = { country_event = { id = russia.28 days = 15 } }
             }
         }
     }
@@ -970,7 +981,12 @@
         }
         
         completion_reward = {
-
+			set_country_flag = SOV_yanayev_kept_in_office
+			add_stability = 0.08
+			add_political_power = 50
+			add_ideas = SOV_conservative_compromise_idea
+			country_event = { id = soviet_union.96 days = 1 }
+			custom_effect_tooltip = SOV_keep_yanayev_tt
         }
     }
 
@@ -989,7 +1005,15 @@
         }
 
         completion_reward = {
-
+            add_political_power = 50
+			add_popularity = {
+				ideology = conservatism
+				popularity = 0.08
+			}
+            hidden_effect =  {
+                country_event = { id = soviet_union.39 hours = 126 }
+                country_event = { id = soviet_union.41 hours = 123 }
+            }           
         }
     }
 

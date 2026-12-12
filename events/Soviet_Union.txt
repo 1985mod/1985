@@ -1127,6 +1127,7 @@ country_event = {
     option = {
         name = soviet_union.32.a
         add_political_power = 25
+		activate_advisor = SOV_gennady_yanaev
     }
 }
 
@@ -1275,6 +1276,12 @@ country_event = {
 
     immediate = {
         release = RUS
+        RUS = {
+            set_politics = {
+                ruling_party = conservatism
+                elections_allowed = yes
+            }
+        }
     }
 
     option = {
@@ -1289,49 +1296,13 @@ country_event = {
 				is_ai = no
 			}
 		}
-        RUS = {
-            set_politics = {
-                ruling_party = conservatism
-                elections_allowed = yes
-            }
-        }
 		news_event = { id = news.32 hours = 12 }
     }
 	option = {
 		name = soviet_union.38.b
 		trigger = { is_ai = no }
 		RUS = { change_tag_from = SOV }
-        RUS = {
-            set_politics = {
-                ruling_party = conservatism
-                elections_allowed = yes
-            }
-        }
-        country_event = { id = soviet_union.777 hours = 1 }
 		news_event = { id = news.32 hours = 12 }
-	}
-}
-
-country_event = {
-	id = soviet_union.777
-	hidden = yes
-	is_triggered_only = yes
-
-	immediate = {
-		set_temp_variable = { var = num_of_civ value = num_of_civilian_factories }
-		multiply_temp_variable = { var = num_of_civ value = 15 }
-
-		set_temp_variable = { var = num_of_mil value = num_of_military_factories }
-		multiply_temp_variable = { var = num_of_mil value = 10 }
-
-		set_temp_variable = { var = num_of_naval value = num_of_naval_factories }
-		multiply_temp_variable = { var = num_of_naval value = 10 }
-
-		set_variable = { var = real_gdp value = num_of_civ }
-		add_to_variable = { var = real_gdp value = num_of_mil }
-		add_to_variable = { var = real_gdp value = num_of_naval }
-
-		set_variable = { var = nominal_gdp value = real_gdp }
 	}
 }
 
@@ -1365,6 +1336,12 @@ country_event = {
 		set_global_flag = sov_start_sec_flag
 		set_global_flag = super_event_visible
 		play_song = "victory_sec_name"
+		if = {
+			limit = {
+				has_completed_focus = SOV_stick_to_yeltsins_side
+			}
+			unlock_decision_category_tooltip = SOV_august_coup_cat
+		}
     }
 }
 
@@ -2262,7 +2239,8 @@ country_event = {
 			base = 100
 		}
 		add_political_power = 50
-		add_stability = 0.05
+		add_stability = 0.15
+		country_event = { id = soviet_union.90 hours = 6 }
     }
 }
 
@@ -3342,3 +3320,192 @@ country_event = {
 		add_stability = 0.1
     }
 }
+
+country_event = {
+	id = soviet_union.90
+	title = soviet_union.90.t
+	desc = soviet_union.90.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.90.a
+		retire_character = SOV_gennady_yanaev
+		promote_character = SOV_vladimir_kryuchkov
+		custom_effect_tooltip = SOV_kryuchkov_takes_power_tt
+		hidden_effect = {
+			load_focus_tree = {
+				tree = SOV_kryuchkov_focus_tree
+				keep_completed = no
+			}
+		}
+	}
+
+	option = {
+		name = soviet_union.90.b
+		retire_character = SOV_gennady_yanaev
+        add_country_leader_role = {
+            character = SOV_dmitry_yazov
+            promote_leader = yes
+            country_leader = {
+                ideology = stalinism
+                expire = "2014.1.1.1"
+            }
+        }
+		custom_effect_tooltip = SOV_yazov_takes_power_tt
+		hidden_effect = {
+			load_focus_tree = {
+				tree = SOV_yazov_focus_tree
+				keep_completed = no
+			}
+		}
+	}
+
+	option = {
+		name = soviet_union.90.c
+		retire_character = SOV_gennady_yanaev
+		promote_character = SOV_oleg_shenin
+		custom_effect_tooltip = SOV_shenin_takes_power_tt
+		hidden_effect = {
+			load_focus_tree = {
+				tree = SOV_shenin_focus_tree
+				keep_completed = no
+			}
+		}
+	}
+}
+
+country_event = {
+	id = soviet_union.91
+	title = soviet_union.91.t
+	desc = soviet_union.91.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.91.a
+		ai_chance = { factor = 70 }
+		SOV = {
+			annex_country = { target = MOL transfer_troops = yes }
+		}
+	}
+
+	option = {
+		name = soviet_union.91.b
+		ai_chance = { factor = 30 }
+		SOV = {
+			declare_war_on = { target = MOL type = annex_everything }
+		}
+	}
+}
+
+country_event = {
+	id = soviet_union.92
+	title = soviet_union.92.t
+	desc = soviet_union.92.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.92.a
+		ai_chance = { factor = 50 }
+		SOV = {
+			annex_country = { target = GEO transfer_troops = yes }
+		}
+	}
+
+	option = {
+		name = soviet_union.92.b
+		ai_chance = { factor = 50 }
+		SOV = {
+			declare_war_on = { target = GEO type = annex_everything }
+		}
+	}
+}
+
+country_event = {
+	id = soviet_union.93
+	title = soviet_union.93.t
+	desc = soviet_union.93.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.93.a
+		ai_chance = { factor = 75 }
+		SOV = {
+			annex_country = { target = ARM transfer_troops = yes }
+		}
+	}
+
+	option = {
+		name = soviet_union.93.b
+		ai_chance = { factor = 25 }
+		SOV = {
+			declare_war_on = { target = ARM type = annex_everything }
+		}
+	}
+}
+
+country_event = {
+	id = soviet_union.94
+	title = soviet_union.94.t
+	desc = soviet_union.94.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.94.a
+		ai_chance = { factor = 95 }
+		SOV = { add_to_faction = DDR }
+	}
+
+	option = {
+		name = soviet_union.94.b
+		ai_chance = { factor = 5 }
+	}
+}
+
+country_event = {
+	id = soviet_union.95
+	title = soviet_union.95.t
+	desc = soviet_union.95.d
+	picture = GFX_report_state_emergency_committee
+
+	is_triggered_only = yes
+
+	option = {
+		name = sov_coup.95.a
+		retire_character = SOV_mikhail_gorbachev
+		promote_character = SOV_gennady_yanaev
+		complete_national_focus = SOV_victory
+		complete_national_focus = SOV_determine_the_composition
+	}
+}
+
+country_event = {
+	id = soviet_union.96
+	title = soviet_union.96.t
+	desc = soviet_union.96.d
+	picture = GFX_report_iii_congress_of_peoples_deputies_rsfsr
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.96.a
+		add_political_power = -40
+		add_stability = 0.03
+	}
+
+	option = {
+		name = soviet_union.96.b
+		add_stability = -0.05
+		add_war_support = 0.05
+		add_popularity = {
+			ideology = communism
+			popularity = 0.08
+		}
+	}
+}
+
+

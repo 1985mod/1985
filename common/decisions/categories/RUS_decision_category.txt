@@ -75,3 +75,32 @@ RUS_lisbon_protocol = {
 
 	priority = 90
 }
+
+RUS_balance_of_power_category = {
+	icon = GFX_decision_category_power_struggle
+	
+	allowed = {
+		original_tag = RUS
+	}
+	
+	priority = 90
+	
+	visible = {
+		
+	}
+}
+
+RUS_post_soviet_conflicts = {
+    icon = border_conflicts
+	  
+	priority = 90
+	  
+	allowed = {
+	    original_tag = RUS
+	}
+	  
+	visible = {
+        has_country_flag = post_soviet_conflicts_flag
+		original_tag = RUS
+	}
+}

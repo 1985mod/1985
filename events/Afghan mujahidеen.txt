@@ -29,7 +29,8 @@ country_event = {
     option = {
         name = amn.1.a
         set_cosmetic_tag = AFS_islamic_state_of_afghanistan
-        add_stability = 0.03
+        add_stability = 0.05
+        set_capital = { state = 1063 }
 		set_politics = {
 			ruling_party = neutrality
 			elections_allowed = no
