@@ -1825,83 +1825,83 @@ spriteTypes = {
 	### INDUSRTY TECH ###
 	
 	SpriteType = {
-		name = "GFX_excavation5_medium"
-		texturefile = "gfx/interface/technologies/excavation5.dds"
+		name = "GFX_standardization_and_assembly_lines_medium"
+		texturefile = "gfx/interface/technologies/standardization_and_assembly_lines.dds"
 	}	
 	
 	SpriteType = {
-		name = "GFX_excavation4_medium"
-		texturefile = "gfx/interface/technologies/excavation4.dds"
+		name = "GFX_cnc_machines_medium"
+		texturefile = "gfx/interface/technologies/cnc_machines.dds"
 	}		
 	
 	SpriteType = {
-		name = "GFX_excavation3_medium"
-		texturefile = "gfx/interface/technologies/excavation3.dds"
+		name = "GFX_high_precision_machining_medium"
+		texturefile = "gfx/interface/technologies/high_precision_machining.dds"
 	}	
 	
 	SpriteType = {
-		name = "GFX_excavation2_medium"
-		texturefile = "gfx/interface/technologies/excavation2.dds"
+		name = "GFX_processing_refractory_alloys_medium"
+		texturefile = "gfx/interface/technologies/processing_refractory_alloys.dds"
 	}	
 	
 	SpriteType = {
-		name = "GFX_excavation1_medium"
-		texturefile = "gfx/interface/technologies/excavation1.dds"
+		name = "GFX_automatic_welding_medium"
+		texturefile = "gfx/interface/technologies/automatic_welding.dds"
 	}
 	
 	SpriteType = {
-		name = "GFX_basic_machine_tools_medium"
-		texturefile = "gfx/interface/technologies/basic_machine_tools.dds"
+		name = "GFX_automatic_production_lines_medium"
+		texturefile = "gfx/interface/technologies/automatic_production_lines.dds"
 	}	
 	
 	SpriteType = {
-		name = "GFX_improved_machine_tools_medium"
-		texturefile = "gfx/interface/technologies/improved_machine_tools.dds"
+		name = "GFX_container_shipping_medium"
+		texturefile = "gfx/interface/technologies/container_shipping.dds"
 	}
 
 	SpriteType = {
-		name = "GFX_advanced_machine_tools_medium"
-		texturefile = "gfx/interface/technologies/advanced_machine_tools.dds"
+		name = "GFX_barcoding_and_palletizing_medium"
+		texturefile = "gfx/interface/technologies/barcoding_and_palletizing.dds"
 	}
 
 	SpriteType = {
-		name = "GFX_assembly_line_production_medium"
-		texturefile = "gfx/interface/technologies/assembly_line_production.dds"
+		name = "GFX_digital_logistics_networks_medium"
+		texturefile = "gfx/interface/technologies/digital_logistics_networks.dds"
 	}
 
 	SpriteType = {
-		name = "GFX_flexible_line_medium"
-		texturefile = "gfx/interface/technologies/flexible_line.dds"
+		name = "GFX_processing_centers_medium"
+		texturefile = "gfx/interface/technologies/processing_centers.dds"
 	}
 
 	SpriteType = {
-		name = "GFX_streamlined_line_medium"
-		texturefile = "gfx/interface/technologies/streamlined_line.dds"
+		name = "GFX_flexible_production_systems_medium"
+		texturefile = "gfx/interface/technologies/flexible_production_systems.dds"
 	}	
 
 	SpriteType = {
-		name = "GFX_equipment_conversion_medium"
-		texturefile = "gfx/interface/technologies/equipment_conversion.dds"
+		name = "GFX_warehouse_automation_medium"
+		texturefile = "gfx/interface/technologies/warehouse_automation.dds"
 	}
 
 	SpriteType = {
-		name = "GFX_equipment_conversion2_medium"
-		texturefile = "gfx/interface/technologies/equipment_conversion2.dds"
+		name = "GFX_computer_aided_design_medium"
+		texturefile = "gfx/interface/technologies/computer_aided_design.dds"
 	}
 
 	SpriteType = {
-		name = "GFX_improved_equipment_conversion_medium"
-		texturefile = "gfx/interface/technologies/coal_efficiency1.dds"
+		name = "GFX_industrial_robots_medium"
+		texturefile = "gfx/interface/technologies/industrial_robots.dds"
 	}
 
 	SpriteType = {
-		name = "GFX_advanced_equipment_conversion_medium"
-		texturefile = "gfx/interface/technologies/coal_efficiency2.dds"
+		name = "GFX_artificial_intelligence_in_manufacturing_medium"
+		texturefile = "gfx/interface/technologies/artificial_intelligence_in_manufacturing.dds"
 	}
 
 	SpriteType = {
-		name = "GFX_improved_factory_conversion_medium"
-		texturefile = "gfx/interface/technologies/factory_conversion.dds"
+		name = "GFX_precast_reinforced_concrete_medium"
+		texturefile = "gfx/interface/technologies/precast_reinforced_concrete.dds"
 	}
 
 	SpriteType = {

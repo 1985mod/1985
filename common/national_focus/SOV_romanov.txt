@@ -783,6 +783,10 @@ focus_tree = {
 
         will_lead_to_war_with = USA
 
+        available = {
+            has_war = no
+        }
+
 		select_effect = {
 			USA = { country_event = { id = usa.66 days = 30 } }
 		}

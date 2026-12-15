@@ -629,6 +629,7 @@ country_event = {
         name = soviet_union.12.a
         set_country_flag = SOV_affairs_of_the_republics
 		mark_focus_tree_layout_dirty = yes
+		add_ideas = SOV_parade_of_sovereignties_idea
     }
 }
 
@@ -1573,6 +1574,12 @@ country_event = {
 				end_civil_wars = no
 			}
 		}
+		if = {
+			limit = {
+				has_idea = SOV_parade_of_sovereignties_idea 
+			}
+			remove_ideas = SOV_parade_of_sovereignties_idea
+		}
 		hidden_effect = {
 			retire_ideology_leader = communism
 			set_variable = { var = SOV.discontent_of_the_republics value = 3 }
@@ -1812,15 +1819,14 @@ country_event = {
 
     option = {
         name = soviet_union.58.a
-		ARM = {
-			add_state_core = 1054
-		}
+		add_political_power = -30
+		add_stability = -0.03
     }
     option = {
         name = soviet_union.58.b
-		AZR = {
-			add_state_core = 1054
-		}
+		add_political_power = -60
+		add_stability = -0.05
+		add_war_support = 0.03
     }
 }
 
@@ -3505,6 +3511,27 @@ country_event = {
 			ideology = communism
 			popularity = 0.08
 		}
+	}
+}
+
+country_event = {
+	id = soviet_union.97
+	title = soviet_union.97.t
+	desc = soviet_union.97.d
+	picture = GFX_report_iii_congress_of_peoples_deputies_rsfsr
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.97.a
+		add_political_power = 30
+		add_stability = -0.04
+	}
+
+	option = {
+		name = soviet_union.97.b
+		add_political_power = -50
+		add_war_support = 0.03
 	}
 }
 

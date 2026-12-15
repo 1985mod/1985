@@ -1,9 +1,32 @@
 calculate_nominal_gdp_effect = { 
     every_country = { 
+
         if = {
             limit = { NOT = { has_variable = money_supply } }
+            
+            set_temp_variable = { var = init_civ value = num_of_civilian_factories }
+            multiply_temp_variable = { var = init_civ value = 15 }
+            set_temp_variable = { var = init_mil value = num_of_military_factories }
+            multiply_temp_variable = { var = init_mil value = 10 }
+            set_temp_variable = { var = init_naval value = num_of_naval_factories }
+            multiply_temp_variable = { var = init_naval value = 10 }
+
+            set_variable = { var = real_gdp value = init_civ }
+            add_to_variable = { var = real_gdp value = init_mil }
+            add_to_variable = { var = real_gdp value = init_naval }
+
             set_variable = { var = money_supply value = real_gdp }
+            set_variable = { var = nominal_gdp value = real_gdp }
+            
+            set_variable = { var = velocity value = 1.16 }
+            
+            set_variable = { var = inflation_rate value = 0 }
+            set_variable = { var = old_inflation value = 0 }
+            
+            set_variable = { var = prev_real_gdp value = real_gdp }
+            set_variable = { var = smooth_interest_rate value = 5 }
         }
+
         if = {
             limit = { check_variable = { velocity < 0.5 } }
             set_variable = { var = velocity value = 0.5 }
@@ -12,8 +35,10 @@ calculate_nominal_gdp_effect = {
             limit = { check_variable = { velocity > 3 } }
             set_variable = { var = velocity value = 3 }
         }
+        
         set_variable = { var = nominal_gdp value = money_supply }
         multiply_variable = { var = nominal_gdp value = velocity }
+        
         set_variable = { var = nominal_gdp_divided_by_1000 value = nominal_gdp }
         divide_variable = { var = nominal_gdp_divided_by_1000 value = 1000 }
     }
@@ -197,25 +222,25 @@ tax_effect = {
     divide_variable = { var = vat_tax value = 365 }
 
     set_variable = { var = export_oil value = resource_exported@oil }
-    multiply_variable = { var = export_oil value = 0.04 }
+    multiply_variable = { var = export_oil value = 0.018 }
 
     set_variable = { var = export_tungsten value = resource_exported@tungsten }
-    multiply_variable = { var = export_tungsten value = 0.03 }
+    multiply_variable = { var = export_tungsten value = 0.02 }
 
     set_variable = { var = export_aluminum value = resource_exported@aluminum }
-    multiply_variable = { var = export_aluminum value = 0.3 }
+    multiply_variable = { var = export_aluminum value = 0.02 }
 
     set_variable = { var = export_steel value = resource_exported@steel }
-    multiply_variable = { var = export_steel value = 0.034 }
+    multiply_variable = { var = export_steel value = 0.018 }
 
     set_variable = { var = export_chromium value = resource_exported@chromium }
-    multiply_variable = { var = export_chromium value = 0.037 }
+    multiply_variable = { var = export_chromium value = 0.02 }
 
     set_variable = { var = export_rubber value = resource_exported@rubber }
-    multiply_variable = { var = export_rubber value = 0.036 }
+    multiply_variable = { var = export_rubber value = 0.018 }
 
     set_variable = { var = export_coal value = resource_exported@coal }
-    multiply_variable = { var = export_coal value = 0.02 }
+    multiply_variable = { var = export_coal value = 0.008 }
 
     set_variable = { var = resource_revenue value = export_oil }
     add_to_variable = { var = resource_revenue value = export_tungsten }
@@ -629,26 +654,6 @@ tax_effect = {
     multiply_variable = { var = defense_expenditure value = army_multiplier }
     multiply_variable = { var = defense_expenditure value = corruption_k }
 
-    set_variable = { var = expense_budget value = administration_expenditure }
-    add_to_variable = { var = expense_budget value = education_expenditure }
-    add_to_variable = { var = expense_budget value = welfare_expenditure }
-    add_to_variable = { var = expense_budget value = defense_expenditure }
-    add_to_variable = { var = expense_budget value = current_research_cost }
-    add_to_variable = { var = expense_budget value = debt_service_cost }
-    add_to_variable = { var = expense_budget value = modifier@expense_growth_factor }
-
-    # Money supply
-    add_to_variable = { var = money_supply value = expense_budget }
-    subtract_from_variable = { var = money_supply value = income_budget }
-    add_to_variable = { var = money_supply value = resource_revenue }
-
-    subtract_from_variable = { var = money_supply value = debt_service_cost }
-
-    if = {
-        limit = { check_variable = { money_supply < 0 } }
-        set_variable = { var = money_supply value = 0 }
-    }
-
     set_variable = { var = science_budget_ratio value = 0.005 }
 
     set_temp_variable = { var = science_wealth_bonus value = gdp_per_capita }
@@ -688,6 +693,24 @@ tax_effect = {
         limit = { check_variable = { debt_service_cost < 0 } }
         set_variable = { var = debt_service_cost value = 0 }
     }
+
+    set_variable = { var = expense_budget value = administration_expenditure }
+    add_to_variable = { var = expense_budget value = education_expenditure }
+    add_to_variable = { var = expense_budget value = welfare_expenditure }
+    add_to_variable = { var = expense_budget value = defense_expenditure }
+    add_to_variable = { var = expense_budget value = current_research_cost }
+    add_to_variable = { var = expense_budget value = debt_service_cost }
+    add_to_variable = { var = expense_budget value = modifier@expense_growth_factor }
+
+    # Money supply
+    add_to_variable = { var = money_supply value = expense_budget }
+    subtract_from_variable = { var = money_supply value = income_budget }
+    subtract_from_variable = { var = money_supply value = debt_service_cost }
+
+    if = {
+        limit = { check_variable = { money_supply < 0 } }
+        set_variable = { var = money_supply value = 0 }
+    }
 }
 
 corruption_effect = {
@@ -715,80 +738,52 @@ corruption_effect = {
 
 velocity_effect = {
     every_country = {
-        set_temp_variable = { var = inflation_rate_temp value = inflation_rate }
-        if = {
-            limit = { check_variable = { inflation_rate < -149 } }
-            set_temp_variable = { var = inflation_rate_temp value = -149 }
-        }
 
-        set_variable = { var = velocity value = 1.15 } 
+        set_variable = { var = velocity value = 1.16 }
 
-        set_temp_variable = { var = temp_velocity_interest_rate value = interest_rate }
-        multiply_temp_variable = { var = temp_velocity_interest_rate value = interest_rate }
-        divide_temp_variable = { var = temp_velocity_interest_rate value = 200 } 
-        
         if = {
-            limit = { check_variable = { temp_velocity_interest_rate > 1.0 } }
-            set_temp_variable = { var = temp_velocity_interest_rate value = 1.0 }
-        }
-        
-        subtract_from_variable = { var = velocity value = temp_velocity_interest_rate }
-        
-        if = {
-            limit = { check_variable = { temp_velocity_interest_rate_2 < 0.1 } }
-            set_temp_variable = { var = temp_velocity_interest_rate_2 value = 0.1 }
-        }
-        
-        divide_temp_variable = { var = temp_velocity_interest_rate value = temp_velocity_interest_rate_2 }
-        multiply_temp_variable = { var = temp_velocity_interest_rate value = 1.7 }
-
-        set_temp_variable = { var = temp_inflation_rate value = inflation_rate_temp }
-        add_to_temp_variable = { var = temp_inflation_rate value = 50 }
-        set_temp_variable = { var = temp_inflation_rate_2 value = inflation_rate_temp }
-        add_to_temp_variable = { var = temp_inflation_rate_2 value = 150 }
-        
-        divide_temp_variable = { var = temp_inflation_rate value = temp_inflation_rate_2 }
-        multiply_temp_variable = { var = temp_inflation_rate value = 0.55 }
-        
-        subtract_from_variable = { var = velocity value = temp_velocity_interest_rate }
-        add_to_variable = { var = velocity value = temp_inflation_rate }
-        
-        if = {
-            limit = { check_variable = { velocity < 0.01 } }
-            set_variable = { var = velocity value = 0.01 }
-        }
-        if = {
-            limit = { check_variable = { velocity > 3 } }
-            set_variable = { var = velocity value = 3 }
+            limit = { NOT = { has_variable = smooth_interest_rate } }
+            set_variable = { var = smooth_interest_rate value = interest_rate }
         }
 
         if = {
-            limit = { 
-                check_variable = { debt_to_gdp > 70 } 
-                check_variable = { debt_to_gdp <= 250 }
+            limit = { check_variable = { smooth_interest_rate < interest_rate } }
+            add_to_variable = { var = smooth_interest_rate value = 1 }
+            if = {
+                limit = { check_variable = { smooth_interest_rate > interest_rate } }
+                set_variable = { var = smooth_interest_rate value = interest_rate }
             }
-            set_temp_variable = { var = debt_velocity_temp value = debt_to_gdp }
-            subtract_from_temp_variable = { var = debt_velocity_temp value = 70 }
-            divide_temp_variable = { var = debt_velocity_temp value = 100 }
-            
-            set_temp_variable = { var = debt_penalty value = debt_velocity_temp }
-            multiply_temp_variable = { var = debt_penalty value = 0.5 }
-            subtract_from_variable = { var = velocity value = debt_penalty }
         }
 
+        else_if = {
+            limit = { check_variable = { smooth_interest_rate > interest_rate } }
+            subtract_from_variable = { var = smooth_interest_rate value = 1 }
+            if = {
+                limit = { check_variable = { smooth_interest_rate < interest_rate } }
+                set_variable = { var = smooth_interest_rate value = interest_rate }
+            }
+        }
+
+        set_temp_variable = { var = temp_velocity_interest_rate value = 0 }
+
         if = {
-            limit = { check_variable = { debt_to_gdp > 250 } }
-            set_temp_variable = { var = debt_panic_temp value = debt_to_gdp }
-            subtract_from_temp_variable = { var = debt_panic_temp value = 250 }
-            divide_temp_variable = { var = debt_panic_temp value = 100 }
-            
-            multiply_temp_variable = { var = debt_panic_temp value = 1.5 } 
+            limit = { check_variable = { smooth_interest_rate >= 0 } }
+            set_temp_variable = { var = rate_penalty value = smooth_interest_rate }
+            multiply_temp_variable = { var = rate_penalty value = smooth_interest_rate }
+            divide_temp_variable = { var = rate_penalty value = 400 } 
             
             if = {
-                limit = { check_variable = { debt_panic_temp > 1.5 } }
-                set_temp_variable = { var = debt_panic_temp value = 1.5 }
+                limit = { check_variable = { rate_penalty > 0.8 } }
+                set_temp_variable = { var = rate_penalty value = 0.8 }
             }
-            add_to_variable = { var = velocity value = debt_panic_temp }
+            set_temp_variable = { var = temp_velocity_interest_rate value = rate_penalty }
         }
+        else = {
+            set_temp_variable = { var = rate_bonus value = smooth_interest_rate }
+            multiply_temp_variable = { var = rate_bonus value = 0.05 }
+            set_temp_variable = { var = temp_velocity_interest_rate value = rate_bonus }
+        }
+
+        subtract_from_variable = { var = velocity value = temp_velocity_interest_rate }
     }
 }   

@@ -223,6 +223,94 @@ SOV_cold_war = {
 	}
 }
 
+SOV_perestroika_early_cat = {
+
+	SOV_invest_machine_tools = {
+		icon = generic_industry
+		cost = 40
+		days_re_enable = 90
+		visible = { has_completed_focus = SOV_acceleration_course }
+
+		complete_effect = {
+			add_timed_idea = {
+				idea = SOV_acceleration_machine_tools_idea
+				days = 90
+			}
+		}
+	}
+
+	SOV_build_new_microdistricts = {
+		icon = generic_construct_civ_factory
+		cost = 35
+		days_re_enable = 120
+		visible = { has_completed_focus = SOV_housing_2000_program }
+
+		complete_effect = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = SOV }
+				add_extra_state_shared_building_slots = 1
+			}
+			add_stability = 0.02
+		}
+	}
+
+	SOV_glasnost_rein_in_press = {
+		icon = generic_political_discourse
+		cost = 50
+		days_re_enable = 90
+		visible = { has_completed_focus = SOV_politics_of_glasnost }
+
+		complete_effect = {
+			add_stability = 0.05
+			add_popularity = {
+				ideology = communism
+				popularity = 0.03
+			}
+		}
+	}
+
+	SOV_broadcast_congress_debates = {
+		icon = generic_political_discourse
+		cost = 30
+		fire_only_once = yes
+		visible = { has_completed_focus = SOV_elections_of_peoples_deputies_of_the_ussr }
+
+		complete_effect = {
+			add_political_power = 75
+			add_stability = -0.04
+		}
+	}
+
+	SOV_negotiate_with_miners = {
+		icon = generic_industry
+		cost = 50
+		days_re_enable = 120
+		visible = { has_completed_focus = SOV_law_on_cooperation }
+
+		complete_effect = {
+			add_stability = 0.05
+			add_timed_idea = {
+				idea = SOV_cooperatives_boom_idea
+				days = 90
+			}
+		}
+	}
+
+	SOV_yeltsin_political_comeback = {
+		icon = generic_civil_support
+		cost = 35
+		fire_only_once = yes
+		visible = { has_completed_focus = SOV_interregional_deputy_roup }
+
+		complete_effect = {
+			set_country_flag = SOV_yeltsin_rehabilitated
+			add_popularity = { ideology = conservatism popularity = 0.05 }
+			add_political_power = 30
+		}
+	}
+}
+
+
 SOV_prohibition_ussr = {
 
     SOV_destruction_of_vineyards = {
@@ -302,15 +390,19 @@ SOV_law_on_the_press_cat = {
 			has_completed_focus = SOV_law_on_the_press
 		}
 		
-		days_remove = 70
+		days_remove = 50
 
 		fire_only_once = yes
 		
 		cost = 50
 		
 		modifier = {
-			liberalism_drift = 0.03
-			conservatism_drift = 0.03
+			liberalism_drift = 0.02
+			conservatism_drift = 0.02
+		}
+
+		remove_effect = {
+			add_ideas = SOV_press_freedom_idea
 		}
 	}
 

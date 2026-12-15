@@ -152,6 +152,46 @@ ideas = {
 				expense_growth_factor = -0.1
 			}
 		}
+
+		SOV_acceleration_machine_tools_idea = {
+			picture = generic_production_bonus
+
+			allowed = {
+				original_tag = SOV
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.1
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		SOV_gospriemka_shock_idea = {
+			picture = generic_disjointed_gov
+
+			allowed = {
+				original_tag = SOV
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = -0.10
+				stability_factor = -0.05
+				production_factory_max_efficiency_factor = 0.10
+			}
+		}
+
     	SOV_law_on_state_enterprise_idea = {
 			picture = law_on_state_enterprise
 			allowed = {
@@ -166,7 +206,71 @@ ideas = {
 			
 			modifier = {
 				consumer_goods_factor = -0.1
+				industrial_capacity_factory = 0.10
+				production_factory_max_efficiency_factor = 0.10
 				political_power_gain = 0.15
+			}
+		}
+
+		SOV_press_freedom_idea = {
+			picture = generic_research_bonus
+
+			allowed = {
+				original_tag = SOV
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				research_speed_factor = 0.08
+				political_advisor_cost_factor = -0.25
+				stability_weekly = -0.002
+				communism_drift = -0.03
+			}
+		}
+
+		SOV_multiparty_chaos_idea = {
+			picture = generic_disjointed_gov
+
+			allowed = {
+				original_tag = SOV
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = -0.15
+				stability_factor = -0.10
+				conservatism_drift = 0.03
+			}
+		}
+
+		SOV_parade_of_sovereignties_idea = {
+			picture = generic_purge
+
+			allowed = {
+				original_tag = SOV
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = -0.15
+				industrial_capacity_factory = -0.10
+				political_power_gain = -0.25
+				stability_factor = -0.10
 			}
 		}
 

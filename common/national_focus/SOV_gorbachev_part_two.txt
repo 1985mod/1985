@@ -4,7 +4,7 @@ focus_tree = {
     country = {
         factor = 0
         modifier = {
-            add = 200000
+            add = 2
             tag = SOV
         }
     }
@@ -480,6 +480,12 @@ focus_tree = {
                     transfer_troops = yes
                 }
             }
+            if = {
+                limit = {
+                    has_idea = SOV_parade_of_sovereignties_idea 
+                }
+                remove_ideas = SOV_parade_of_sovereignties_idea
+            }
         }
     }
 
@@ -830,7 +836,6 @@ focus_tree = {
 				ideology = socialism
 				popularity = 0.4
 			}
-            set_global_flag = ussr_not_collapsed
             set_cosmetic_tag = SOV_USS
             load_focus_tree = SOV_soviet_gorbachev_uss_focus
             country_event = { id = soviet_union.45 }

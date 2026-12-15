@@ -22,6 +22,26 @@ SOV_cold_war = {
 	}
 }
 
+SOV_perestroika_early_cat = {
+
+    icon = generic_political_actions
+	  
+	priority = 1
+	  
+	allowed = {
+	    original_tag = SOV
+	}
+	  
+	visible = {
+		OR = {
+			has_completed_focus = SOV_acceleration_course
+			has_completed_focus = SOV_housing_2000_program
+			has_completed_focus = SOV_politics_of_glasnost
+		}
+		original_tag = SOV
+	}
+}
+
 SOV_prohibition_ussr = {
 
     icon = border_war
