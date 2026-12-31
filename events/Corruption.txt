@@ -51,20 +51,20 @@ country_event = {
 
     option = {
         name = corruption.1.a
-		add_stability = -0.05
+		add_stability = -0.03
 		add_popularity = {
 			ideology = ROOT
-			popularity = -0.1
+			popularity = -0.05
 		}
     }
 
     option = {
         name = corruption.1.b
 		add_political_power = -25
-		add_stability = -0.1
+		add_stability = -0.05
 		add_popularity = {
 			ideology = ROOT
-			popularity = -0.1
+			popularity = -0.08
 		}
     }
 }
@@ -122,7 +122,7 @@ country_event = {
     option = {
         name = corruption.2.a
 		add_political_power = -50
-		add_stability = -0.1
+		add_stability = -0.03
 		add_to_variable = {
 			var = treasury
 			value = 20
@@ -132,11 +132,10 @@ country_event = {
 
     option = {
         name = corruption.2.b
-		add_political_power = 25
-		add_stability = -0.15
+		add_stability = -0.05
 		add_popularity = {
 			ideology = ROOT
-			popularity = -0.05
+			popularity = -0.015
 		}
 		add_to_variable = {
 			var = treasury
@@ -198,16 +197,16 @@ country_event = {
     option = {
         name = corruption.3.a
 		add_political_power = 25
-		add_stability = -0.05
+		add_stability = -0.03
     }
 
     option = {
         name = corruption.3.b
-		add_political_power = 25
-		add_stability = -0.08
+		add_political_power = 30
+		add_stability = -0.05
 		add_popularity = {
 			ideology = ROOT
-			popularity = -0.03
+			popularity = -0.02
 		}
 		add_to_variable = {
 			var = treasury
@@ -269,11 +268,11 @@ country_event = {
 
     option = {
         name = corruption.4.a
-		add_political_power = -100
-		add_stability = 0.05
+		add_political_power = -50
+		add_stability = 0.03
 		add_popularity = {
 			ideology = ROOT
-			popularity = -0.03
+			popularity = -0.015
 		}
 		if = {
 			limit = {
@@ -315,8 +314,8 @@ country_event = {
 
     option = {
         name = corruption.4.b
-		add_political_power = 25
-		add_stability = -0.05
+		add_political_power = 10
+		add_stability = -0.03
 		add_to_variable = {
 			var = treasury
 			value = 5
@@ -376,8 +375,8 @@ country_event = {
 
     option = {
         name = corruption.5.a
-		add_political_power = -50
-		add_stability = -0.1
+		add_political_power = -25
+		add_stability = -0.05
 		if = {
 			limit = {
 				has_idea = low_corruption
@@ -424,6 +423,6 @@ country_event = {
     option = {
         name = corruption.5.b
 		add_political_power = 50
-		add_stability = -0.05
+		add_stability = -0.08
     }
 }

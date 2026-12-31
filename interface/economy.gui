@@ -92,6 +92,8 @@ guiTypes = {
             maxWidth = 150
             maxHeight = 24
             format = left
+
+            pdx_tooltip = "BALANCE_TOOLTIP"
         }
 
         instantTextBoxType = {
@@ -102,6 +104,8 @@ guiTypes = {
             maxWidth = 150
             maxHeight = 24
             format = left
+
+            pdx_tooltip = "BALANCE_TOOLTIP"
         }
 
         instantTextBoxType = {
@@ -112,6 +116,8 @@ guiTypes = {
             maxWidth = 150
             maxHeight = 24
             format = left
+
+            pdx_tooltip = "EXPENSE_TOOLTIP"
         }
 
         instantTextBoxType = {
@@ -122,6 +128,8 @@ guiTypes = {
             maxWidth = 150
             maxHeight = 24
             format = left
+
+            pdx_tooltip = "EXPENSE_TOOLTIP"
         }
 
         instantTextBoxType = {
@@ -132,6 +140,7 @@ guiTypes = {
             maxWidth = 150
             maxHeight = 24
             format = left
+            pdx_tooltip = "Real_GDP_Tooltip"
         }
 
         instantTextBoxType = {
@@ -154,6 +163,7 @@ guiTypes = {
             maxWidth = 200
             maxHeight = 24
             format = left
+            pdx_tooltip = "Nominal_GDP_Tooltip"
         }
 
         instantTextBoxType = {
@@ -175,6 +185,7 @@ guiTypes = {
             maxWidth = 150
             maxHeight = 24
             format = left
+            pdx_tooltip = "GDP_Per_Capita_Tooltip"
         }
 
         instantTextBoxType = {
@@ -196,6 +207,7 @@ guiTypes = {
             maxWidth = 200
             maxHeight = 24
             format = left
+            pdx_tooltip = "GDP_Growth_Tooltip"
         }
 
         instantTextBoxType = {
@@ -217,6 +229,8 @@ guiTypes = {
             maxWidth = 200
             maxHeight = 24
             format = left
+
+            pdx_tooltip = "INFLATION_TOOLTIP"
         }
 
         instantTextBoxType = {
@@ -227,6 +241,8 @@ guiTypes = {
             maxWidth = 150
             maxHeight = 24
             format = left
+
+            pdx_tooltip = "INFLATION_TOOLTIP"
         }
 
         instantTextBoxType = {
@@ -237,6 +253,8 @@ guiTypes = {
             maxWidth = 150
             maxHeight = 24
             format = left
+
+            pdx_tooltip = "INTEREST_RATE_TOOLTIP"
         }
 
         instantTextBoxType = {
@@ -244,9 +262,11 @@ guiTypes = {
             position = { x = 200 y = 223 }
             text = "INTEREST_RATE"
             font = "hoi_18b"
-            maxWidth = 100
+            maxWidth = 30
             maxHeight = 10
             format = left
+
+            pdx_tooltip = "INTEREST_RATE_TOOLTIP"
         }
 
     	buttonType = {
@@ -270,7 +290,7 @@ guiTypes = {
             position = { x = 30 y = 146 }
             text = "POPULATION_TAX_RATE_LABEL"
             font = "hoi_18mbs"
-            maxWidth = 300
+            maxWidth = 150
             maxHeight = 24
             format = left
         }
@@ -316,7 +336,7 @@ guiTypes = {
             position = { x = 30 y = 198 }
             text = "CORPORATE_RATE_LABEL"
             font = "hoi_18mbs"
-            maxWidth = 300
+            maxWidth = 150
             maxHeight = 24
             format = left
         }
@@ -352,7 +372,7 @@ guiTypes = {
             position = { x = 200 y = 146 }
             text = "VAT_RATE_LABEL"
             font = "hoi_18mbs"
-            maxWidth = 250
+            maxWidth = 100
             maxHeight = 24
             format = left
         }

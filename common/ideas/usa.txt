@@ -94,6 +94,70 @@ ideas = {
 			 	nuclear_production_factor = 0.05
 			}
 		}
+
+		USA_powell_doctrine_idea = {
+			picture = generic_infantry_bonus
+
+			allowed = {
+				original_tag = USA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_factor = 0.08
+				planning_speed = 0.15
+				experience_loss_factor = -0.15
+				war_support_factor = 0.05
+			}
+		}
+
+		USA_global_military_bases_idea = {
+			picture = generic_navy_bonus
+
+			allowed = {
+				original_tag = USA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				air_range_factor = 0.15
+				supply_consumption_factor = -0.10
+				production_speed_naval_base_factor = 0.03
+				production_speed_air_base_factor = 0.05
+			}
+		}
+
+		USA_early_internet_idea = {
+			picture = generic_research_bonus
+
+			allowed = {
+				original_tag = USA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				research_speed_factor = 0.05
+				decryption_factor = 0.1
+				planning_speed = 0.15
+			}
+		}
+
+
 		USA_fight_against_terrorism = {
 			picture = fight_against_terrorism 
 			allowed = {
@@ -542,7 +606,7 @@ ideas = {
 			
 			modifier = {
 				consumer_goods_factor = 0.15
-				min_export = -0.4
+				min_export = -0.3
 				trade_opinion_factor = 0.15
 				local_resources_factor = -0.1
 				factory_energy_consumption = 0.15
@@ -563,7 +627,7 @@ ideas = {
 			
 			modifier = {
 				consumer_goods_factor = 0.25
-				min_export = -0.7
+				min_export = -0.6
 				trade_opinion_factor = 0.25
 				local_resources_factor = -0.15
 				factory_energy_consumption = 0.2
@@ -588,6 +652,116 @@ ideas = {
 				production_speed_buildings_factor = 0.1
 				local_resources_factor = 0.05
 				industrial_capacity_factory = 0.05
+			}
+		}
+
+		USA_dukakis_gulf_humiliation_idea = {
+			picture = generic_disjointed_gov
+
+			allowed = {
+				original_tag = USA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				war_support_factor = -0.10
+				political_power_gain = -0.15
+				consumer_goods_factor = -0.1
+				income_growth_factor = 0.05
+			}
+		}
+
+		USA_bush_wall_street_boom_idea = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				original_tag = USA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_speed_industrial_complex_factor = 0.10
+				income_growth_factor = 0.05
+				trade_opinion_factor = 0.15
+			}
+		}
+
+		USA_bush_bipartisan_compromise_idea = {
+			picture = generic_political_support
+
+			allowed = {
+				original_tag = USA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				political_power_gain = 0.25
+				political_advisor_cost_factor = -0.15
+			}
+		}
+
+		USA_oil_bust_1986_idea = {
+			picture = generic_disjointed_gov
+
+			allowed = {
+				original_tag = USA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				local_resources_factor = -0.2
+				stability_factor = -0.05
+				production_speed_buildings_factor = -0.2
+				consumer_goods_factor = -0.08
+			}
+		}
+
+		USA_pax_americana_idea = {
+			picture = generic_political_support
+
+			allowed = {
+				original_tag = USA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.10
+				consumer_goods_factor = -0.05
+				research_speed_factor = 0.05
+			}
+		}
+
+		USA_oslo_mediator_idea = {
+			picture = generic_trade
+
+			allowed = {
+				original_tag = USA
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				trade_opinion_factor = 0.20
+				political_power_factor = 0.10
 			}
 		}
 	}

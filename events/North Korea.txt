@@ -38,7 +38,133 @@ country_event = {
 				type = annex_everything
 			}
 			add_war_support = 0.1
+			if = {
+				limit = {
+					has_country_flag = chinese_sphere_of_influence 
+				}
+				clr_country_flag = chinese_sphere_of_influence 
+			}
+			set_country_flag = soviet_sphere_of_influence
 		}
 		add_war_support = 0.1
+	}
+}
+
+country_event = {
+	id = north_korea.2
+	title = north_korea.2.t
+	desc = north_korea.2.desc
+
+	trigger = {
+		tag = PRC
+		country_exists = PRK
+		PRK = {
+			has_war_with = KOR
+			surrender_progress > 0.30
+		}
+		NOT = { has_war_with = KOR }
+		NOT = { has_global_flag = china_intervened_korea_2 }
+	}
+
+	mean_time_to_happen = { days = 3 }
+
+	fire_only_once = yes
+
+
+	option = {
+		name = north_korea.2.a
+		ai_chance = {
+			base = 95
+		}
+		set_global_flag = china_intervened_korea_2
+		add_war_support = 0.10
+		SOV = {
+			add_to_faction = PRK
+		}
+		add_to_war = {
+			targeted_alliance = PRK
+			enemy = KOR
+			hostility_reason = asked_to_join
+		}
+
+		if = {
+			limit = { 
+				country_exists = JAP 
+				NOT = { has_war_with = JAP } 
+			}
+			JAP = { 
+				country_event = { id = north_korea.3 days = 2 } 
+			}
+		}
+
+		if = {
+			limit = { 
+				country_exists = CHI 
+				NOT = { has_war_with = CHI } 
+			}
+			CHI = { 
+				country_event = { id = north_korea.3 days = 2 } 
+			}
+		}
+		news_event = { id = news.59 hours = 12 }
+	}
+
+	option = {
+		name = north_korea.2.b
+		ai_chance = {
+			base = 5
+		}
+		add_political_power = -50
+		PRK = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 5000 producer = PRC }
+		}
+	}
+}
+
+country_event = {
+	id = north_korea.3
+	title = north_korea.3.t
+	desc = north_korea.3.desc
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes
+
+
+	option = {
+		name = north_korea.3.a
+		ai_chance = {
+			base = 85
+		}
+		add_war_support = 0.10
+		add_to_war = {
+			targeted_alliance = KOR
+			enemy = PRC
+			hostility_reason = asked_to_join
+		}
+
+		if = {
+			limit = { 
+				NOT = { 
+					has_war_with = PRK 
+				}
+			}
+			add_to_war = {
+				targeted_alliance = KOR
+				enemy = PRK
+				hostility_reason = asked_to_join
+			}
+		}
+	}
+
+	option = {
+		name = north_korea.3.b
+		ai_chance = {
+			base = 15
+		}
+		add_political_power = -30
+		KOR = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = ROOT }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 200 producer = ROOT }
+		}
 	}
 }

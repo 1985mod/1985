@@ -199,12 +199,62 @@ on_actions = {
 				divide_variable = { var = vat_optimal value = delitel }
 				round_variable = vat_optimal
 			}
+
+			if = {
+				limit = { 
+					date > 1987.1.1 
+					NOT = { has_global_flag = oil_1987 } 
+				}
+				set_global_flag = oil_1987
+				every_country = {
+					if = { 
+						limit = { 
+							check_variable = { oil_price_mod < 0.6 } 
+						} 
+						set_variable = { var = oil_price_mod value = 0.6 } 
+					}
+				}
+			}
+			
+			if = {
+				limit = { 
+					date > 1988.1.1 
+					NOT = { has_global_flag = oil_1988 } 
+				}
+				set_global_flag = oil_1988
+				every_country = {
+					if = { 
+						limit = { 
+							check_variable = { oil_price_mod < 0.75 } 
+						} 
+						set_variable = { var = oil_price_mod value = 0.75 } 
+					}
+				}
+			}
+
+			if = {
+				limit = { 
+					date > 1990.1.1 
+					NOT = { has_global_flag = oil_1990 } 
+				}
+				set_global_flag = oil_1990
+				every_country = {
+					if = { 
+						limit = { 
+							check_variable = { oil_price_mod < 1 } 
+						} 
+						set_variable = { var = oil_price_mod value = 1 } 
+					}
+				}
+			}
 		}
 	}
 
 	on_startup = {
 		effect = {
 			every_country = {
+
+				set_variable = { var = oil_price_mod value = 1 }
 
 				if = {
 					limit = {
@@ -576,26 +626,33 @@ on_actions = {
 				multiply_variable = { var = vat_tax value = 7 }
 				divide_variable = { var = vat_tax value = 365 }
 
-				set_variable = { var = export_oil value = resource_imported@oil }
-				multiply_variable = { var = export_oil value = 0.04 }
+				set_variable = { var = export_oil value = resource_exported@oil }
+				multiply_variable = { var = export_oil value = 0.018 }
 
-				set_variable = { var = export_tungsten value = resource_imported@tungsten }
-				multiply_variable = { var = export_tungsten value = 0.03 }
+				if = {
+					limit = {
+						has_variable = oil_price_mod
+					}
+					multiply_variable = { var = export_oil value = oil_price_mod }
+				}
 
-				set_variable = { var = export_aluminum value = resource_imported@aluminum }
-				multiply_variable = { var = export_aluminum value = 0.3 }
+				set_variable = { var = export_tungsten value = resource_exported@tungsten }
+				multiply_variable = { var = export_tungsten value = 0.02 }
 
-				set_variable = { var = export_steel value = resource_imported@steel }
-				multiply_variable = { var = export_steel value = 0.034 }
+				set_variable = { var = export_aluminum value = resource_exported@aluminum }
+				multiply_variable = { var = export_aluminum value = 0.02 }
 
-				set_variable = { var = export_chromium value = resource_imported@chromium }
-				multiply_variable = { var = export_chromium value = 0.037 }
+				set_variable = { var = export_steel value = resource_exported@steel }
+				multiply_variable = { var = export_steel value = 0.018 }
 
-				set_variable = { var = export_rubber value = resource_imported@rubber }
-				multiply_variable = { var = export_rubber value = 0.036 }
+				set_variable = { var = export_chromium value = resource_exported@chromium }
+				multiply_variable = { var = export_chromium value = 0.02 }
 
-				set_variable = { var = export_coal value = resource_imported@coal }
-				multiply_variable = { var = export_coal value = 0.02 }
+				set_variable = { var = export_rubber value = resource_exported@rubber }
+				multiply_variable = { var = export_rubber value = 0.018 }
+
+				set_variable = { var = export_coal value = resource_exported@coal }
+				multiply_variable = { var = export_coal value = 0.008 }
 
 				set_variable = { var = resource_revenue value = export_oil }
 				add_to_variable = { var = resource_revenue value = export_tungsten }
@@ -1020,7 +1077,6 @@ on_actions = {
 				# Money supply
 				add_to_variable = { var = money_supply value = expense_budget }
 				subtract_from_variable = { var = money_supply value = income_budget }
-				add_to_variable = { var = money_supply value = resource_revenue }
 
 				if = {
 					limit = { check_variable = { money_supply < 0 } }
@@ -1117,11 +1173,11 @@ on_actions = {
 
 	on_weekly = {
 		effect = {
+			velocity_effect = yes
 			calculate_nominal_gdp_effect = yes
 			inflation_effect = yes
 			corruption_effect = yes
 			tax_effect = yes
-			velocity_effect = yes
 			if = { limit = { NOT = { has_variable = treasury } } set_variable = { var = treasury value = 0 } }
 			if = { limit = { NOT = { has_variable = current_debt } } set_variable = { var = current_debt value = 0 } }
 			if = { limit = { NOT = { has_variable = income_budget } } set_variable = { var = income_budget value = 0 } }

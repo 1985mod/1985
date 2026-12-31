@@ -1,5 +1,7 @@
 ﻿capital = 327
 
+set_country_flag = usa_sphere_of_influence
+
 oob = "PHI_1936"
 if = {
 	limit = { has_dlc = "By Blood Alone" }
@@ -14,11 +16,11 @@ if = {
 }
 
 set_technology = {
-	infantry_weapons = 1
-	infantry_weapons1 = 1
+	infantry_1960_weapon = 1
+	infantry_1970_weapon = 1
 	tech_support = 1		
 	tech_engineers = 1
-	gw_artillery = 1
+	artillery1 = 1
 }
 
 set_convoys = 5

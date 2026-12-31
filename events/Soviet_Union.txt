@@ -47,7 +47,7 @@ country_event = {
                 is_historical_focus_on = yes
             }
         }
-        
+
         effect_tooltip = {
             set_politics = {
                 ruling_party = communism
@@ -70,7 +70,7 @@ country_event = {
         }
     }
 
-    # Григорий Романов 
+    # Григорий Романов
     option = {
         name = soviet_union.2.b
         ai_chance = {
@@ -80,7 +80,7 @@ country_event = {
                 is_historical_focus_on = yes
             }
         }
-            
+
         effect_tooltip = {
             set_politics = {
                 ruling_party = communism
@@ -96,7 +96,7 @@ country_event = {
                 character = SOV_grigory_romanov
                 ideology = communism
             }
-            load_focus_tree = SOV_soviet_romanov_focus
+            load_focus_tree = SOV_romanov_focus_tree
             set_politics = {
                 ruling_party = communism
                 elections_allowed = no
@@ -312,7 +312,7 @@ country_event = {
         }
     }
 }
-    
+
 country_event = {
     id = SOV_collapse.2
     title = SOV_collapse.2.t
@@ -325,7 +325,7 @@ country_event = {
         date > 1991.08.24
         NOT = { has_completed_focus = SOV_i_think_ill_stay_in_moscow }
     }
-    
+
     immediate = {
     # Украина (август 1991)
         if = {
@@ -629,6 +629,7 @@ country_event = {
         name = soviet_union.12.a
         set_country_flag = SOV_affairs_of_the_republics
 		mark_focus_tree_layout_dirty = yes
+		add_ideas = SOV_parade_of_sovereignties_idea
     }
 }
 
@@ -1127,6 +1128,7 @@ country_event = {
     option = {
         name = soviet_union.32.a
         add_political_power = 25
+		activate_advisor = SOV_gennady_yanaev
     }
 }
 
@@ -1225,7 +1227,7 @@ country_event = {
             name = SOV_kpss_reformed
         }
 
-		
+
 		add_popularity = {
 			ideology = neutrality
 			popularity = 0.04
@@ -1275,6 +1277,13 @@ country_event = {
 
     immediate = {
         release = RUS
+        RUS = {
+            set_politics = {
+                ruling_party = conservatism
+                elections_allowed = yes
+            }
+			inherit_technology = SOV
+        }
     }
 
     option = {
@@ -1289,25 +1298,13 @@ country_event = {
 				is_ai = no
 			}
 		}
-        RUS = {
-            set_politics = {
-                ruling_party = conservatism
-                elections_allowed = yes
-            }
-        }
-		news_event = { id = news.32 hours = 12 }
+		news_event = { id = news.32 hours = 8 }
     }
 	option = {
 		name = soviet_union.38.b
 		trigger = { is_ai = no }
 		RUS = { change_tag_from = SOV }
-        RUS = {
-            set_politics = {
-                ruling_party = conservatism
-                elections_allowed = yes
-            }
-        }
-		news_event = { id = news.32 hours = 12 }
+		news_event = { id = news.32 hours = 8 }
 	}
 }
 
@@ -1341,6 +1338,12 @@ country_event = {
 		set_global_flag = sov_start_sec_flag
 		set_global_flag = super_event_visible
 		play_song = "victory_sec_name"
+		if = {
+			limit = {
+				has_completed_focus = SOV_stick_to_yeltsins_side
+			}
+			unlock_decision_category_tooltip = SOV_august_coup_cat
+		}
     }
 }
 
@@ -1419,7 +1422,7 @@ country_event = {
 
     immediate = {
 		hidden_effect = {
-	        release = KAZ		
+	        release = KAZ
 		}
 		SOV = {
 			delete_unit = {}
@@ -1432,7 +1435,7 @@ country_event = {
 		add_popularity = {
 			ideology = communism
 			popularity = -0.5
-		}	
+		}
 		KAZ = {
 			add_popularity = {
 				ideology = conservatism
@@ -1498,8 +1501,8 @@ country_event = {
 				target = BLR
 				autonomy_state = uss_member
 				freedom_level = 0.3
-				end_wars = no 
-				end_civil_wars = no 
+				end_wars = no
+				end_civil_wars = no
 			}
 		}
         release = UKR
@@ -1508,8 +1511,8 @@ country_event = {
 				target = UKR
 				autonomy_state = uss_member
 				freedom_level = 0.3
-				end_wars = no 
-				end_civil_wars = no 
+				end_wars = no
+				end_civil_wars = no
 			}
 		}
         release = AZR
@@ -1518,8 +1521,8 @@ country_event = {
 				target = AZR
 				autonomy_state = uss_member
 				freedom_level = 0.3
-				end_wars = no 
-				end_civil_wars = no 
+				end_wars = no
+				end_civil_wars = no
 			}
 		}
         release = KAZ
@@ -1528,8 +1531,8 @@ country_event = {
 				target = KAZ
 				autonomy_state = uss_member
 				freedom_level = 0.3
-				end_wars = no 
-				end_civil_wars = no 
+				end_wars = no
+				end_civil_wars = no
 			}
 		}
         release = UZB
@@ -1538,8 +1541,8 @@ country_event = {
 				target = UZB
 				autonomy_state = uss_member
 				freedom_level = 0.3
-				end_wars = no 
-				end_civil_wars = no 
+				end_wars = no
+				end_civil_wars = no
 			}
 		}
         release = TMS
@@ -1548,8 +1551,8 @@ country_event = {
 				target = TMS
 				autonomy_state = uss_member
 				freedom_level = 0.3
-				end_wars = no 
-				end_civil_wars = no 
+				end_wars = no
+				end_civil_wars = no
 			}
 		}
         release = TAJ
@@ -1558,8 +1561,8 @@ country_event = {
 				target = TAJ
 				autonomy_state = uss_member
 				freedom_level = 0.3
-				end_wars = no 
-				end_civil_wars = no 
+				end_wars = no
+				end_civil_wars = no
 			}
 		}
         release = KYR
@@ -1568,9 +1571,15 @@ country_event = {
 				target = KYR
 				autonomy_state = uss_member
 				freedom_level = 0.3
-				end_wars = no 
-				end_civil_wars = no 
+				end_wars = no
+				end_civil_wars = no
 			}
+		}
+		if = {
+			limit = {
+				has_idea = SOV_parade_of_sovereignties_idea 
+			}
+			remove_ideas = SOV_parade_of_sovereignties_idea
 		}
 		hidden_effect = {
 			retire_ideology_leader = communism
@@ -1811,15 +1820,14 @@ country_event = {
 
     option = {
         name = soviet_union.58.a
-		ARM = {
-			add_state_core = 1054
-		}
+		add_political_power = -30
+		add_stability = -0.03
     }
     option = {
         name = soviet_union.58.b
-		AZR = {
-			add_state_core = 1054
-		}
+		add_political_power = -60
+		add_stability = -0.05
+		add_war_support = 0.03
     }
 }
 
@@ -2040,7 +2048,7 @@ country_event = {
 	immediate = {
 		add_dynamic_modifier = {
 			modifier = SOV_economic_cooperation_with_the_republics
-		}		
+		}
 	}
 
     option = {
@@ -2097,24 +2105,24 @@ country_event = {
 			}
 		}
 		random_core_state = {
-			create_unit = { 
-				division = "name = \"1. National Guard\" division_template = \"National Guard\" start_experience_factor = 0.2" 
+			create_unit = {
+				division = "name = \"1. National Guard\" division_template = \"National Guard\" start_experience_factor = 0.2"
 				owner = ROOT
 			}
-			create_unit = { 
-				division = "name = \"1. National Guard\" division_template = \"National Guard\" start_experience_factor = 0.2" 
+			create_unit = {
+				division = "name = \"1. National Guard\" division_template = \"National Guard\" start_experience_factor = 0.2"
 				owner = ROOT
 			}
-			create_unit = { 
-				division = "name = \"1. National Guard\" division_template = \"National Guard\" start_experience_factor = 0.2" 
+			create_unit = {
+				division = "name = \"1. National Guard\" division_template = \"National Guard\" start_experience_factor = 0.2"
 				owner = ROOT
 			}
-			create_unit = { 
-				division = "name = \"1. National Guard\" division_template = \"National Guard\" start_experience_factor = 0.2" 
+			create_unit = {
+				division = "name = \"1. National Guard\" division_template = \"National Guard\" start_experience_factor = 0.2"
 				owner = ROOT
 			}
-			create_unit = { 
-				division = "name = \"1. National Guard\" division_template = \"National Guard\" start_experience_factor = 0.2" 
+			create_unit = {
+				division = "name = \"1. National Guard\" division_template = \"National Guard\" start_experience_factor = 0.2"
 				owner = ROOT
 			}
 		}
@@ -2189,7 +2197,7 @@ country_event = {
 			limit = {
 				has_idea = SOV_economic_stagnation
 			}
-			remove_idea = SOV_economic_stagnation
+			remove_ideas = SOV_economic_stagnation
 		}
     }
 }
@@ -2238,7 +2246,8 @@ country_event = {
 			base = 100
 		}
 		add_political_power = 50
-		add_stability = 0.05
+		add_stability = 0.15
+		country_event = { id = soviet_union.90 hours = 6 }
     }
 }
 
@@ -2357,6 +2366,13 @@ country_event = {
 			set_global_flag = sov_world_war_three_victory_flag
 			set_global_flag = super_event_visible
 			play_song = "armiya_moya_name"
+			if = {
+				limit = {
+					AUS = { is_subject_of = SOV }
+					country_exists = DDR
+				}
+				country_event = { id = soviet_union.101 days = 10 }
+			}
 		}
     }
 }
@@ -2392,7 +2408,7 @@ country_event = {
 				target = SOV
 				modifier = large_decrease
 			}
-		}		
+		}
     }
 }
 
@@ -2469,58 +2485,16 @@ country_event = {
 						}
 					}
 					transfer_state_to = UKR
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
 						owner = UKR
 					}
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
 						owner = UKR
 					}
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
-						owner = UKR
-					}
-				}
-
-				random_core_state = {
-					limit = {
-						is_core_of = UKR
-						NOT = { is_controlled_by = UKR }
-						NOT = {
-							OR = {
-								state = 227
-								state = 228
-								state = 200
-								state = 196
-								state = 137
-								state = 1073
-								state = 197
-								state = 192
-								state = 766
-								state = 221
-								state = 226
-								state = 259
-								state = 225
-								state = 193
-							}
-						}
-					}
-					transfer_state_to = UKR
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
-						owner = UKR
-					}
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
-						owner = UKR
-					}
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
-						owner = UKR
-					}
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
 						owner = UKR
 					}
 				}
@@ -2549,20 +2523,62 @@ country_event = {
 						}
 					}
 					transfer_state_to = UKR
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
 						owner = UKR
 					}
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
 						owner = UKR
 					}
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
 						owner = UKR
 					}
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
+						owner = UKR
+					}
+				}
+
+				random_core_state = {
+					limit = {
+						is_core_of = UKR
+						NOT = { is_controlled_by = UKR }
+						NOT = {
+							OR = {
+								state = 227
+								state = 228
+								state = 200
+								state = 196
+								state = 137
+								state = 1073
+								state = 197
+								state = 192
+								state = 766
+								state = 221
+								state = 226
+								state = 259
+								state = 225
+								state = 193
+							}
+						}
+					}
+					transfer_state_to = UKR
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
+						owner = UKR
+					}
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
+						owner = UKR
+					}
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
+						owner = UKR
+					}
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
 						owner = UKR
 					}
 				}
@@ -2590,24 +2606,24 @@ country_event = {
 						}
 					}
 					transfer_state_to = UKR
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
 						owner = UKR
 					}
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
 						owner = UKR
 					}
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
 						owner = UKR
 					}
-					create_unit = { 
-						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4" 
+					create_unit = {
+						division = "name = \"2. Ukrainian rebels\" division_template = \"Ukrainian rebels\" start_experience_factor = 0.4"
 						owner = UKR
 					}
 				}
-			}			
+			}
 		}
 	}
 
@@ -2663,16 +2679,16 @@ country_event = {
 						NOT = { is_controlled_by = LIT }
 					}
 					transfer_state_to = LIT
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = LIT
 					}
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = LIT
 					}
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = LIT
 					}
 				}
@@ -2683,24 +2699,24 @@ country_event = {
 						NOT = { is_controlled_by = LIT }
 					}
 					transfer_state_to = LIT
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = LIT
 					}
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = LIT
 					}
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = LIT
 					}
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = LIT
 					}
 				}
-			}		
+			}
 			LAT = {
 				division_template = {
 					name = "Baltic insurgents"
@@ -2725,20 +2741,20 @@ country_event = {
 						NOT = { is_controlled_by = LAT }
 					}
 					transfer_state_to = LAT
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = LAT
 					}
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = LAT
 					}
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = LAT
 					}
 				}
-			}	
+			}
 			EST = {
 				division_template = {
 					name = "Baltic insurgents"
@@ -2763,20 +2779,20 @@ country_event = {
 						NOT = { is_controlled_by = EST }
 					}
 					transfer_state_to = EST
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = EST
 					}
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = EST
 					}
-					create_unit = { 
-						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3" 
+					create_unit = {
+						division = "name = \"2. Baltic insurgents\" division_template = \"Baltic insurgents\" start_experience_factor = 0.3"
 						owner = EST
 					}
 				}
-			}	
+			}
 		}
 	}
 
@@ -2828,7 +2844,7 @@ country_event = {
 			var = treasury
 			value = 20
 			tooltip = add_20_billion_to_treasury_tt
-		}	
+		}
     }
 
     option = {
@@ -2841,7 +2857,7 @@ country_event = {
 			var = treasury
 			value = 5
 			tooltip = add_5_billion_to_treasury_tt
-		}	
+		}
     }
 }
 
@@ -2868,7 +2884,7 @@ country_event = {
 			var = treasury
 			value = 20
 			tooltip = add_20_billion_to_treasury_tt
-		}	
+		}
     }
 
     option = {
@@ -2918,7 +2934,7 @@ country_event = {
 			swap_ideas = {
 				remove_idea = significant_corruption
 				add_idea = horrific_corruption
-			}  
+			}
 		}
 		if = {
 			limit = {
@@ -2927,8 +2943,8 @@ country_event = {
 			swap_ideas = {
 				remove_idea = moderate_corruption
 				add_idea = significant_corruption
-			}  
-		}	
+			}
+		}
 		if = {
 			limit = {
 				has_idea = low_corruption
@@ -2936,7 +2952,7 @@ country_event = {
 			swap_ideas = {
 				remove_idea = low_corruption
 				add_idea = moderate_corruption
-			}  
+			}
 		}
 		if = {
 			limit = {
@@ -2945,8 +2961,8 @@ country_event = {
 			swap_ideas = {
 				remove_idea = minor_corruption
 				add_idea = low_corruption
-			}  
-		}	
+			}
+		}
 		add_ideas = SOV_oligarchs
     }
 
@@ -2964,7 +2980,7 @@ country_event = {
 			swap_ideas = {
 				remove_idea = low_corruption
 				add_idea = minor_corruption
-			}  
+			}
 		}
 		if = {
 			limit = {
@@ -2973,7 +2989,7 @@ country_event = {
 			swap_ideas = {
 				remove_idea = moderate_corruption
 				add_idea = low_corruption
-			}  
+			}
 		}
 		if = {
 			limit = {
@@ -2982,7 +2998,7 @@ country_event = {
 			swap_ideas = {
 				remove_idea = significant_corruption
 				add_idea = moderate_corruption
-			}  
+			}
 		}
 		if = {
 			limit = {
@@ -2991,7 +3007,7 @@ country_event = {
 			swap_ideas = {
 				remove_idea = horrific_corruption
 				add_idea = significant_corruption
-			}  
+			}
 		}
     }
 
@@ -3051,7 +3067,7 @@ country_event = {
 			var = treasury
 			value = 20
 			tooltip = add_20_billion_to_treasury_tt
-		}	
+		}
 		add_timed_idea = {
 			idea = SOV_cost_reduction
 			days = 365
@@ -3064,7 +3080,7 @@ country_event = {
 			base = 33
 		}
 		add_stability = 0.1
-		add_war_support = 0.05	
+		add_war_support = 0.05
 		every_country = {
 			limit = {
 				is_in_faction_with = USA
@@ -3189,7 +3205,7 @@ country_event = {
         name = soviet_union.88.b
 		ai_chance = {
 			base = 34
-		}	
+		}
 		add_popularity = {
 			ideology = socialism
 			popularity = 0.05
@@ -3228,7 +3244,7 @@ country_event = {
 					ideology = classical_social_democracy
 					expire = "2010.6.26"
 				}
-			}	
+			}
 		}
 		SOO = {
 			transfer_state = 1057
@@ -3238,7 +3254,7 @@ country_event = {
 					ideology = classical_social_democracy
 					expire = "2010.6.26"
 				}
-			}		
+			}
 		}
 		SOV = {
 			set_autonomy = {
@@ -3270,7 +3286,7 @@ country_event = {
 					ideology = classical_social_democracy
 					expire = "2010.6.26"
 				}
-			}			
+			}
 		}
 	}
 
@@ -3310,7 +3326,7 @@ country_event = {
         name = soviet_union.89.b
 		ai_chance = {
 			base = 34
-		}	
+		}
 		add_popularity = {
 			ideology = socialism
 			popularity = 0.05
@@ -3318,3 +3334,317 @@ country_event = {
 		add_stability = 0.1
     }
 }
+
+country_event = {
+	id = soviet_union.90
+	title = soviet_union.90.t
+	desc = soviet_union.90.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.90.a
+		retire_character = SOV_gennady_yanaev
+		promote_character = SOV_vladimir_kryuchkov
+		custom_effect_tooltip = SOV_kryuchkov_takes_power_tt
+		hidden_effect = {
+			load_focus_tree = {
+				tree = SOV_kryuchkov_focus_tree
+				keep_completed = no
+			}
+		}
+	}
+
+	option = {
+		name = soviet_union.90.b
+		retire_character = SOV_gennady_yanaev
+        add_country_leader_role = {
+            character = SOV_dmitry_yazov
+            promote_leader = yes
+            country_leader = {
+                ideology = stalinism
+                expire = "2014.1.1.1"
+            }
+        }
+		custom_effect_tooltip = SOV_yazov_takes_power_tt
+		hidden_effect = {
+			load_focus_tree = {
+				tree = SOV_yazov_focus_tree
+				keep_completed = no
+			}
+		}
+	}
+
+	option = {
+		name = soviet_union.90.c
+		retire_character = SOV_gennady_yanaev
+		promote_character = SOV_oleg_shenin
+		custom_effect_tooltip = SOV_shenin_takes_power_tt
+		hidden_effect = {
+			load_focus_tree = {
+				tree = SOV_shenin_focus_tree
+				keep_completed = no
+			}
+		}
+	}
+}
+
+country_event = {
+	id = soviet_union.91
+	title = soviet_union.91.t
+	desc = soviet_union.91.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.91.a
+		ai_chance = { factor = 70 }
+		SOV = {
+			annex_country = { target = MOL transfer_troops = yes }
+		}
+	}
+
+	option = {
+		name = soviet_union.91.b
+		ai_chance = { factor = 30 }
+		SOV = {
+			declare_war_on = { target = MOL type = annex_everything }
+		}
+	}
+}
+
+country_event = {
+	id = soviet_union.92
+	title = soviet_union.92.t
+	desc = soviet_union.92.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.92.a
+		ai_chance = { factor = 50 }
+		SOV = {
+			annex_country = { target = GEO transfer_troops = yes }
+		}
+	}
+
+	option = {
+		name = soviet_union.92.b
+		ai_chance = { factor = 50 }
+		SOV = {
+			declare_war_on = { target = GEO type = annex_everything }
+		}
+	}
+}
+
+country_event = {
+	id = soviet_union.93
+	title = soviet_union.93.t
+	desc = soviet_union.93.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.93.a
+		ai_chance = { factor = 75 }
+		SOV = {
+			annex_country = { target = ARM transfer_troops = yes }
+		}
+	}
+
+	option = {
+		name = soviet_union.93.b
+		ai_chance = { factor = 25 }
+		SOV = {
+			declare_war_on = { target = ARM type = annex_everything }
+		}
+	}
+}
+
+country_event = {
+	id = soviet_union.94
+	title = soviet_union.94.t
+	desc = soviet_union.94.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.94.a
+		ai_chance = { factor = 95 }
+		SOV = { add_to_faction = DDR }
+	}
+
+	option = {
+		name = soviet_union.94.b
+		ai_chance = { factor = 5 }
+	}
+}
+
+country_event = {
+	id = soviet_union.95
+	title = soviet_union.95.t
+	desc = soviet_union.95.d
+	picture = GFX_report_state_emergency_committee
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.95.a
+		retire_character = SOV_mikhail_gorbachev
+		promote_character = SOV_gennady_yanaev
+		complete_national_focus = SOV_victory
+		complete_national_focus = SOV_determine_the_composition
+	}
+}
+
+country_event = {
+	id = soviet_union.96
+	title = soviet_union.96.t
+	desc = soviet_union.96.d
+	picture = GFX_report_iii_congress_of_peoples_deputies_rsfsr
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.96.a
+		add_political_power = -40
+		add_stability = 0.03
+	}
+
+	option = {
+		name = soviet_union.96.b
+		add_stability = -0.05
+		add_war_support = 0.05
+		add_popularity = {
+			ideology = communism
+			popularity = 0.08
+		}
+	}
+}
+
+country_event = {
+	id = soviet_union.97
+	title = soviet_union.97.t
+	desc = soviet_union.97.d
+	picture = GFX_report_iii_congress_of_peoples_deputies_rsfsr
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.97.a
+		add_political_power = 30
+		add_stability = -0.04
+	}
+
+	option = {
+		name = soviet_union.97.b
+		add_political_power = -50
+		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = soviet_union.98
+	title = soviet_union.98.t
+	desc = soviet_union.98.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.98.a
+		army_experience = 30
+		add_political_power = 40
+	}
+
+	option = {
+		name = soviet_union.98.b
+		army_experience = 30
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = soviet_union.99
+	title = soviet_union.99.t
+	desc = soviet_union.99.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.99.a
+		ai_chance = { factor = 80 }
+		SOV = { add_to_faction = PRC }
+		news_event = { id = news.57 hours = 6 }
+	}
+
+	option = {
+		name = soviet_union.99.b
+		ai_chance = { factor = 20 }
+		SOV = { add_political_power = -25 }
+	}
+}
+
+country_event = {
+	id = soviet_union.100 ### Ультиматум Австрии ###
+	title = soviet_union.100.t
+	desc = soviet_union.100.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.100.a
+		ai_chance = { factor = 65 }
+		SOV = {
+			puppet = AUS
+		}
+	}
+
+	option = {
+		name = soviet_union.100.b
+		ai_chance = { factor = 35 }
+		SOV = {
+			declare_war_on = { target = AUS type = puppet_wargoal_focus }
+		}
+	}
+}
+
+country_event = {
+	id = soviet_union.101 ### Судьба Австрии ###
+	title = soviet_union.101.t
+	desc = soviet_union.101.desc
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.101.a
+		ai_chance = {
+			base = 80
+		}
+		DDR = {
+			every_state = {
+				limit = { 
+					is_core_of = AUS 
+				}
+				add_core_of = DDR
+			}
+			annex_country = {
+				target = AUS
+				transfer_troops = yes
+			}
+		}
+		add_political_power = 25
+	}
+
+	option = {
+		name = soviet_union.101.b
+		ai_chance = {
+			base = 20
+		}
+		add_stability = 0.05
+		AUS = {
+			add_political_power = 50
+		}
+	}
+}
+
+

@@ -18,9 +18,9 @@ corruption_category = {
 
         fire_only_once = no
 
-        days_remove = 240
+        days_remove = 180
 
-        cost = 150
+        cost = 175
 
 		ai_will_do = {
 			factor = 2
@@ -48,7 +48,7 @@ corruption_category = {
 
         modifier = {
 			political_power_gain = -0.25
-            stability_weekly_factor = 0.0005
+            stability_weekly = 0.003
         }
 
 		complete_effect = {
@@ -161,7 +161,7 @@ corruption_category = {
 		}
 
         modifier = {
-            stability_weekly_factor = -0.001
+            stability_weekly = -0.001
         }
 
 		complete_effect = {
@@ -474,7 +474,7 @@ corruption_category = {
 		}
         
         modifier = {
-			stability_weekly_factor = -0.0005
+			stability_weekly = -0.0005
         }
 
 		complete_effect = {

@@ -19,8 +19,7 @@ state = {
 			arms_factory = 1
 		}
 		add_core_of = SOV
-		add_claim_by = MOL
-		add_core_of = PMR
+		add_core_of = MOL
 	}
 
 	provinces = {

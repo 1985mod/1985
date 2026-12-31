@@ -1,0 +1,11 @@
+spriteTypes = {
+    spriteType = {
+      name = "GFX_bop_rus_all_power_to_the_soviets"
+      textureFile = "gfx/interface/bop/bop_rus_all_power_to_the_soviets.dds"
+    }
+
+	spriteType = {
+		name = "GFX_bop_RUS_the_kremlins_advantage"
+		texturefile = "gfx/interface/bop/bop_RUS_the_kremlins_advantage.dds"
+	}	
+}

@@ -1,0 +1,19 @@
+characters = {
+	CGK_pol_pot ={
+		name = CGK_pol_pot
+		portraits={
+			civilian={
+				large= GFX_Portrait_pol_pot
+			}
+			army = {
+				large = GFX_Portrait_pol_pot
+			}
+		}
+		country_leader={
+			ideology = chinese_socialism
+			traits={  }
+			expire="2012.11.9.1"		
+		}
+	}
+
+}

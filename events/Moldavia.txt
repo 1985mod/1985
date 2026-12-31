@@ -7,6 +7,77 @@ country_event = {
 
 	fire_only_once = yes
 
+	immediate = {
+		division_template = {
+			name = "Brigada Speciala de Politie Fulger"
+			is_locked = no
+			regiments = {
+				irregular_infantry = { x = 0 y = 0 }
+			}
+		}
+		division_template = {
+			name = "Trupele de carabinieri"
+			is_locked = no
+			regiments = {
+				irregular_infantry = { x = 0 y = 0 }
+			}
+		}
+		division_template = {
+			name = "Voluntari"
+			is_locked = no
+			regiments = {
+				irregular_infantry = { x = 0 y = 0 }
+			}
+		}
+        78 = {
+            create_unit = { 
+                division = "name = \"2. Brigada Speciala de Politie Fulger\" division_template = \"Brigada Speciala de Politie Fulger\" start_experience_factor = 0.1" 
+                owner = ROOT
+            }
+            create_unit = { 
+                division = "name = \"2. Brigada Speciala de Politie Fulger\" division_template = \"Brigada Speciala de Politie Fulger\" start_experience_factor = 0.1" 
+                owner = ROOT
+            }
+            create_unit = { 
+                division = "name = \"2. Brigada Speciala de Politie Fulger\" division_template = \"Brigada Speciala de Politie Fulger\" start_experience_factor = 0.1" 
+                owner = ROOT
+            }
+            create_unit = { 
+                division = "name = \"2. Trupele de carabinieri\" division_template = \"Trupele de carabinieri\" start_experience_factor = 0.1" 
+                owner = ROOT
+            }
+            create_unit = { 
+                division = "name = \"2. Voluntari\" division_template = \"Voluntari\" start_experience_factor = 0.03" 
+                owner = ROOT
+            }
+		}
+		PMR = {
+			add_state_core = 834
+			transfer_state = 834
+			division_template = {
+				name = "Respublikanskaya gvardiya PMR"
+				is_locked = no
+				regiments = {
+					irregular_infantry = { x = 0 y = 0 }
+				}
+			}
+		}
+        834 = {
+            create_unit = { 
+                division = "name = \"2. Respublikanskaya gvardiya PMR\" division_template = \"Respublikanskaya gvardiya PMR\" start_experience_factor = 0.1" 
+                owner = PMR
+            }
+            create_unit = { 
+                division = "name = \"2. Respublikanskaya gvardiya PMR\" division_template = \"Respublikanskaya gvardiya PMR\" start_experience_factor = 0.1" 
+                owner = PMR
+            }
+            create_unit = { 
+                division = "name = \"2. Respublikanskaya gvardiya PMR\" division_template = \"Respublikanskaya gvardiya PMR\" start_experience_factor = 0.1" 
+                owner = PMR
+            }
+		}
+	}
+
 	trigger = {
         tag = MOL
         country_exists = MOL
@@ -15,12 +86,31 @@ country_event = {
 
 	option = {
 		name = mol.1.a
-		PMR = { 
-			add_state_core = 834
-			transfer_state = 834
-		}
+		add_state_claim = 834
 		SOV = { 
 			remove_state_core = 834
+		}
+	}
+}
+
+country_event = {
+	id = mol.2 ##  Приднестровье ##
+	title = mol.2.t
+	desc = mol.2.desc
+
+	fire_only_once = yes
+
+	trigger = {
+        tag = MOL
+        country_exists = MOL
+        date > 1992.02.25
+    }
+
+	option = {
+		name = mol.1.a
+		declare_war_on = {
+			target = PMR
+			type = civil_war
 		}
 	}
 }

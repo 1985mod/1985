@@ -9,8 +9,8 @@ SOV = {
 	color_ui = rgb { 163 17 31 }
 }
 PRC = {
-	color = rgb { 245 12 55 }
-	color_ui = rgb { 178 34 60 }
+	color = rgb { 221 15 15 }
+	color_ui = rgb { 221 15 15 }
 }
 RUS = {
 	color = rgb { 54 97 56 }

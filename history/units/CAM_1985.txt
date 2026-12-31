@@ -1,0 +1,72 @@
+division_template = {
+	name = "Kangpol Thmaer Cheang"
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		artillery_brigade = { x = 2 y = 0 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+	}
+}
+
+division_template = {
+	name = "Kang Chhlop"
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+	support = {
+		recon = { x = 0 y = 0 }
+	}
+}
+
+units = {
+	division = {
+		name = "179. Kangpol Thmaer Cheang"
+		location = 7376
+		division_template = "Kangpol Thmaer Cheang"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.85
+	}
+
+	division = {
+		name = "196. Kangpol Thmaer Cheang"
+		location = 10134
+		division_template = "Kangpol Thmaer Cheang"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.8
+	}
+
+	division = {
+		name = "286. Kangpol Thmaer Cheang"
+		location = 4302
+		division_template = "Kangpol Thmaer Cheang"
+		start_experience_factor = 0.15
+		start_equipment_factor = 0.75
+	}
+
+	division = {
+		name = "1. Kang Chhlop"
+		location = 12167
+		division_template = "Kang Chhlop"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.70
+	}
+
+	division = {
+		name = "2. Kang Chhlop"
+		location = 10289
+		division_template = "Kang Chhlop"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.70
+	}
+}

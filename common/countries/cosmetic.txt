@@ -17,3 +17,13 @@ IRQ_new_iraq = {
 	color = rgb { 135 88 88 }
 	color_ui = rgb { 140 90 83 }
 }
+
+PDB_peoples_democratic_republic_of_burma = {
+	color = rgb { 127 30 51 }
+	color_ui = rgb { 130 36 55 }
+}
+
+NDB_federal_republic_of_burma = {
+	color = rgb { 61 127 88 }
+	color_ui = rgb { 67 130 90 }
+}

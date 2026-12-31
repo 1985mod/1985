@@ -1,0 +1,194 @@
+
+shared_focus = {
+		id = SOV_ww3_stavka_reactivation
+		icon = GFX_goal_generic_axis_build_infantry
+		x = 30
+		y = 0
+		cost = 5
+
+		allow_branch = {
+			has_war_with = USA
+		}
+
+		completion_reward = {
+			add_war_support = 0.10
+			army_experience = 50
+			add_political_power = 75
+		}
+	}
+
+	shared_focus = {
+		id = SOV_ww3_total_war_economy
+		icon = GFX_focus_generic_military_industry
+		prerequisite = { focus = SOV_ww3_stavka_reactivation }
+		relative_position_id = SOV_ww3_stavka_reactivation
+		x = -3
+		y = 1
+		cost = 5
+		completion_reward = {
+			add_ideas = SOV_ww3_all_for_front_idea
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	shared_focus = {
+		id = SOV_ww3_air_defense_shield
+		icon = GFX_focus_PER_construct_air_defenses
+		prerequisite = { focus = SOV_ww3_total_war_economy }
+		relative_position_id = SOV_ww3_total_war_economy
+		x = 0
+		y = 1
+		cost = 7
+		completion_reward = {
+			add_ideas = SOV_ww3_pvo_bastion_idea
+			air_experience = 35
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					anti_air_building < 4
+				}
+				add_building_construction = {
+					type = anti_air_building
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	shared_focus = {
+		id = SOV_ww3_united_warsaw_command
+		icon = GFX_focus_SOV_found_the_warsaw_pact
+		prerequisite = { focus = SOV_ww3_stavka_reactivation }
+		relative_position_id = SOV_ww3_stavka_reactivation
+		x = 0
+		y = 1
+		cost = 5
+		completion_reward = {
+			add_ideas = SOV_ww3_wto_coordination_idea
+			every_other_country = {
+				limit = {
+					is_in_faction_with = SOV
+					has_capitulated = no
+				}
+				add_ideas = SOV_ww3_wto_coordination_idea
+				add_war_support = 0.05
+			}
+		}
+	}
+
+	shared_focus = {
+		id = SOV_ww3_deep_battle_ew
+		icon = GFX_focus_generic_tank_air_support
+		prerequisite = { focus = SOV_ww3_united_warsaw_command }
+		relative_position_id = SOV_ww3_united_warsaw_command
+		x = 0
+		y = 1
+		cost = 10
+		completion_reward = {
+			add_timed_idea = {
+				idea = SOV_ww3_electronic_breakthrough_idea
+				days = 365
+			}
+			add_tech_bonus = {
+				name = SOV_ww3_deep_battle_ew
+				bonus = 1.0
+				uses = 1
+				category = electronics
+			}
+			add_equipment_to_stockpile = { 
+				type = motorized_equipment 
+				amount = 1500 
+				producer = SOV 
+			}
+			add_equipment_to_stockpile = {
+				type = mechanized_equipment
+				amount = 2000
+				producer = SOV
+			}
+		}
+	}
+
+	shared_focus = {
+		id = SOV_ww3_atlantic_wolfpacks
+		icon = GFX_focus_generic_midget_submarines
+		prerequisite = { focus = SOV_ww3_stavka_reactivation }
+		relative_position_id = SOV_ww3_stavka_reactivation
+		x = 3
+		y = 1
+		cost = 5
+		completion_reward = {
+			navy_experience = 50
+			add_ideas = SOV_ww3_atlantic_blockade_idea
+			add_doctrine_cost_reduction = {
+				name = SOV_ww3_atlantic_wolfpacks
+				cost_reduction = 0.5
+				uses = 1
+				category = submarine_doctrine
+			}
+		}
+	}
+
+	shared_focus = {
+		id = SOV_ww3_smersh_rear_security
+		icon = GFX_focus_generic_secret_agent_operative
+		prerequisite = { focus = SOV_ww3_atlantic_wolfpacks }
+		relative_position_id = SOV_ww3_atlantic_wolfpacks
+		x = 0
+		y = 1
+		cost = 7
+		completion_reward = {
+			add_ideas = SOV_ww3_rear_security_idea
+			add_stability = 0.05
+			if = {
+				limit = { has_dlc = "La Resistance" }
+				add_operative_slot = 1
+			}
+		}
+	}
+
+	shared_focus = {
+		id = SOV_ww3_push_to_channel
+		icon = GFX_focus_SOV_the_glory_of_the_red_army_communism
+		prerequisite = { focus = SOV_ww3_air_defense_shield }
+		prerequisite = { focus = SOV_ww3_deep_battle_ew }
+		prerequisite = { focus = SOV_ww3_smersh_rear_security }
+		relative_position_id = SOV_ww3_stavka_reactivation
+		x = 0
+		y = 3
+		cost = 10
+		available = {
+			has_war_with = USA
+		}
+		completion_reward = {
+			add_timed_idea = {
+				idea = SOV_ww3_final_offensive_idea
+				days = 180
+			}
+			add_war_support = 0.10
+			add_command_power = 50
+		}
+	}

@@ -1,0 +1,214 @@
+
+	shared_focus = {
+		id = USA_ww3_war_powers_act
+		icon = GFX_focus_USA_uncle_sam
+		x = 30
+		y = 0
+		cost = 5
+
+		allow_branch = {
+			OR = {
+				has_war_with = SOV
+				any_enemy_country = {
+					is_major = yes
+					is_in_faction_with = SOV
+				}
+				has_global_flag = super_world_war_3
+			}
+		}
+
+		completion_reward = {
+			add_war_support = 0.10
+			add_political_power = 75
+			army_experience = 50
+		}
+	}
+
+	shared_focus = {
+		id = USA_ww3_arsenal_of_democracy_2
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = USA_ww3_war_powers_act }
+		relative_position_id = USA_ww3_war_powers_act
+		x = -3
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			add_ideas = USA_ww3_sleeping_giant_idea
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_in_home_area = yes
+					is_core_of = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	shared_focus = {
+		id = USA_ww3_sdi_emergency_deployment
+		icon = GFX_focus_wonderweapons
+		prerequisite = { focus = USA_ww3_arsenal_of_democracy_2 }
+		relative_position_id = USA_ww3_arsenal_of_democracy_2
+		x = 0
+		y = 1
+		cost = 7
+
+		completion_reward = {
+			add_ideas = USA_ww3_orbital_shield_idea
+			air_experience = 35
+			add_tech_bonus = {
+				name = USA_ww3_sdi_emergency_deployment
+				bonus = 1.0
+				uses = 1
+				category = rocketry
+			}
+		}
+	}
+
+	shared_focus = {
+		id = USA_ww3_operation_reforger
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = USA_ww3_war_powers_act }
+		relative_position_id = USA_ww3_war_powers_act
+		x = 0
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			add_ideas = USA_ww3_reforger_airlift_idea
+			if = {
+				limit = { has_tech = infantry_weapons }
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 5000
+					producer = USA
+				}
+			}
+			if = {
+				limit = { has_tech = gw_artillery }
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = 250
+					producer = USA
+				}
+			}
+			if = {
+				limit = { has_tech = motorised_infantry }
+				add_equipment_to_stockpile = {
+					type = motorized_equipment
+					amount = 1000
+					producer = USA
+				}
+			}
+		}
+	}
+
+	shared_focus = {
+		id = USA_ww3_airland_battle
+		icon = GFX_goal_generic_build_airforce
+		prerequisite = { focus = USA_ww3_operation_reforger }
+		relative_position_id = USA_ww3_operation_reforger
+		x = 0
+		y = 1
+		cost = 7
+
+		completion_reward = {
+			air_experience = 35
+			add_timed_idea = {
+				idea = USA_ww3_airland_doctrine_idea
+				days = 180
+			}
+			add_doctrine_cost_reduction = {
+				name = USA_ww3_airland_battle
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+		}
+	}
+
+	shared_focus = {
+		id = USA_ww3_atlantic_convoy_escort
+		icon = GFX_focus_USA_fleet
+		prerequisite = { focus = USA_ww3_war_powers_act }
+		relative_position_id = USA_ww3_war_powers_act
+		x = 3
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			navy_experience = 50
+			add_ideas = USA_ww3_convoy_protection_idea
+			add_doctrine_cost_reduction = {
+				name = USA_ww3_atlantic_convoy_escort
+				cost_reduction = 0.5
+				uses = 1
+				category = convoy_defense_tree
+			}
+		}
+	}
+
+	shared_focus = {
+		id = USA_ww3_nato_joint_command
+		icon = GFX_goal_generic_alliance
+		prerequisite = { focus = USA_ww3_atlantic_convoy_escort }
+		relative_position_id = USA_ww3_atlantic_convoy_escort
+		x = 0
+		y = 1
+		cost = 7
+
+		completion_reward = {
+			add_ideas = USA_ww3_nato_unity_idea
+			every_other_country = {
+				limit = {
+					is_in_faction_with = USA
+					has_capitulated = no
+				}
+				add_ideas = USA_ww3_nato_unity_idea
+				add_war_support = 0.05
+			}
+		}
+	}
+
+	shared_focus = {
+		id = USA_ww3_liberation_of_europe
+		icon = GFX_focus_usa_focus_on_europe
+		prerequisite = { focus = USA_ww3_sdi_emergency_deployment }
+		prerequisite = { focus = USA_ww3_airland_battle }
+		prerequisite = { focus = USA_ww3_nato_joint_command }
+		relative_position_id = USA_ww3_war_powers_act
+		x = 0
+		y = 3
+		cost = 10
+
+		available = {
+			has_war_with = SOV
+		}
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = USA_ww3_counteroffensive_idea
+				days = 180
+			}
+			add_war_support = 0.10
+			add_command_power = 50
+		}
+	}

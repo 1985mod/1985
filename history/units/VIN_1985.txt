@@ -1,0 +1,132 @@
+division_template = {
+	name = "Su doan bo binh"
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		artillery_brigade = { x = 2 y = 0 }
+		modern_armor = { x = 3 y = 0 }
+		
+	}
+	support = {
+		engineer = { x = 0 y = 0 }   
+		logistics_company = { x = 0 y = 1 }
+	}
+}
+
+units = {
+	division = {
+		name = "5. Su doan bo binh"
+		location = 4251
+		division_template = "Su doan bo binh"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.95
+	}
+
+	division = {
+		name = "75. Su doan bo binh"
+		location = 4302
+		division_template = "Su doan bo binh"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+
+	division = {
+		name = "302. Su doan bo binh"
+		location = 12460
+		division_template = "Su doan bo binh"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.8
+	}
+
+	division = {
+		name = "309. Su doan bo binh"
+		location = 12447
+		division_template = "Su doan bo binh"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.6
+	}
+
+	division = {
+		name = "307. Su doan bo binh"
+		location = 1353
+		division_template = "Su doan bo binh"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.8
+	}
+
+	division = {
+		name = "315. Su doan bo binh"
+		location = 12191
+		division_template = "Su doan bo binh"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+
+	division = {
+		name = "9. Su doan bo binh"
+		location = 4251
+		division_template = "Su doan bo binh"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.8
+	}
+
+	division = {
+		name = "317. Su doan bo binh"
+		location = 7376
+		division_template = "Su doan bo binh"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+
+	division = {
+		name = "4. Su doan bo binh"
+		location = 12191
+		division_template = "Su doan bo binh"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.67
+	}
+
+	division = {
+		name = "330. Su doan bo binh"
+		location = 10289
+		division_template = "Su doan bo binh"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.83
+	}
+
+	division = {
+		name = "339. Su doan bo binh"
+		location = 7432
+		division_template = "Su doan bo binh"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.8
+	}
+}
+
+instant_effect = {
+
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_1
+			creator = "VIN"
+		}
+		requested_factories = 2
+		progress = 0.2
+		efficiency = 25
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = modern_tank_chassis_1
+			creator = "VIN" 
+		}
+		requested_factories = 1
+		progress = 0.3
+		efficiency = 25
+	}
+}

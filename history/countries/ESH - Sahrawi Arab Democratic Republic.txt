@@ -1,0 +1,93 @@
+capital = 321
+
+oob = "GEN_1985"
+
+set_research_slots = 2
+
+starting_train_buffer = 3.0
+
+set_technology = {
+	infantry_1960_weapon = 1
+	infantry_1970_weapon = 1
+	anti_tank_grenade_launcher = 1
+	tech_trucks = 1
+	mechanised_infantry = 1
+	basic_train = 1
+	artillery1 = 1
+	antiair1 = 1
+	rocket_artillery = 1
+	transistor_computers = 1	
+}
+
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		basic_light_tank = 1
+		main_battle_tank = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		gwtank_chassis = 1
+		basic_light_tank_chassis = 1
+		main_battle_tank_chassis = 1
+		rifled_gun_of_medium_tank = 1
+		armor_tech_1 = 1
+		engine_tech_1 = 1
+	}
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		set_technology = {
+			iw_small_airframe = 1
+			iw_medium_airframe = 1
+			iw_large_airframe = 1
+			engines_1 = 1
+			aa_lmg = 1
+			early_bombs = 1
+			aircraft_construction = 1
+			air_torpedoe_1 = 1
+			bba_early_transport_plane = 1
+		}
+
+	else = {
+		set_technology = {
+			early_fighter = 1
+			cv_early_fighter = 1
+			cv_naval_bomber1 = 1
+			cv_CAS1 = 1
+			naval_bomber1 = 1
+			CAS1 = 1
+			early_bomber = 1
+			early_transport_plane = 1
+		}
+	}
+}
+
+recruit_character = ESH_mohamed_abdelaziz
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1985.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	neutrality = 95
+	socialism = 0
+	conservatism = 3
+	fascism = 2
+}
+
+add_ideas = {
+	limited_conscription
+	partial_economic_mobilisation
+}
+

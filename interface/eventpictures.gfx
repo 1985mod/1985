@@ -445,6 +445,11 @@ spriteTypes = {
 		texturefile = "gfx/event_pictures/news_yellow_revolution_in_philippines.dds"
 	}
 
+	spriteType = {
+		name = "GFX_news_1986_oil_crisis"
+		texturefile = "gfx/event_pictures/news_1986_oil_crisis.dds"
+	}
+
 	### USA ###
 
 	spriteType = {
@@ -578,6 +583,11 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_report_helsinki_summit"
+		texturefile = "gfx/event_pictures/report_helsinki_summit.dds"
+	}
+
+	spriteType = {
 		name = "GFX_report_generic_corruption"
 		texturefile = "gfx/event_pictures/report_generic_corruption.dds"
 	}
@@ -705,6 +715,46 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_news_romanian_revolution"
 		texturefile = "gfx/event_pictures/news_romanian_revolution.dds"
+	}
+
+	spriteType = {
+		name = "GFX_news_successful_malta_summit"
+		texturefile = "gfx/event_pictures/news_successful_malta_summit.dds"
+	}
+
+	spriteType = {
+		name = "GFX_news_collapse_of_the_malta_summit"
+		texturefile = "gfx/event_pictures/news_collapse_of_the_malta_summit.dds"
+	}
+
+	spriteType = {
+		name = "GFX_news_helsinki_summit"
+		texturefile = "gfx/event_pictures/news_helsinki_summit.dds"
+	}
+
+	spriteType = {
+		name = "GFX_news_helsinki_summit_split"
+		texturefile = "gfx/event_pictures/news_helsinki_summit_split.dds"
+	}
+
+	spriteType = {
+		name = "GFX_news_soviet_offensive_in_afghanistan"
+		texturefile = "gfx/event_pictures/news_soviet_offensive_in_afghanistan.dds"
+	}
+
+	spriteType = {
+		name = "GFX_news_union_of_the_ussr_and_china"
+		texturefile = "gfx/event_pictures/news_union_of_the_ussr_and_china.dds"
+	}
+
+	spriteType = {
+		name = "GFX_news_war_between_china_and_the_ussr"
+		texturefile = "gfx/event_pictures/news_war_between_china_and_the_ussr.dds"
+	}
+
+	spriteType = {
+		name = "GFX_news_large_war_in_asia"
+		texturefile = "gfx/event_pictures/news_large_war_in_asia.dds"
 	}
 }
 

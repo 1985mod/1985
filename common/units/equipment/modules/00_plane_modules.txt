@@ -1,0 +1,1679 @@
+#real world equivalencies - use these to guide historical templates to maintain parity between countries with similar equipment
+#
+#USE THESE ONLY AS A GUIDE, NOT A HARD RULE. REAL WORLD CAPABILITY IS NOT JUST FROM WEAPON CALIBER, BUT A COMBINATION OF THAT, RANGE, FIRE CONTROL, AMMUNITION QUALITY, ETC. DO NOT GIVE COUNTRIES MODULES THEY DON'T HAVE TECH FOR
+#IN THE STARTING DATE!
+#
+#Engines
+#
+#assign all other necessary modules then try as closely as possible to match real world top speed (at 10-20000 feet, if altitude is specified). Try to respect IRL engine numbers if possible, but prioritize stats
+#
+#Weapons
+#in general, even if they have fixed forward armament, unless a plane is agile and fast enough to be a dogfighter against enemy planes, leave fixed guns off. Use defense turrets instead.
+#rifle caliber machine guns (~7.62mm/.30 cal) fixed forward, for dogfighting other planes = light_mg_x
+#heavy machine guns (~12.7=15mm/.50 cal) fixed forward, for dogfighting other planes = heavy_mg_x
+#~20mm cannon, fixed forward for dogfighting = aircraft_cannon_1
+#~30mm cannon, fixed forward for dogfighting = aircraft_cannon_2
+#~37mmmm cannon, fixed forward for dogfighting = large_aircraft_cannon
+#external light bombs (~250kg) = bomb_locks
+#external heavy bombs 250kg+) = heavy_bomb_locks (also assess if additional regular bomb_locks would be more suitable)
+#light naval bombers and carrier CAS weapons = armor_piercing_bomb_locks (specifcally stronger against ships)
+#wing-mounted air-to-ground rockets = rocket_rails
+#internally carried small/fragmentation bombs ~50=100 kg, one moduleper ~ 1000 kg payload = small_bomb_bay
+#internally carried general purpose ~250kg bombs, one module per ~ 1000 kg payload = medium_bomb_bay
+#dedicated strat bombers only, one module per ~1000 kg payload = large_bomb_bay
+#two ground target focused ~30mm cannons = tank_buster_1
+#two ground target focused ~37mm cannons, or a single 50-75mm weapon = tank_buster_2
+#early air-dropped torpedo = torpedo_mounting (use more modules for heeavier, multi-engine torpedo bombers)
+#middle air-dropped torpedo = torpedo_mounting_2 
+#late air-dropped torpedo = torpedo_mounting_3
+#single rifle caliber machine gun defense turret = lmg_defense_turret (each turret can have multiple guns each IRL, treat that as one turret in most cases, for simplicity)
+#two rifle caliber machine gun turrets = lmg_defense_turret_2x
+#single ~.50 cal defense turret = hmg_defense_turret
+#two ~.50 cal defense turrets = hmg_defense_turret_2x
+#single ~20mm cannon defense turret = cannon_defense_turret
+#two ~20mm cannon defense turrets = cannon_defense_turret_2x
+#
+#armour for cockpit and critical components, fighters and CAS = armor_plate_small
+#internal, exceptionally large fuel capacity = fuel_tanks_small
+#self sealing protection for fuel tanks, fighters and CAS = self_sealing_fuel_tanks_small
+#extensive use of wood instead of metal for construction, fighters and CAS = non_strategic_materials_small
+#jettisonable drop tanks for fuel, fighters and CAS = drop_tanks
+#dedicated dive bombing equipment (stuka-like, not just a fighter with bombs strapped on and no sights, etc) = dive_brakes_small
+#seaplanes = floats
+#medium and large mirror the above, but for their respective aircraft size classes
+#dedicated high altitude bomb aiming equipment for strat bombers = bomb_sights_x
+
+equipment_modules = {
+	limit = {
+		has_dlc = "By Blood Alone"
+	}
+	### Engines
+
+	cw_engine_turbojet_1960 = {
+		abbreviation = "trj60"
+		category = plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			thrust = 12
+			build_cost_ic = 12
+			fuel_consumption = 0.16
+		}
+	}
+
+	cw_engine_afterburning_1965 = {
+		abbreviation = "ab65"
+		category = plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			thrust = 16
+			build_cost_ic = 14
+			fuel_consumption = 0.18
+		}
+		multiply_stats = {
+			maximum_speed = 0.15
+		}
+		can_convert_from = {
+			module = cw_engine_turbojet_1960
+			convert_cost_ic = 2
+		}
+	}
+
+	cw_engine_turbofan_1970 = {
+		abbreviation = "tfn70"
+		category = plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			thrust = 20
+			build_cost_ic = 16
+			fuel_consumption = 0.15
+			reliability = 0.05
+		}
+		multiply_stats = {
+			maximum_speed = 0.20
+		}
+		can_convert_from = {
+			module = cw_engine_afterburning_1965
+			convert_cost_ic = 3
+		}
+	}
+
+	cw_engine_afterburning_turbofan_1975 = {
+		abbreviation = "abt75"
+		category = plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			thrust = 25
+			build_cost_ic = 20
+			fuel_consumption = 0.20
+		}
+		multiply_stats = {
+			maximum_speed = 0.25
+		}
+		can_convert_from = {
+			module = cw_engine_turbofan_1970
+			convert_cost_ic = 4
+		}
+	}
+
+	cw_engine_advanced_turbofan_1980 = {
+		abbreviation = "adv80"
+		category = plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			thrust = 32
+			build_cost_ic = 24
+			fuel_consumption = 0.18
+			reliability = 0.10
+		}
+		multiply_stats = {
+			maximum_speed = 0.35
+		}
+		can_convert_from = {
+			module = cw_engine_afterburning_turbofan_1975
+			convert_cost_ic = 5
+		}
+	}
+
+	cw_engine_vector_thrust_1990 = {
+		abbreviation = "vec90"
+		category = plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			thrust = 40
+			build_cost_ic = 30
+			fuel_consumption = 0.20
+			reliability = 0.15
+		}
+		multiply_stats = {
+			maximum_speed = 0.45
+		}
+		can_convert_from = {
+			module = cw_engine_advanced_turbofan_1980
+			convert_cost_ic = 7
+		}
+	}
+
+	cw_engine_quad_1960 = {
+		abbreviation = "eq60"
+		category = medium_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			thrust = 30
+			build_cost_ic = 45
+			fuel_consumption = 0.6
+		}
+	}
+
+	cw_engine_quad_1970 = {
+		abbreviation = "eq70"
+		category = medium_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		parent = cw_engine_quad_1960
+		add_stats = {
+			thrust = 40
+			build_cost_ic = 55
+			fuel_consumption = 0.65
+			reliability = 0.05
+		}
+		multiply_stats = {
+			maximum_speed = 0.15
+		}
+		can_convert_from = { module = cw_engine_quad_1960 convert_cost_ic = 5 }
+	}
+
+	cw_engine_quad_1980 = {
+		abbreviation = "eq80"
+		category = medium_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		parent = cw_engine_quad_1970
+		add_stats = {
+			thrust = 55
+			build_cost_ic = 65
+			fuel_consumption = 0.7
+			reliability = 0.10
+		}
+		multiply_stats = {
+			maximum_speed = 0.20
+		}
+		can_convert_from = { module = cw_engine_quad_1970 convert_cost_ic = 8 }
+	}
+
+	cw_engine_quad_1990 = {
+		abbreviation = "eq90"
+		category = quad_large_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		parent = cw_engine_quad_1980
+		add_stats = {
+			thrust = 70
+			build_cost_ic = 80
+			fuel_consumption = 0.75
+			reliability = 0.15
+		}
+		multiply_stats = {
+			maximum_speed = 0.25
+		}
+		can_convert_from = { module = cw_engine_quad_1980 convert_cost_ic = 10 }
+	}
+
+	cw_engine_large_1960 = {
+		abbreviation = "el60"
+		category = quad_large_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		add_stats = {
+			thrust = 45
+			build_cost_ic = 70
+			fuel_consumption = 0.8
+		}
+	}
+
+	cw_engine_large_1970 = {
+		abbreviation = "el70"
+		category = quad_large_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		parent = cw_engine_large_1960
+		add_stats = {
+			thrust = 60
+			build_cost_ic = 85
+			fuel_consumption = 0.85
+			reliability = 0.05
+		}
+		multiply_stats = {
+			maximum_speed = 0.15
+		}
+		can_convert_from = { module = cw_engine_large_1960 convert_cost_ic = 8 }
+	}
+
+	cw_engine_large_1980 = {
+		abbreviation = "el80"
+		category = quad_large_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		parent = cw_engine_large_1970
+		add_stats = {
+			thrust = 80
+			build_cost_ic = 100
+			fuel_consumption = 0.9
+			reliability = 0.10
+		}
+		multiply_stats = {
+			maximum_speed = 0.20
+		}
+		can_convert_from = { module = cw_engine_large_1970 convert_cost_ic = 12 }
+	}
+
+	cw_engine_large_1990 = {
+		abbreviation = "el90"
+		category = quad_large_plane_engine_type
+		sfx = sfx_ui_sd_module_engine
+		parent = cw_engine_large_1980
+		add_stats = {
+			thrust = 105
+			build_cost_ic = 120
+			fuel_consumption = 0.95
+			reliability = 0.15
+		}
+		multiply_stats = {
+			maximum_speed = 0.25
+		}
+		can_convert_from = { module = cw_engine_large_1980 convert_cost_ic = 15 }
+	}
+
+##      ## ########    ###    ########   #######  ##    ##  ######  
+##  ##  ## ##         ## ##   ##     ## ##     ## ###   ## ##    ## 
+##  ##  ## ##        ##   ##  ##     ## ##     ## ####  ## ##       
+##  ##  ## ######   ##     ## ########  ##     ## ## ## ##  ######  
+##  ##  ## ##       ######### ##        ##     ## ##  ####       ## 
+##  ##  ## ##       ##     ## ##        ##     ## ##   ### ##    ## 
+ ###  ###  ######## ##     ## ##         #######  ##    ##  ######  
+
+	cw_gun_20mm_1960 = {
+		abbreviation = "g2060"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+		add_stats = {
+			air_attack = 6
+			build_cost_ic = 2
+			weight = 2
+		}
+		xp_cost = 1
+		allow_mission_type = { air_superiority interception }
+	}
+
+	cw_gun_23mm_1960 = {
+		abbreviation = "g2360"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+		add_stats = {
+			air_attack = 8
+			build_cost_ic = 2.5
+			weight = 2.5
+			air_agility = -0.5
+		}
+		xp_cost = 1
+		allow_mission_type = { air_superiority interception }
+	}
+
+	cw_gun_30mm_1965 = {
+		abbreviation = "g3065"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+		add_stats = {
+			air_attack = 12
+			build_cost_ic = 3.5
+			weight = 4
+			air_agility = -1
+		}
+		xp_cost = 2
+		allow_mission_type = { air_superiority interception }
+		can_convert_from = { module = cw_gun_20mm_1960 convert_cost_ic = 2 }
+	}
+
+	cw_gun_37mm_1970 = {
+		abbreviation = "g3770"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+		add_stats = {
+			air_attack = 18
+			build_cost_ic = 5
+			weight = 6
+			air_agility = -2
+		}
+		xp_cost = 2
+		allow_mission_type = { air_superiority interception }
+		mission_type_stats = {
+			limit = { attack_logistics }
+			add_stats = { air_ground_attack = 2 }
+		}
+		can_convert_from = { module = cw_gun_23mm_1960 convert_cost_ic = 3 }
+	}
+
+	cw_gun_30mm_revolver_1975 = {
+		abbreviation = "g30r75"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+		add_stats = {
+			air_attack = 15
+			build_cost_ic = 4.5
+			weight = 4.5
+			reliability = -0.02
+		}
+		xp_cost = 2
+		allow_mission_type = { air_superiority interception }
+		can_convert_from = { module = cw_gun_30mm_1965 convert_cost_ic = 2.5 }
+	}
+
+	cw_gun_25mm_1980 = {
+		abbreviation = "g2580"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+		add_stats = {
+			air_attack = 16
+			build_cost_ic = 5
+			weight = 5
+			air_agility = -0.5
+		}
+		xp_cost = 2
+		allow_mission_type = { air_superiority interception }
+		can_convert_from = { module = cw_gun_30mm_revolver_1975 convert_cost_ic = 3 }
+	}
+
+	cw_gun_30mm_advanced_1990 = {
+		abbreviation = "g30a90"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+		add_stats = {
+			air_attack = 22
+			build_cost_ic = 7
+			weight = 5
+			reliability = 0.05
+		}
+		xp_cost = 3
+		allow_mission_type = { air_superiority interception }
+		can_convert_from = { module = cw_gun_25mm_1980 convert_cost_ic = 4 }
+	}
+
+	cw_gun_20mm_rotary_1990 = {
+		abbreviation = "g20r90"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+		add_stats = {
+			air_attack = 25
+			build_cost_ic = 9
+			weight = 4
+			reliability = -0.05
+		}
+		xp_cost = 3
+		allow_mission_type = { air_superiority interception }
+		can_convert_from = { module = cw_gun_30mm_advanced_1990 convert_cost_ic = 5 }
+	}
+
+	cw_gun_20mm_rotary_2000 = {
+		abbreviation = "g20r00"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		parent = cw_gun_20mm_rotary_1990
+		add_equipment_type = { fighter heavy_fighter }
+
+		add_stats = {
+			air_attack = 32
+			build_cost_ic = 10
+			weight = 5
+			reliability = -0.05
+		}
+		xp_cost = 4
+		allow_mission_type = { air_superiority interception }
+		can_convert_from = { module = cw_gun_20mm_rotary_1990 convert_cost_ic = 6 }
+	}
+
+	cw_gun_30mm_programmable_2000 = {
+		abbreviation = "g30p00"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		parent = cw_gun_30mm_advanced_1990
+		add_equipment_type = { fighter heavy_fighter }
+
+		add_stats = {
+			air_attack = 35
+			build_cost_ic = 12
+			weight = 7
+			air_agility = -1.5
+		}
+		xp_cost = 5
+		allow_mission_type = { air_superiority interception }
+		mission_type_stats = {
+			limit = { attack_logistics }
+			add_stats = { air_ground_attack = 4 }
+		}
+		can_convert_from = { module = cw_gun_30mm_advanced_1990 convert_cost_ic = 7 }
+	}
+
+	cw_rocket_pods_1960 = {
+		abbreviation = "nar60"
+		category = cas_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = cas
+
+		add_stats = {
+			build_cost_ic = 2
+		}
+		xp_cost = 1
+		allow_mission_type = { cas attack_logistics }
+		mission_type_stats = {
+			limit = { cas attack_logistics }
+			add_stats = {
+				air_ground_attack = 5
+				weight = 2
+				air_agility = -5
+			}
+		}
+		dismantle_cost_ic = 1
+	}
+
+	cw_guided_missile_1965 = {
+		abbreviation = "agm65"
+		category = cas_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = cas
+
+		add_stats = {
+			build_cost_ic = 6
+			air_defence = -2
+		}
+		xp_cost = 2
+		allow_mission_type = { cas attack_logistics }
+		mission_type_stats = {
+			limit = { cas attack_logistics }
+			add_stats = {
+				air_ground_attack = 10
+				weight = 4
+				air_agility = -10
+			}
+		}
+		dismantle_cost_ic = 3
+	}
+
+	cw_precision_missile_1975 = {
+		abbreviation = "agm75"
+		category = cas_weapon
+		sfx = sfx_ui_sd_module_turret
+		parent = cw_guided_missile_1965
+		add_equipment_type = cas
+
+		add_stats = {
+			build_cost_ic = 10
+			air_defence = -5
+		}
+		xp_cost = 3
+		allow_mission_type = { cas attack_logistics }
+		mission_type_stats = {
+			limit = { cas attack_logistics }
+			add_stats = {
+				air_ground_attack = 20
+				weight = 6
+				air_agility = -15
+			}
+		}
+		dismantle_cost_ic = 5
+	}
+
+	cw_tactical_missile_1990 = {
+		abbreviation = "agm90"
+		category = cas_weapon
+		sfx = sfx_ui_sd_module_turret
+		parent = cw_precision_missile_1975
+		add_equipment_type = cas
+
+		add_stats = {
+			build_cost_ic = 15
+			air_defence = -8
+		}
+		xp_cost = 4
+		allow_mission_type = { cas attack_logistics }
+		mission_type_stats = {
+			limit = { cas attack_logistics }
+			add_stats = {
+				air_ground_attack = 30
+				weight = 8
+				air_agility = -20
+			}
+		}
+		dismantle_cost_ic = 8
+	}
+
+	cw_aam_1960 = {
+		abbreviation = "aam60"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { fighter heavy_fighter }
+
+		add_stats = {
+			air_attack = 12
+			build_cost_ic = 3
+			weight = 2
+		}
+		xp_cost = 2
+		allow_mission_type = { air_superiority interception }
+	}
+
+	cw_aam_1975 = {
+		abbreviation = "aam75"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		parent = cw_aam_1960
+		add_equipment_type = { fighter heavy_fighter }
+
+		add_stats = {
+			air_attack = 25
+			build_cost_ic = 6
+			weight = 4
+			air_agility = -1
+		}
+		xp_cost = 3
+		allow_mission_type = { air_superiority interception }
+	}
+
+	cw_aam_1990 = {
+		abbreviation = "aam90"
+		category = fighter_weapon
+		sfx = sfx_ui_sd_module_turret
+		parent = cw_aam_1975
+		add_equipment_type = { fighter heavy_fighter }
+
+		add_stats = {
+			air_attack = 40
+			build_cost_ic = 10
+			weight = 6
+		}
+		xp_cost = 4
+		allow_mission_type = { air_superiority interception }
+	}
+
+	bomb_locks = {
+		abbreviation = "bol"
+		category = cas_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = cas
+
+		add_stats = {
+			build_cost_ic = 1
+		}
+		xp_cost = 2
+		allow_mission_type = {
+			cas
+			attack_logistics
+			naval_bomber
+		}
+		mission_type_stats = {
+			limit = {
+				cas
+				attack_logistics
+			}
+			add_stats = {
+				air_agility = -15
+				weight = 4
+				air_ground_attack = 6
+			}
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+			}
+			add_stats = {
+				air_agility = -15
+				weight = 4
+				naval_strike_attack = 2
+			}
+			add_average_stats = {
+				naval_strike_targetting = 4
+			}
+		}
+		dismantle_cost_ic = 0.5
+	}
+
+	heavy_bomb_locks = {
+		abbreviation = "bol"
+		category = cas_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = cas
+
+		add_stats = {
+			build_cost_ic = 1
+		}
+		xp_cost = 2
+		allow_mission_type = {
+			cas
+			attack_logistics
+			naval_bomber
+		}
+		mission_type_stats = {
+			limit = {
+				cas
+				attack_logistics
+			}
+			add_stats = {
+				air_agility = -20
+				weight = 6
+				air_ground_attack = 8
+			}
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+			}
+			add_stats = {
+				air_agility = -20
+				weight = 6
+				naval_strike_attack = 3
+			}
+			add_average_stats = {
+				naval_strike_targetting = 4
+			}
+		}
+		dismantle_cost_ic = 0.5
+	}
+
+	armor_piercing_bomb_locks = {
+		abbreviation = "bol"
+		category = cas_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = cas
+
+		add_stats = {
+			build_cost_ic = 1
+		}
+		xp_cost = 2
+		allow_mission_type = {
+			cas
+			attack_logistics
+			naval_bomber
+		}
+		mission_type_stats = {
+			limit = {
+				cas
+				attack_logistics
+			}
+			add_stats = {
+				air_agility = -20
+				weight = 6
+				air_ground_attack = 2
+			}
+		}
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+			}
+			add_stats = {
+				air_agility = -20
+				weight = 6
+				naval_strike_attack = 6
+			}
+			add_average_stats = {
+				naval_strike_targetting = 4
+			}
+		}
+		dismantle_cost_ic = 0.5
+	}
+
+	small_bomb_bay = {
+		abbreviation = "sbb"
+		category = cas_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { cas tactical_bomber }
+
+		add_stats = {
+			build_cost_ic = 3
+			weight = 2
+			
+		}
+		xp_cost = 2
+		allow_mission_type = {
+			cas
+			attack_logistics
+			port_strike
+		}
+		mission_type_stats = {
+			limit = {
+				cas
+				attack_logistics
+			}
+			add_stats = {
+				air_ground_attack = 8
+				weight = 4
+				air_agility = -15
+			}
+		}
+		mission_type_stats = {
+			limit = {
+				port_strike
+			}
+			add_stats = {
+				naval_strike_attack = 2
+				weight = 4
+				air_agility = -15
+			}
+			add_average_stats = {
+				naval_strike_targetting = 4
+			}
+		}
+		dismantle_cost_ic = 3.5
+	}
+
+	medium_bomb_bay = {
+		abbreviation = "mbb"
+		category = tac_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = { cas tactical_bomber }
+
+		add_stats = {
+			build_cost_ic = 6
+			weight = 1
+		}
+		xp_cost = 2
+		allow_mission_type = {
+			cas
+			attack_logistics
+			strategic_bomber
+			port_strike
+		}
+		mission_type_stats = {
+			limit = {
+				cas
+				attack_logistics
+			}
+			add_stats = {
+				air_ground_attack = 6
+				weight = 5
+				air_agility = -15
+			}
+		}
+		mission_type_stats = {
+			limit = {
+				port_strike
+			}
+			add_stats = {
+				naval_strike_attack = 6
+				weight = 5
+				air_agility = -15
+			}
+		}
+		mission_type_stats = {
+			limit = {
+				strategic_bomber
+			}
+			add_stats = {
+				air_bombing = 6
+				weight = 5
+				air_agility = -15
+			}
+		}
+		dismantle_cost_ic = 7
+	}
+
+	large_bomb_bay = {
+		abbreviation = "lbb"
+		category = strat_weapon
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = strategic_bomber
+
+		add_stats = {
+			build_cost_ic = 9
+			air_agility = -15
+			weight = 2
+		}
+		xp_cost = 2
+		allow_mission_type = {
+			strategic_bomber
+			port_strike
+		}
+		mission_type_stats = {
+			limit = {
+				strategic_bomber
+			}
+			add_stats = {
+				air_bombing = 15
+				weight = 8
+			}
+		}
+		mission_type_stats = {
+			limit = {
+				port_strike
+			}
+			add_stats = {
+				naval_strike_attack = 2
+				weight = 8
+			}
+		}
+		dismantle_cost_ic = 12
+	}
+	
+
+
+ ######  ########  ########  ######  ####    ###    ##          ##     ##  #######  ########  ##     ## ##       ########  ######                 ######  ##     ##    ###    ##       ##       
+##    ## ##     ## ##       ##    ##  ##    ## ##   ##          ###   ### ##     ## ##     ## ##     ## ##       ##       ##    ##               ##    ## ###   ###   ## ##   ##       ##       
+##       ##     ## ##       ##        ##   ##   ##  ##          #### #### ##     ## ##     ## ##     ## ##       ##       ##                     ##       #### ####  ##   ##  ##       ##       
+ ######  ########  ######   ##        ##  ##     ## ##          ## ### ## ##     ## ##     ## ##     ## ##       ######    ######     #######     ######  ## ### ## ##     ## ##       ##       
+      ## ##        ##       ##        ##  ######### ##          ##     ## ##     ## ##     ## ##     ## ##       ##             ##                     ## ##     ## ######### ##       ##       
+##    ## ##        ##       ##    ##  ##  ##     ## ##          ##     ## ##     ## ##     ## ##     ## ##       ##       ##    ##               ##    ## ##     ## ##     ## ##       ##       
+ ######  ##        ########  ######  #### ##     ## ########    ##     ##  #######  ########   #######  ######## ########  ######                 ######  ##     ## ##     ## ######## ######## 
+
+	armor_plate_small = {
+		abbreviation = "aps"
+		category = plane_special_module_small
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = 4
+			build_cost_ic = 1
+			weight = 2
+		}
+
+		multiply_stats = {
+			air_range = -0.1
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 0.5
+	}
+
+
+	fuel_tanks_small = {
+		abbreviation = "fts"
+		category = plane_special_module_small
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = -2
+			build_cost_ic = 1
+			weight = 2
+		}
+		multiply_stats = {
+			air_range = 0.5
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 0.5
+	}
+
+	self_sealing_fuel_tanks_small = {
+		abbreviation = "ssf"
+		category = plane_special_module_small
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = 6
+			build_cost_ic = 1
+			weight = 1
+		}
+		build_cost_resources = {
+			rubber = 1
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 0.5
+	}
+
+	non_strategic_materials_small = {
+		abbreviation = "nsms"
+		category = plane_special_module_small
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = -6
+			build_cost_ic = 0
+		}
+		multiply_stats = {
+			build_cost_ic = -0.075
+		}
+		build_cost_resources = {
+			aluminium = -2
+		}
+		dismantle_cost_ic = 7
+		dismantle_cost_resources = {
+			aluminium = 2
+		}
+		xp_cost = 1
+	}
+
+	drop_tanks = {
+		abbreviation = "dpt"
+		category = plane_special_module_small
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 1
+			weight = 3
+		}
+
+		multiply_stats = {
+			air_range = 0.25
+		}
+		xp_cost = 1
+	}
+
+	dive_brakes_small = {
+		abbreviation = "dbs"
+		category = plane_special_module_small
+		sfx = sfx_ui_sd_module_turret
+
+		forbid_module_categories = {
+			nav_bomber_weapon
+		}
+
+		add_stats = {
+			build_cost_ic = 2
+			weight = 2
+		}
+
+		mission_type_stats = {
+			limit = {
+				cas
+				naval_bomber
+				port_strike
+			}
+			add_stats = {
+				naval_strike_targetting = 6
+				air_defence = 4
+			}
+		}
+		dismantle_cost_ic = 2 #you essentially have to redesign part of the wing
+		xp_cost = 1
+	}
+
+	floats = { 
+		abbreviation = "flo"
+		category = plane_special_module_small
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 1
+			weight = 1
+			air_agility = -5
+			surface_detection = 5
+			sub_detection = 3
+		}
+		multiply_stats = {
+			maximum_speed = -0.3
+		}
+		dismantle_cost_ic = 2.5
+		xp_cost = 1
+	}
+
+ ######  ########  ########  ######  ####    ###    ##          ##     ##  #######  ########  ##     ## ##       ########  ######                ##     ## ######## ########  #### ##     ## ##     ## 
+##    ## ##     ## ##       ##    ##  ##    ## ##   ##          ###   ### ##     ## ##     ## ##     ## ##       ##       ##    ##               ###   ### ##       ##     ##  ##  ##     ## ###   ### 
+##       ##     ## ##       ##        ##   ##   ##  ##          #### #### ##     ## ##     ## ##     ## ##       ##       ##                     #### #### ##       ##     ##  ##  ##     ## #### #### 
+ ######  ########  ######   ##        ##  ##     ## ##          ## ### ## ##     ## ##     ## ##     ## ##       ######    ######     #######    ## ### ## ######   ##     ##  ##  ##     ## ## ### ## 
+      ## ##        ##       ##        ##  ######### ##          ##     ## ##     ## ##     ## ##     ## ##       ##             ##               ##     ## ##       ##     ##  ##  ##     ## ##     ## 
+##    ## ##        ##       ##    ##  ##  ##     ## ##          ##     ## ##     ## ##     ## ##     ## ##       ##       ##    ##               ##     ## ##       ##     ##  ##  ##     ## ##     ## 
+ ######  ##        ########  ######  #### ##     ## ########    ##     ##  #######  ########   #######  ######## ########  ######                ##     ## ######## ########  ####  #######  ##     ## 
+
+	armor_plate_medium = {
+		abbreviation = "apm"
+		category = plane_special_module_medium
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = 6
+			build_cost_ic = 3
+			weight = 6
+		}
+		multiply_stats = {
+			air_range = -0.1
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 1
+	}
+
+	fuel_tanks_medium = {
+		abbreviation = "ftm"
+		category = plane_special_module_medium
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = -6
+			build_cost_ic = 2
+			weight = 5
+		}
+		multiply_stats = {
+			air_range = 0.5
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 1
+	}
+
+	self_sealing_fuel_tanks_medium = {
+		abbreviation = "ssm"
+		category = plane_special_module_medium
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = 8
+			build_cost_ic = 1.5
+			weight = 1
+		}
+		build_cost_resources = {
+			rubber = 2
+		}
+		dismantle_cost_ic = 1
+		xp_cost = 1
+	}
+
+	non_strategic_materials_medium = {
+		abbreviation = "nsmm"
+		category = plane_special_module_medium
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = -8
+			build_cost_ic = 0
+			weight = 0
+		}
+		multiply_stats = {
+			build_cost_ic = -0.075
+		}
+		build_cost_resources = {
+			aluminium = -2
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 12
+		dismantle_cost_resources = {
+			aluminium = 2
+		}
+	}
+
+	flying_boat_medium = { 
+		abbreviation = "flbm"
+		category = plane_special_module_medium
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 4
+			surface_detection = 8
+			sub_detection = 3
+		}
+		multiply_stats = {
+			maximum_speed = -0.4
+		}
+		dismantle_cost_ic = 2
+		xp_cost = 1
+	}
+
+	demining_coil = {
+		abbreviation = "dmc"
+		category = mine_warfare_defense
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {	
+			build_cost_ic = 3
+			weight = 20
+			air_agility = -5
+			mines_sweeping = 0.1
+		}
+		xp_cost = 2
+		allow_mission_type = {
+			naval_mines_sweeping
+		}
+		dismantle_cost_ic = 1
+	}
+
+ ######  ########  ########  ######  ####    ###    ##          ##     ## ########   #######  ##     ## ##       ########  ######                ##          ###    ########   ######   ######## 
+##    ## ##     ## ##       ##    ##  ##    ## ##   ##          ###   ### ##     ## ##     ## ##     ## ##       ##       ##    ##               ##         ## ##   ##     ## ##    ##  ##       
+##       ##     ## ##       ##        ##   ##   ##  ##          #### #### ##     ## ##     ## ##     ## ##       ##       ##                     ##        ##   ##  ##     ## ##        ##       
+ ######  ########  ######   ##        ##  ##     ## ##          ## ### ## ##     ## ##     ## ##     ## ##       ######    ######     #######    ##       ##     ## ########  ##   #### ######   
+      ## ##        ##       ##        ##  ######### ##          ##     ## ##     ## ##     ## ##     ## ##       ##             ##               ##       ######### ##   ##   ##    ##  ##       
+##    ## ##        ##       ##    ##  ##  ##     ## ##          ##     ## ##     ## ##     ## ##     ## ##       ##       ##    ##               ##       ##     ## ##    ##  ##    ##  ##       
+ ######  ##        ########  ######  #### ##     ## ########    ##     ## ########   #######   #######  ######## ########  ######                ######## ##     ## ##     ##  ######   ######## 
+
+	armor_plate_large = {
+		abbreviation = "apl"
+		category = plane_special_module_large
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = 8
+			build_cost_ic = 5
+			weight = 9
+		}
+		multiply_stats = {
+			air_range = -0.1
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 1
+	}
+
+	fuel_tanks_large = {
+		abbreviation = "ftl"
+		category = plane_special_module_large
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = -8
+			build_cost_ic = 4
+			weight = 8
+		}
+		multiply_stats = {
+			air_range = 0.50
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 1.5
+	}
+
+	self_sealing_fuel_tanks_large = {
+		abbreviation = "ssl"
+		category = plane_special_module_large
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = 10
+			build_cost_ic = 2
+			weight = 1
+		}
+		build_cost_resources = {
+			rubber = 2
+		}
+		dismantle_cost_ic = 1.5
+		xp_cost = 1
+	}
+
+	non_strategic_materials_large = {
+		abbreviation = "nsml"
+		category = plane_special_module_large
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_defence = -10
+			build_cost_ic = 0
+			weight = 0
+		}
+		multiply_stats = {
+			build_cost_ic = -0.075
+		}
+		build_cost_resources = {
+			aluminium = -3
+		}
+		dismantle_cost_ic = 22
+		dismantle_cost_resources = {
+			aluminium = 3
+		}
+		xp_cost = 1
+	}
+
+	flying_boat_large = { 
+		abbreviation = "flbl"
+		category = plane_special_module_large
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 4
+			surface_detection = 12
+			sub_detection = 5
+		}
+		multiply_stats = {
+			maximum_speed = -0.4
+		}
+		xp_cost = 1
+		dismantle_cost_ic = 5
+	}
+
+
+######## ##       ########  ######  ######## ########   #######  ##    ## ####  ######   ######  
+##       ##       ##       ##    ##    ##    ##     ## ##     ## ###   ##  ##  ##    ## ##    ## 
+##       ##       ##       ##          ##    ##     ## ##     ## ####  ##  ##  ##       ##       
+######   ##       ######   ##          ##    ########  ##     ## ## ## ##  ##  ##        ######  
+##       ##       ##       ##          ##    ##   ##   ##     ## ##  ####  ##  ##             ## 
+##       ##       ##       ##    ##    ##    ##    ##  ##     ## ##   ###  ##  ##    ## ##    ## 
+######## ######## ########  ######     ##    ##     ##  #######  ##    ## ####  ######   ######  
+
+	bomb_sights_1 = {
+		abbreviation = "bs1"
+		category = plane_special_module_bomb_sights
+		gui_category = plane_special_module_electronics
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_bombing = 4
+			build_cost_ic = 1.5
+			weight = 1
+		}
+		xp_cost = 1
+	}
+
+	bomb_sights_2 = {
+		abbreviation = "bs2"
+		category = plane_special_module_bomb_sights
+		gui_category = plane_special_module_electronics
+		sfx = sfx_ui_sd_module_turret
+		parent = bomb_sights_1
+
+		add_stats = {
+			air_bombing = 6
+			build_cost_ic = 2
+			weight = 1
+		}
+		xp_cost = 1
+	}
+
+	radio_navigation_1 = {
+		abbreviation = "rn1"
+		category = plane_special_module_radio_navigation
+		gui_category = plane_special_module_electronics
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			air_bombing = 4
+			build_cost_ic = 1
+			weight = 1
+			night_penalty = -0.1
+		}
+		xp_cost = 1
+	}
+
+	radio_navigation_2 = {
+		abbreviation = "rn2"
+		category = plane_special_module_radio_navigation
+		gui_category = plane_special_module_electronics
+		sfx = sfx_ui_sd_module_turret
+		parent = radio_navigation_1
+
+		add_stats = {
+			air_bombing = 6
+			build_cost_ic = 1.5
+			weight = 1
+			night_penalty = -0.2
+		}
+		xp_cost = 1
+	}
+
+	air_ground_radar_1 = {
+		abbreviation = "agr1"
+		category = plane_special_module_air_ground_radar
+		gui_category = plane_special_module_electronics
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+				build_cost_ic = 2
+				weight = 2
+			}
+
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+			}
+			add_stats = {
+				air_bombing = 4
+				night_penalty = -0.3
+				surface_detection = 10
+				sub_detection = 5
+			}
+		}
+		xp_cost = 1
+	}
+
+	air_ground_radar_2 = {
+		abbreviation = "agr2"
+		category = plane_special_module_air_ground_radar
+		gui_category = plane_special_module_electronics
+		sfx = sfx_ui_sd_module_turret
+		parent = air_ground_radar_1
+
+		add_stats = {
+				build_cost_ic = 3.5
+				weight = 2
+		}
+
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+			}
+			add_stats = {
+				air_bombing = 6
+				night_penalty = -0.4
+				surface_detection = 20
+				sub_detection = 10
+			}
+		}
+		xp_cost = 1
+	}
+
+	air_air_radar_1 = {
+		abbreviation = "aar1"
+		category = plane_special_module_air_air_radar
+		gui_category = plane_special_module_electronics
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 4
+			weight = 1	
+		}
+		mission_type_stats = {
+			limit = {
+				interception
+			}
+			add_stats = {
+				night_penalty = -0.2
+			}
+		}
+		xp_cost = 1
+	}
+
+	air_air_radar_2 = {
+		abbreviation = "aar2"
+		category = plane_special_module_air_air_radar
+		gui_category = plane_special_module_electronics
+		sfx = sfx_ui_sd_module_turret
+		parent = air_air_radar_1
+
+		add_stats = {
+			build_cost_ic = 6
+			weight = 2
+		}
+		mission_type_stats = {
+			limit = {
+				interception
+			}
+			add_stats = {
+				night_penalty = -0.4
+			}
+		}
+		xp_cost = 1
+	}
+
+########  ######## ######## ######## ##    ##  ######  #### ##     ## ########    ######## ##     ## ########  ########  ######## ########  ######  
+##     ## ##       ##       ##       ###   ## ##    ##  ##  ##     ## ##             ##    ##     ## ##     ## ##     ## ##          ##    ##    ## 
+##     ## ##       ##       ##       ####  ## ##        ##  ##     ## ##             ##    ##     ## ##     ## ##     ## ##          ##    ##       
+##     ## ######   ######   ######   ## ## ##  ######   ##  ##     ## ######         ##    ##     ## ########  ########  ######      ##     ######  
+##     ## ##       ##       ##       ##  ####       ##  ##   ##   ##  ##             ##    ##     ## ##   ##   ##   ##   ##          ##          ## 
+##     ## ##       ##       ##       ##   ### ##    ##  ##    ## ##   ##             ##    ##     ## ##    ##  ##    ##  ##          ##    ##    ## 
+########  ######## ##       ######## ##    ##  ######  ####    ###    ########       ##     #######  ##     ## ##     ## ########    ##     ######  
+
+	lmg_defense_turret = {
+		abbreviation = "lmgt"
+		category = plane_special_module_defense_turret
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 1
+			weight = 1
+			air_attack = 1
+			air_defence = 1
+		}
+
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+				cas
+				attack_logistics
+				naval_mines_planting
+			}
+
+			add_stats = {
+				air_agility = 0.5
+			}
+		}
+
+		multiply_stats ={
+			maximum_speed = -0.03
+		}
+
+		dismantle_cost_ic = 1
+		can_convert_from = {
+			module_category = plane_special_module_defense_turret
+			convert_cost_ic = 1.25
+		}
+		can_convert_from = {
+			module = lmg_defense_turret
+			convert_cost_ic = 1
+		}
+		can_convert_from = {
+			module = cannon_defense_turret
+			convert_cost_ic = 1
+		}
+		xp_cost = 1
+	}
+
+	lmg_defense_turret_2x = {
+		abbreviation = "lmgt2"
+		category = plane_special_module_defense_turret_x2
+		gui_category = plane_special_module_defense_turret
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 2
+			weight = 2
+			air_attack = 1.5
+			air_defence = 2
+		}
+
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+				cas
+				attack_logistics
+				naval_mines_planting
+			}
+
+			add_stats = {
+				air_agility = 1
+			}
+		}
+
+		multiply_stats ={
+			maximum_speed = -0.06
+		}
+
+		dismantle_cost_ic = 2
+		can_convert_from = {
+			module_category = plane_special_module_defense_turret_x2
+			convert_cost_ic = 2.5
+		}
+		can_convert_from = {
+			module = hmg_defense_turret_2x
+			convert_cost_ic = 2.25
+		}
+		can_convert_from = {
+			module = cannon_defense_turret_2x
+			convert_cost_ic = 2.25
+		}
+		xp_cost = 1
+	}
+
+	hmg_defense_turret = {
+		abbreviation = "hmgt"
+		category = plane_special_module_defense_turret
+		gui_category = plane_special_module_defense_turret
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 2
+			weight = 2
+			air_attack = 1.5
+			air_defence = 2
+		}
+
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+				cas
+				attack_logistics
+				naval_mines_planting
+			}
+			add_stats = {
+				air_agility = 1
+			}
+		}
+
+		multiply_stats ={
+			maximum_speed = -0.035
+		}
+
+		dismantle_cost_ic = 1
+		can_convert_from = {
+			module_category = plane_special_module_defense_turret
+			convert_cost_ic = 2.75
+		}
+		can_convert_from = {
+			module = lmg_defense_turret
+			convert_cost_ic = 2
+		}
+		can_convert_from = {
+			module = cannon_defense_turret
+			convert_cost_ic = 2
+		}
+		xp_cost = 1
+	}
+
+	hmg_defense_turret_2x = {
+		abbreviation = "hmgt2"
+		category = plane_special_module_defense_turret_x2
+		gui_category = plane_special_module_defense_turret
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {	
+			build_cost_ic = 4
+			weight = 4
+			air_attack = 3
+			air_defence = 4
+		}
+
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+				cas
+				attack_logistics
+				naval_mines_planting
+			}
+			add_stats = {
+				air_agility = 2
+			}
+		}
+
+		multiply_stats ={
+			maximum_speed = -0.07
+		}
+
+		dismantle_cost_ic = 2
+		can_convert_from = {
+			module_category = plane_special_module_defense_turret_x2
+			convert_cost_ic = 4
+		}
+		can_convert_from = {
+			module = lmg_defense_turret_2x
+			convert_cost_ic = 3
+		}
+		can_convert_from = {
+			module = cannon_defense_turret_2x
+			convert_cost_ic = 3
+		}
+		xp_cost = 1
+	}
+
+	cannon_defense_turret = {
+		abbreviation = "cat"
+		category = plane_special_module_defense_turret
+		gui_category = plane_special_module_defense_turret
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 4
+			weight = 4
+			air_attack = 3
+			air_defence = 4
+		}
+
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+				cas
+				attack_logistics
+				naval_mines_planting
+			}
+			add_stats = {
+				air_agility = 2
+			}
+		}
+
+		multiply_stats ={
+			maximum_speed = -0.037
+		}
+
+		dismantle_cost_ic = 1
+		can_convert_from = {
+			module_category = plane_special_module_defense_turret
+			convert_cost_ic = 3
+		}
+		can_convert_from = {
+			module = hmg_defense_turret
+			convert_cost_ic = 2.5
+		}
+		xp_cost = 1
+	}
+
+	cannon_defense_turret_2x = {
+		abbreviation = "cat2"
+		category = plane_special_module_defense_turret_x2
+		gui_category = plane_special_module_defense_turret
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			build_cost_ic = 8
+			weight = 8
+			air_attack = 6
+			air_defence = 8
+		}
+
+		mission_type_stats = {
+			limit = {
+				naval_bomber
+				port_strike
+				strategic_bomber
+				naval_patrol
+				cas
+				attack_logistics
+				naval_mines_planting
+			}
+			add_stats = {
+				air_agility = 4
+			}
+		}
+
+		multiply_stats ={
+			maximum_speed = -0.075
+		}
+
+		dismantle_cost_ic = 2
+		can_convert_from = {
+			module_category = plane_special_module_defense_turret_x2
+			convert_cost_ic = 6
+		}
+		can_convert_from = {
+			module = hmg_defense_turret_2x
+			convert_cost_ic = 5
+		}
+		xp_cost = 1
+	}
+
+}

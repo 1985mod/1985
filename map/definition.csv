@@ -13607,3 +13607,8 @@
 13606;112;49;62;land;false;hills;7
 13607;130;102;85;land;false;plains;7
 13608;128;214;194;land;false;mountain;7
+13609;255;188;241;land;false;jungle;6
+13610;119;155;255;land;false;forest;6
+13611;163;150;145;land;false;forest;6
+13612;163;127;127;land;false;forest;6
+13613;165;157;87;land;true;hills;6

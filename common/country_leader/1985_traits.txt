@@ -66,6 +66,14 @@ leader_traits = {
 		}
 	}
 
+	SOV_nomenklatura_apparatchik = {
+		random = no
+		political_power_factor = 0.10
+		stability_factor = 0.05
+		research_speed_factor = 0.03
+	}
+
+
 	good_diplomat = {
 		sprite = 13
 

@@ -7,12 +7,12 @@
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
-		cavalry = { x = 1 y = 0 }
-		cavalry = { x = 1 y = 1 }
-		cavalry = { x = 1 y = 2 }
-		cavalry = { x = 2 y = 0 }
-		cavalry = { x = 2 y = 1 }
-		cavalry = { x = 2 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
 	}
 	priority = 2
 }
@@ -25,8 +25,8 @@ division_template = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
-		cavalry = { x = 1 y = 0 }
-		cavalry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
 	}
 	priority = 1
 }
@@ -318,6 +318,18 @@ units = {
 
 	division = {
 		#name = "Jalalabad Militia"
+		division_name = {
+			is_name_ordered = yes
+			name_order = 4
+		}
+		location = 13441
+		division_template = "Garrison"
+		start_equipment_factor = 0.8
+
+	}
+
+	division = {
+		#name = "Jalalabad Militia"
 		division_name = {    # New syntax for compatibility with name lists
 			is_name_ordered = yes
 			name_order = 4
@@ -359,7 +371,7 @@ units = {
 		}
 		location = 13419
 		division_template = "Garrison"
-		start_equipment_factor = 0.8
+		start_equipment_factor = 0.9
 
 	}
 
@@ -371,7 +383,7 @@ units = {
 		}
 		location = 13475
 		division_template = "Garrison"
-		start_equipment_factor = 0.6
+		start_equipment_factor = 0.4
 
 	}
 	division = {
@@ -382,7 +394,7 @@ units = {
 		}
 		location = 13421
 		division_template = "Garrison"
-		start_equipment_factor = 0.6
+		start_equipment_factor = 0.67
 
 	}
 	division = {
@@ -393,7 +405,7 @@ units = {
 		}
 		location = 13440
 		division_template = "Garrison"
-		start_equipment_factor = 0.6
+		start_equipment_factor = 0.7
 
 	}
 	division = {
@@ -404,7 +416,7 @@ units = {
 		}
 		location = 13424
 		division_template = "Garrison"
-		start_equipment_factor = 0.6
+		start_equipment_factor = 0.54
 
 	}
 	division = {
@@ -459,9 +471,9 @@ units = {
 		}
 		location = 13446
 		division_template = "Garrison"
-		start_equipment_factor = 0.6
-
+		start_equipment_factor = 0.8
 	}
+
 	division = {
 		#name = "Jalalabad Militia"
 		division_name = {    # New syntax for compatibility with name lists
@@ -470,9 +482,9 @@ units = {
 		}
 		location = 13423
 		division_template = "Garrison"
-		start_equipment_factor = 0.6
-
+		start_equipment_factor = 0.7
 	}
+
 	division = {
 		#name = "Jalalabad Militia"
 		division_name = {    # New syntax for compatibility with name lists
@@ -481,9 +493,9 @@ units = {
 		}
 		location = 13443
 		division_template = "Garrison"
-		start_equipment_factor = 0.6
-
+		start_equipment_factor = 0.9
 	}
+	
 	division = {
 		#name = "Jalalabad Militia"
 		division_name = {    # New syntax for compatibility with name lists
@@ -492,9 +504,9 @@ units = {
 		}
 		location = 13415
 		division_template = "Garrison"
-		start_equipment_factor = 0.6
-
+		start_equipment_factor = 0.7
 	}
+
 	division = {
 		#name = "Jalalabad Militia"
 		division_name = {    # New syntax for compatibility with name lists
@@ -503,8 +515,17 @@ units = {
 		}
 		location = 13425
 		division_template = "Garrison"
-		start_equipment_factor = 0.6
+		start_equipment_factor = 0.9
+	}
 
+	division = {
+		#name = "Jalalabad Militia"
+		division_name = {    # New syntax for compatibility with name lists
+			is_name_ordered = yes
+			name_order = 4
+		}
+		location = 13425
+		division_template = "Garrison"
 	}
 }
 

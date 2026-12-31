@@ -53,3 +53,14 @@ WGR_two_plus_four_negotiations = {
 		has_completed_focus = WGR_2_4
 	}
 }
+
+WGR_reunification_cat = {
+	icon = GFX_decision_category_generic_political_actions
+	allowed = {
+		original_tag = WGR
+	}
+	visible = {
+		has_completed_focus = WGR_prague_refugees
+		country_exists = DDR
+	}
+}

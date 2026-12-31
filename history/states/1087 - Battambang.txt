@@ -1,0 +1,29 @@
+state = {
+	id = 1087
+	name = "STATE_1087"
+	manpower = 323000
+	
+	state_category = town
+
+	history = {
+
+		owner = CGK
+		add_core_of = CGK
+		add_core_of = CAM
+
+
+		buildings = {
+			infrastructure = 1
+		}
+
+		victory_points = {
+			13609 1
+		}
+	}
+
+	provinces = {
+		10467 13609 13610 13611
+	}
+
+	local_supplies = 0.0 
+}

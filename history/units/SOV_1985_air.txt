@@ -1,0 +1,101 @@
+﻿air_wings = {
+	219 = { 
+		small_plane_airframe_2 = {
+			owner = "SOV" 
+			amount = 400
+			version_name = "Mig-29"
+		}
+		small_plane_cas_airframe_1 = {
+			owner = "SOV" 
+			amount = 200
+			version_name = "Su-7B"
+		}
+	}
+	
+	263 = { 
+		small_plane_airframe_2 = {
+			owner = "SOV" 
+			amount = 300
+			version_name = "Mig-29"
+		}
+		small_plane_airframe_2 = {
+			owner = "SOV" 
+			amount = 150
+			version_name = "Mig-23M"
+		}
+	}
+
+	202 = { 
+		small_plane_cas_airframe_2 = {
+			owner = "SOV" 
+			amount = 250
+			version_name = "Su-25"
+		}
+		small_plane_airframe_2 = {
+			owner = "SOV" 
+			amount = 100
+			version_name = "Mig-29"
+		}
+	}
+
+	192 = { 
+		small_plane_cas_airframe_2 = {
+			owner = "SOV" 
+			amount = 150
+			version_name = "Su-25"
+		}
+		small_plane_cas_airframe_1 = {
+			owner = "SOV" 
+			amount = 100
+			version_name = "Su-7B"
+		}
+	}
+
+	1075 = { 
+		large_plane_airframe_1 = {
+			owner = "SOV" 
+			amount = 80
+			version_name = "TU-95MS"
+		}
+		medium_plane_airframe_1 = {
+			owner = "SOV" 
+			amount = 120
+			version_name = "Su-24"
+		}
+	}
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = small_plane_cas_airframe_1
+			creator = "SOV" 
+			version_name = "Su-7B"
+		}
+		requested_factories = 3
+		progress = 0.35
+		efficiency = 30
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = small_plane_airframe_2
+			creator = "SOV" 
+			version_name = "Mig-29"
+		}
+		requested_factories = 8
+		progress = 0.50
+		efficiency = 25
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = small_plane_cas_airframe_2
+			creator = "SOV" 
+			version_name = "Su-25"
+		}
+		requested_factories = 7
+		progress = 0.40
+		efficiency = 15
+	}
+}

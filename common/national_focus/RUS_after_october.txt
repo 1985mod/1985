@@ -1,0 +1,354 @@
+focus_tree = {
+	id = RUS_after_october
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10000
+			tag = RUS
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 50 y = 1350 }
+
+	focus = {
+		id = RUS_october_ashes
+		icon = GFX_focus_generic_treaty
+		x = 18
+		y = 0
+		cost = 5
+
+		completion_reward = {
+			add_political_power = 80
+			add_stability = -0.05
+			add_ideas = RUS_post_october_trauma_idea
+			set_country_flag = RUS_kremlin_clans_active
+			set_variable = { RUS_clan_siloviki = 35 }
+			set_variable = { RUS_clan_reformers = 35 }
+			set_variable = { RUS_clan_industrialists = 30 }
+		}
+	}
+
+	focus = {
+		id = RUS_unpaid_wages_crisis
+		icon = GFX_focus_BRA_coffee_crisis
+		prerequisite = { focus = RUS_october_ashes }
+		relative_position_id = RUS_october_ashes
+		x = -7
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			add_stability = -0.04
+			country_event = { id = russia.34 days = 1 }
+		}
+	}
+
+	focus = {
+		id = RUS_gangster_capitalism_wave
+		icon = GFX_focus_ARG_crackdown_on_corruption
+		prerequisite = { focus = RUS_unpaid_wages_crisis }
+		relative_position_id = RUS_unpaid_wages_crisis
+		x = -2
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			swap_ideas = {
+				remove_idea = RUS_mass_banditry
+				add_idea = RUS_mass_banditry_2
+			}
+			add_to_variable = { RUS_clan_siloviki = 8 }
+			subtract_from_variable = { RUS_clan_reformers = 4 }
+			subtract_from_variable = { RUS_clan_industrialists = 4 }
+			clamp_variable = { var = RUS_clan_siloviki min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_reformers min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_industrialists min = 0 max = 100 }
+			custom_effect_tooltip = RUS_siloviki_plus_8_tt
+		}
+	}
+
+	focus = {
+		id = RUS_anti_bandit_decree_1226
+		icon = GFX_focus_ARG_anti_corruption_policies
+		prerequisite = { focus = RUS_gangster_capitalism_wave }
+		relative_position_id = RUS_gangster_capitalism_wave
+		x = 0
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			if = {
+				limit = {
+					has_idea = RUS_mass_banditry
+				}
+				swap_ideas = {
+					remove_idea = RUS_mass_banditry
+					add_idea = RUS_mass_banditry_2
+				}
+			}
+			if = {
+				limit = {
+					has_idea = RUS_mass_banditry_2
+				}
+				remove_ideas = RUS_mass_banditry_2
+			}
+			add_stability = 0.05
+			add_to_variable = { RUS_clan_siloviki = 6 }
+			subtract_from_variable = { RUS_clan_reformers = 6 }
+			clamp_variable = { var = RUS_clan_siloviki min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_reformers min = 0 max = 100 }
+		}
+	}
+
+	focus = {
+		id = RUS_end_of_voucher_era
+		icon = GFX_focus_generic_monetary_union
+		prerequisite = { focus = RUS_unpaid_wages_crisis }
+		relative_position_id = RUS_unpaid_wages_crisis
+		x = 2
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_core_of = RUS free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+			}
+			country_event = { id = russia.35 days = 1 }
+		}
+	}
+
+	focus = {
+		id = RUS_fuel_energy_reliance
+		icon = GFX_focus_PER_invite_oil_nations
+		prerequisite = { focus = RUS_end_of_voucher_era }
+		mutually_exclusive = { focus = RUS_young_reformers_revenge }
+		relative_position_id = RUS_end_of_voucher_era
+		x = -1
+		y = 1
+		cost = 7
+
+		completion_reward = {
+			add_ideas = RUS_fuel_monopoly_stabilization_idea
+			add_to_variable = { RUS_clan_industrialists = 15 }
+			subtract_from_variable = { RUS_clan_reformers = 10 }
+			subtract_from_variable = { RUS_clan_siloviki = 5 }
+			clamp_variable = { var = RUS_clan_siloviki min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_reformers min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_industrialists min = 0 max = 100 }
+			custom_effect_tooltip = RUS_industrialists_plus_15_tt
+		}
+	}
+
+	focus = {
+		id = RUS_young_reformers_revenge
+		icon = GFX_focus_AFG_education_reform
+		prerequisite = { focus = RUS_end_of_voucher_era }
+		mutually_exclusive = { focus = RUS_fuel_energy_reliance }
+		relative_position_id = RUS_end_of_voucher_era
+		x = 1
+		y = 1
+		cost = 7
+
+		completion_reward = {
+			add_ideas = RUS_strict_monetarism_idea
+			add_to_variable = { RUS_clan_reformers = 15 }
+			subtract_from_variable = { RUS_clan_industrialists = 10 }
+			subtract_from_variable = { RUS_clan_siloviki = 5 }
+			clamp_variable = { var = RUS_clan_siloviki min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_reformers min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_industrialists min = 0 max = 100 }
+			custom_effect_tooltip = RUS_reformers_plus_15_tt
+		}
+	}
+
+	focus = {
+		id = RUS_december_12_referendum
+		icon = GFX_focus_AFG_pashtunistan_referendum
+		prerequisite = { focus = RUS_october_ashes }
+		relative_position_id = RUS_october_ashes
+		x = 0
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			add_ideas = RUS_superpresidential_constitution_idea
+			country_event = { id = russia.36 }
+		}
+	}
+
+	focus = {
+		id = RUS_deal_with_regional_barons
+		icon = GFX_focus_SOV_patriarch_of_all_russia
+		prerequisite = { focus = RUS_december_12_referendum }
+		relative_position_id = RUS_december_12_referendum
+		x = -2
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			country_event = { id = russia.47 days = 1 }
+			add_stability = 0.06
+		}
+	}
+
+	focus = {
+		id = RUS_february_amnesty_shock
+		icon = GFX_focus_AST_under_the_rule_of_canberra
+		prerequisite = { focus = RUS_december_12_referendum }
+		relative_position_id = RUS_december_12_referendum
+		x = 2
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			country_event = { id = russia.38 days = 1 }
+		}
+	}
+
+	focus = {
+		id = RUS_social_accord_1994
+		icon = GFX_focus_FIN_socialist_welfare
+		prerequisite = { focus = RUS_deal_with_regional_barons }
+		prerequisite = { focus = RUS_february_amnesty_shock }
+		relative_position_id = RUS_december_12_referendum
+		x = 0
+		y = 2
+		cost = 7
+
+		completion_reward = {
+			remove_ideas = RUS_post_october_trauma_idea
+			add_stability = 0.08
+			add_political_power = 60
+		}
+	}
+
+	focus = {
+		id = RUS_budapest_memorandum_and_cis
+		icon = GFX_focus_usa_union_representation_act
+		prerequisite = { focus = RUS_social_accord_1994 }
+		relative_position_id = RUS_social_accord_1994
+		x = 0
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			country_event = { id = russia.44 days = 1 }
+			add_political_power = 50
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = RUS_presidential_security_service
+		icon = GFX_focus_SOV_the_glory_of_the_red_army_alternative
+		prerequisite = { focus = RUS_october_ashes }
+		relative_position_id = RUS_october_ashes
+		x = 6
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			add_ideas = RUS_presidential_guard_idea
+			add_to_variable = { RUS_clan_siloviki = 10 }
+			subtract_from_variable = { RUS_clan_reformers = 5 }
+			subtract_from_variable = { RUS_clan_industrialists = 5 }
+			clamp_variable = { var = RUS_clan_siloviki min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_reformers min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_industrialists min = 0 max = 100 }
+			custom_effect_tooltip = RUS_siloviki_plus_10_tt
+		}
+	}
+
+	focus = {
+		id = RUS_royal_visit_and_berlin_farewell
+		icon = GFX_focus_generic_befriend_germany_democratic
+		prerequisite = { focus = RUS_presidential_security_service }
+		relative_position_id = RUS_presidential_security_service
+		x = -2
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			country_event = { id = russia.39 days = 2 }
+			ENG = {
+				add_opinion_modifier = { 
+					target = RUS 
+					modifier = medium_increase 
+				} 
+			}
+			WGR = {
+				add_opinion_modifier = { 
+					target = RUS 
+					modifier = medium_increase 
+				} 
+			}
+		}
+	}
+
+	focus = {
+		id = RUS_defense_ministry_crisis
+		icon = GFX_focus_SOV_the_defense_of_moscow
+		prerequisite = { focus = RUS_presidential_security_service }
+		relative_position_id = RUS_presidential_security_service
+		x = 2
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			country_event = { id = russia.40 }
+			army_experience = 25
+		}
+	}
+
+	focus = {
+		id = RUS_covert_chechen_opposition
+		icon = GFX_focus_AUS_disregard_the_treaties
+		prerequisite = { focus = RUS_royal_visit_and_berlin_farewell }
+		prerequisite = { focus = RUS_defense_ministry_crisis }
+		relative_position_id = RUS_presidential_security_service
+		x = 0
+		y = 2
+		cost = 5
+
+		completion_reward = {
+			country_event = { id = russia.41 days = 1 }
+		}
+	}
+
+	focus = {
+		id = RUS_november_tank_raid_grozny
+		icon = GFX_focus_generic_tank_air_support
+		prerequisite = { focus = RUS_covert_chechen_opposition }
+		relative_position_id = RUS_covert_chechen_opposition
+		x = 0
+		y = 1
+		cost = 5
+
+		completion_reward = {
+			country_event = { id = russia.42 days = 1 }
+		}
+	}
+
+	focus = {
+		id = RUS_winter_of_1994
+		icon = GFX_focus_SWE_refuge_from_war
+		prerequisite = {
+			focus = RUS_fuel_energy_reliance
+			focus = RUS_young_reformers_revenge
+		}
+		prerequisite = { focus = RUS_budapest_memorandum_and_cis }
+		prerequisite = { focus = RUS_november_tank_raid_grozny }
+		relative_position_id = RUS_budapest_memorandum_and_cis
+		x = 0
+		y = 2
+		cost = 10
+
+		completion_reward = {
+			add_political_power = 100
+			country_event = { id = russia.46 days = 1 }
+		}
+	}
+}

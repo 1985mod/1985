@@ -1,11 +1,11 @@
 types = {
 
 	nuclear_strike = {
-		days_to_prepare = 30
+		days_to_prepare = 5
 
 		category = nuclear_raids
 
-		command_power = 20 # command power allocation cost
+		command_power = 30 # command power allocation cost
 		ai_will_do = {
 			base = 1
 			modifier = {
@@ -578,7 +578,7 @@ types = {
 	}
 
 	thermonuclear_strike = {
-		days_to_prepare = 30
+		days_to_prepare = 5
 
 		category = nuclear_raids
 
@@ -614,7 +614,7 @@ types = {
 			}
 		}
 
-		command_power = 20 # command power allocation cost
+		command_power = 35 # command power allocation cost
 
 		allowed = {
 			has_dlc = "Gotterdammerung"

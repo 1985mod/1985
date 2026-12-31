@@ -1,0 +1,65 @@
+﻿air_wings = {
+
+	671 = { 
+		small_plane_airframe_0 = {
+			owner = "VIN" 
+			amount = 200
+			version_name = "Mig-21BIS"
+		}
+		small_plane_airframe_1 = {
+			owner = "VIN" 
+			amount = 80
+			version_name = "Mig-23ML"
+		}
+	}
+
+	286 = { 
+		small_plane_airframe_1 = {
+			owner = "VIN" 
+			amount = 150
+			version_name = "Su-22M3"
+		}
+		small_plane_airframe_1 = {
+			owner = "VIN" 
+			amount = 100
+			version_name = "A-37 Dragonfly"
+		}
+		small_plane_airframe_0 = {
+			owner = "VIN" 
+			amount = 50
+			version_name = "Mig-21BIS"
+		}
+	}
+
+	286 = { 
+		small_plane_airframe_1 = {
+			owner = "VIN" 
+			amount = 60
+			version_name = "Su-22M3"
+		}
+	}
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = small_plane_airframe_0
+			creator = "VIN" 
+			version_name = "Mig-21BIS"
+		}
+		requested_factories = 1
+		progress = 0.20
+		efficiency = 30
+	}
+
+	add_equipment_production = {
+		equipment = {
+			type = small_plane_airframe_1
+			creator = "VIN" 
+			version_name = "Su-22M3"
+		}
+		requested_factories = 2
+		progress = 0.15
+		efficiency = 25
+	}
+}

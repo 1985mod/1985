@@ -1,0 +1,19 @@
+characters={
+	ESH_mohamed_abdelaziz = {
+		name = ESH_mohamed_abdelaziz
+		portraits={
+			civilian={
+				large=GFX_Portrait_mohamed_abdelaziz
+			}
+			army = {
+				large =GFX_Portrait_mohamed_abdelaziz
+			}
+		}
+		country_leader={
+			ideology=autocracy
+			traits={  }
+			expire="1999.1.1.1"
+			id = -1
+		}
+	}
+}

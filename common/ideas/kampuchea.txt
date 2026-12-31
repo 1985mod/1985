@@ -1,0 +1,140 @@
+ideas = {
+	country = {
+		CAM_legacy_of_year_zero = {
+			picture = generic_disjointed_gov
+
+			available = {
+				has_war_With = CGK
+			}
+
+			allowed = {
+				original_tag = CAM
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.30
+				production_speed_buildings_factor = -0.40
+				research_speed_factor = -0.35
+				monthly_population = -0.50
+			}
+		}
+
+		CAM_vietnamese_shield = {
+			picture = generic_infantry_bonus
+
+			available = {
+				is_puppet_of = VIN
+			}
+
+			allowed = {
+				original_tag = CAM
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.15
+				army_attack_factor = -0.1
+				autonomy_gain = -0.5
+				war_support_factor = -0.15
+				political_power_gain = -0.25
+			}
+		}
+
+		CAM_plan_k5 = {
+			picture = generic_fortify_the_borders
+
+			allowed = {
+				original_tag = CAM
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				surrender_limit = 0.5
+				production_speed_bunker_factor = 0.25
+				army_defence_factor = 0.10
+				stability_factor = -0.10
+				conscription = -0.01
+			}
+		}
+
+
+		CGK_cardamom_strongholds = {
+			picture = generic_wall_line
+
+			available = {
+				has_war_With = CAM
+			}
+
+			allowed = {
+				original_tag = CGK
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				surrender_limit = 1
+				army_core_defence_factor = 5
+				army_org_factor = 0.3
+				army_org_regain = 0.3
+				dig_in_speed_factor = 0.3
+				max_dig_in = 20
+				attrition = -0.35
+				enemy_attrition = 0.4
+				weekly_manpower = 500
+				cas_damage_reduction = 0.35
+			}
+		}
+
+		CGK_thai_corridor = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				original_tag = CGK
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				supply_consumption_factor = -0.35
+				out_of_supply_factor = -0.40
+			}
+		}
+
+		CGK_fragile_coalition = {
+			picture = generic_pp_unity_bonus
+
+			allowed = {
+				original_tag = CGK
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.25
+				conscription = -0.005
+				army_org_factor = -0.05
+				political_power_gain = 0.15
+			}
+		}
+
+		CGK_tripartite_compromise = {
+			picture = generic_pp_unity_bonus
+			
+			allowed = {
+				original_tag = CGK
+			}
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.25
+				consumer_goods_factor = -0.10
+				army_org_factor = 0.10 
+				stability_factor = -0.15
+			}
+		}
+	}
+}

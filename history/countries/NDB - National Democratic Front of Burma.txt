@@ -13,7 +13,7 @@ declare_war_on = {
 }
 
 set_technology = {
-	infantry_weapons = 1
+	infantry_1960_weapon = 1
 	tech_support = 1
 	tech_engineers = 1
 }
@@ -22,7 +22,7 @@ set_convoys = 5
 
 recruit_character = NDB_saw_bo
 
-add_manpower = 3000
+add_manpower = 6500
 
 set_politics = {
 	ruling_party = fascism

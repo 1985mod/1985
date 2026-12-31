@@ -1,5 +1,7 @@
 ﻿capital = 147
 
+set_country_flag = usa_sphere_of_influence
+
 oob = "REN_1985"
 
 if = { 
@@ -10,7 +12,7 @@ if = {
 }
 
 set_technology = {
-	infantry_weapons = 1
+	infantry_1960_weapon = 1
 	tech_mountaineers = 1
 }
 

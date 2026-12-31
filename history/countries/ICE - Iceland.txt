@@ -1,12 +1,14 @@
 ﻿capital = 100 #Reykjavík
 
+set_country_flag = usa_sphere_of_influence
+
 set_oob = "GEN_1985"
 
 set_research_slots = 2
 
 set_technology = {
-	infantry_weapons = 1
-	infantry_weapons1 = 1
+	infantry_1960_weapon = 1
+	infantry_1970_weapon = 1
 	tech_support = 1		
 	tech_engineers = 1
 	tech_recon = 1

@@ -10,6 +10,7 @@ USA_cold_war = {
 	}
 	  
 	visible = {
+		NOT = { has_global_flag = malta_cold_war_ended }
 		OR = {
 			AFN = { has_war_with = AFS }
 			ANG = { has_war_with = UNI }

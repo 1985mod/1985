@@ -4,7 +4,7 @@ focus_tree = {
     country = {
         factor = 0
         modifier = {
-            add = 2000
+            add = 2
             tag = DDR
         }
     }
@@ -44,6 +44,7 @@ focus_tree = {
                 idea = DDR_the_krenz_government
                 days = 365
             }
+            unlock_decision_category_tooltip = SOV_law_on_the_press_cat
 	    }
 	}
 

@@ -407,34 +407,6 @@ enemy_has_equal_or_better_radar_tech_trigger = {
 		else_if = {
 			limit = {
 				ROOT = {
-					NOT = {
-						has_tech = centimetric_radar
-					}
-				}
-			}
-			FROM = {
-				has_tech = centimetric_radar
-			}
-		}
-		else_if = {
-			limit = {
-				ROOT = {
-					has_tech = centimetric_radar
-					NOT = {
-						has_tech = phased_array
-					}
-				}
-			}
-			FROM = {
-				OR = {
-					has_tech = centimetric_radar
-					has_tech = phased_array
-				}
-			}
-		}
-		else_if = {
-			limit = {
-				ROOT = {
 					has_tech = phased_array
 					NOT = {
 						has_tech = monopulse_radar

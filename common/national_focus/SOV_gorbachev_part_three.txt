@@ -4,7 +4,7 @@
     country = {
         factor = 0
         modifier = {
-            add = 3
+            add = 1
             tag = SOV
         }
     }
@@ -13,6 +13,8 @@
 	
     continuous_focus_position = { x = 2000 y = 1450 }
 
+    shared_focus = SOV_ww3_stavka_reactivation
+    
     focus = { 
         id = SOV_law_on_cooperation
         icon = GFX_focus_FIN_finnish_federation_of_trade_unions
@@ -46,6 +48,22 @@
                     remove_idea = closed_economy
                     add_idea = limited_exports
                 }  
+            }
+            random_owned_controlled_state = {
+                limit = {					
+                    is_in_home_area = yes					
+                    free_building_slots = {
+                        building = industrial_complex
+                        size > 3
+                        include_locked = yes
+                    }
+                }
+                add_extra_state_shared_building_slots = 3
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 3
+                    instant_build = yes
+                }
             }
         }
     }
@@ -108,42 +126,7 @@
         completion_reward = {
             add_political_power = 25
             add_stability = 0.1
-            if = {
-				limit = {
-                    has_idea = low_corruption
-				}
-                swap_ideas = {
-                    remove_idea = low_corruption
-                    add_idea = minor_corruption
-                }  
-            }
-            if = {
-				limit = {
-                    has_idea = moderate_corruption
-				}
-                swap_ideas = {
-                    remove_idea = moderate_corruption
-                    add_idea = low_corruption
-                }  
-            }
-            if = {
-				limit = {
-                    has_idea = significant_corruption
-				}
-                swap_ideas = {
-                    remove_idea = significant_corruption
-                    add_idea = moderate_corruption
-                }  
-            }
-            if = {
-				limit = {
-                    has_idea = horrific_corruption
-				}
-                swap_ideas = {
-                    remove_idea = horrific_corruption
-                    add_idea = significant_corruption
-                }  
-            }
+            add_ideas = SOV_multiparty_chaos_idea
         }
     }
 
@@ -359,6 +342,9 @@
 					target = SOV
 					modifier = refused_market_trade
 				}
+			}
+			hidden_effect = {
+				country_event = { id = soviet_union.23 days = 8 }
 			}
         }
     }
@@ -587,6 +573,7 @@
         y = 1
         cost = 5
         completion_reward = {
+            country_event = { id = soviet_union.97 }
         }
     }
 

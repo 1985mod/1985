@@ -13,6 +13,8 @@ focus_tree = {
 	
     continuous_focus_position = { x = 1500 y = 200 }
 
+    shared_focus = SOV_ww3_stavka_reactivation
+
     focus = { 
         id = SOV_fragile_alliance
         icon = GFX_focus_GER_alliance_with_the_ussr
@@ -178,6 +180,7 @@ focus_tree = {
         y = 1
         cost = 10
         completion_reward = {
+            add_political_power = 100
             if = {
                 limit = {
                     has_idea = SOV_economic_stagnation

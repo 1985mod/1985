@@ -1,9 +1,11 @@
 ﻿capital = 907
 
+set_country_flag = usa_sphere_of_influence
+
 set_oob = GEN_1985
 
 set_technology = {
-	infantry_weapons = 1
+	infantry_1960_weapon = 1
 }
 
 set_convoys = 20

@@ -15,6 +15,7 @@ guiTypes = {
 				name = "balance_bg"
 				quadTextureSprite ="GFX_tiled_generic_bg_1"
 				size = { width=85 height=30 }
+				pdx_tooltip = "BALANCE_TOOLTIP"
 			}
 
 			iconType = {
@@ -36,6 +37,8 @@ guiTypes = {
 				maxHeight = 24
 				fixedsize = yes
 				alwaystransparent = yes
+
+				pdx_tooltip = "BALANCE_TOOLTIP"
 			}
 		}
 	}

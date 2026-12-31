@@ -1,0 +1,212 @@
+ideas = {
+	country = {
+
+		SOV_ww3_all_for_front_idea = {
+			picture = SOV_third_five_year_plan
+
+			allowed = {
+				original_tag = SOV
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.15
+				industrial_capacity_factory = 0.2
+				consumer_goods_factor = -0.15
+			}
+		}
+		
+		SOV_ww3_pvo_bastion_idea = {
+			picture = SOV_the_road_of_life
+
+			allowed = {
+				original_tag = SOV
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				air_intercept_efficiency = 0.20
+				static_anti_air_damage_factor = 0.25
+			}
+		}
+
+		SOV_ww3_wto_coordination_idea = {
+			picture = SOV_comecon
+
+			allowed = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				planning_speed = 0.15
+				army_org_factor = 0.08
+			}
+		}
+
+		SOV_ww3_electronic_breakthrough_idea = {
+			picture = SOV_atomic_bomb_project
+
+			allowed = {
+				original_tag = SOV
+			}
+
+			modifier = {
+				army_armor_attack_factor = 0.15
+				breakthrough_factor = 0.15
+				coordination_bonus = 0.1
+			}
+		}
+
+		SOV_ww3_atlantic_blockade_idea = {
+			picture = SOV_red_fleet
+
+			allowed = {
+				original_tag = SOV
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				convoy_raiding_efficiency_factor = 0.2
+				submarine_attack = 0.15
+			}
+		}
+
+		SOV_ww3_rear_security_idea = {
+			picture = nkvd_2
+
+			allowed = {
+				original_tag = SOV
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				resistance_growth = -0.2
+				stability_factor = 0.05
+			}
+		}
+
+		SOV_ww3_final_offensive_idea = {
+			picture = triumphant_will
+
+			allowed = {
+				original_tag = SOV
+			}
+
+			modifier = {
+				army_attack_factor = 0.15
+				army_speed_factor = 0.1
+				supply_consumption_factor = -0.15
+			}
+		}
+
+		USA_ww3_sleeping_giant_idea = {
+			picture = usa_war_department
+
+			allowed = {
+				original_tag = USA
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.15
+				industrial_capacity_factory = 0.15
+				conversion_cost_civ_to_mil_factor = -0.2
+			}
+		}
+
+		USA_ww3_orbital_shield_idea = {
+			picture = air_support_focus
+
+			allowed = {
+				original_tag = USA
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				air_defence_factor = 0.15
+				air_superiority_efficiency = 0.15
+			}
+		}
+
+		USA_ww3_reforger_airlift_idea = {
+			picture = strategic_bombing_focus
+
+			allowed = {
+				original_tag = USA
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				supply_consumption_factor = -0.15
+				org_loss_when_moving = -0.2
+			}
+		}
+
+		USA_ww3_airland_doctrine_idea = {
+			picture = combined_bomber_offensive
+
+			allowed = {
+				original_tag = USA
+			}
+
+			modifier = {
+				ground_attack_factor = 0.15
+				army_armor_attack_factor = 0.15
+				army_defence_factor = 0.1
+			}
+		}
+
+		USA_ww3_convoy_protection_idea = {
+			picture = escort_effort_focus
+
+			allowed = {
+				original_tag = USA
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				convoy_escort_efficiency = 0.2
+				naval_detection = 0.15
+			}
+		}
+
+		USA_ww3_nato_unity_idea = {
+			picture = generic_democratic_drift_bonus
+
+			allowed = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_core_defence_factor = 0.1
+				planning_speed = 0.15
+			}
+		}
+
+		USA_ww3_counteroffensive_idea = {
+			picture = usa_magic
+
+			allowed = {
+				original_tag = USA
+			}
+
+			modifier = {
+				army_attack_factor = 0.15
+				breakthrough_factor = 0.15
+				army_morale_factor = 0.10
+			}
+		}
+	}
+}
