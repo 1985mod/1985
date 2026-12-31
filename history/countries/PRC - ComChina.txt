@@ -1,5 +1,7 @@
 ﻿capital = 608
 
+set_country_flag = chinese_sphere_of_influence
+
 oob = "PRC_1985"
 
 set_technology = {

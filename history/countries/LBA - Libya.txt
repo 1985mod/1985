@@ -1,5 +1,7 @@
 ﻿capital = 448 
 
+set_country_flag = soviet_sphere_of_influence
+
 oob = "LBA_1985"
 
 set_research_slots = 2

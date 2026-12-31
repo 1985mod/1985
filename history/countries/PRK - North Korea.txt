@@ -1,5 +1,7 @@
 capital = 527 #North Korea - Pyongyang
 
+set_country_flag = chinese_sphere_of_influence
+
 oob = "GEN_1985"
 
 set_technology = {

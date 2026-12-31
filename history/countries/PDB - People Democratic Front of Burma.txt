@@ -1,5 +1,7 @@
 capital = 993
 
+set_country_flag = chinese_sphere_of_influence
+
 set_oob = PDB_1985
 
 declare_war_on = {

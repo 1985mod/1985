@@ -2,6 +2,8 @@
 
 oob = "USA_1985"
 
+set_country_flag = usa_sphere_of_influence
+
 set_research_slots = 4
 
 starting_train_buffer = 3.0

@@ -357,9 +357,28 @@ country_event = {
 	option = {
 		name = usa.11.a
 		ai_chance = {
-			base = 100
+			base = 90
+			modifier = {
+				add = 10
+				is_historical_focus_on = yes
+			}
 		}
-		add_political_power = 5
+		SOV = {
+			country_event = { id = usa.82 days = 2 }
+		}
+	}
+
+	option = {
+		name = usa.11.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = -10
+				is_historical_focus_on = yes
+			}
+		}
+		add_political_power = -25
+		add_war_support = 0.05
 	}
 }
 
@@ -2681,4 +2700,376 @@ country_event = {
 		add_war_support = 0.05
 	}
 }
+
+country_event = {
+	id = usa.78
+	title = usa.78.t
+	desc = usa.78.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = usa.78.a
+		army_experience = 35
+		add_war_support = 0.05
+		add_stability = -0.03
+		add_manpower = -500
+	}
+
+	option = {
+		name = usa.78.b
+		add_stability = 0.05
+		add_political_power = -30
+	}
+}
+
+country_event = {
+	id = usa.79
+	title = usa.79.t
+	desc = usa.79.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = usa.79.a
+		trigger = {
+			SOV = { NOT = { has_country_flag = SOV_introduce_emergency_flag } }
+		}
+		add_political_power = 50
+		add_named_threat = { threat = -5 name = USA_post_soviet_cooperation }
+		add_nuclear_bombs = -236
+		if = {
+			limit = { 
+				country_exists = RUS 
+			}
+			RUS = { 
+				add_opinion_modifier = { target = USA modifier = large_increase } 
+				add_nuclear_bombs = -236
+			}
+		}
+		if = {
+			limit = { 
+				country_exists = SOV 
+			}
+			SOV = { 
+				add_opinion_modifier = { target = USA modifier = large_increase } 
+				add_nuclear_bombs = -423
+			}
+		}
+	}
+
+	option = {
+		name = usa.79.b
+		add_war_support = 0.05
+		add_political_power = 40
+		if = { 
+			limit = { 
+				country_exists = LIT 
+			} 
+			give_guarantee = LIT 
+		}
+		if = { 
+			limit = { 
+				country_exists = LAT 
+			} 
+			give_guarantee = LAT 
+		}
+		if = { 
+			limit = { 
+				country_exists = EST 
+			} 
+			give_guarantee = EST 
+		}
+	}
+}
+
+country_event = {
+	id = usa.80
+	title = usa.80.t
+	desc = usa.80.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = usa.80.a
+		if = {
+			limit = {
+				country_exists = ISR
+				country_exists = PAL
+			}
+			ISR = {
+				white_peace = PAL
+				add_opinion_modifier = { target = PAL modifier = medium_increase }
+			}
+			PAL = {
+				add_opinion_modifier = { target = ISR modifier = medium_increase }
+				if = {
+					limit = {
+						NOT = { has_government = fascism }
+					}
+					set_politics = {
+						ruling_party = fascism
+						elections_allowed = yes
+					}	
+				}
+			}
+			give_guarantee = ISR
+			give_guarantee = PAL
+		}
+		if = {
+			limit = {
+				country_exists = ISR
+				NOT = { country_exists = PAL }
+			}
+			ISR = {
+				release_puppet = PAL  
+			}
+			PAL = {
+				set_politics = {
+					ruling_party = fascism
+					elections_allowed = yes
+				}				
+			}
+		}
+		add_political_power = 100
+		add_stability = 0.05
+		add_named_threat = { threat = -10 name = USA_oslo_accords }
+		add_ideas = USA_oslo_mediator_idea
+	}
+}
+
+country_event = {
+	id = usa.81
+	title = usa.81.t
+	desc = usa.81.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = usa.81.a
+		trigger = {
+			SOV = { NOT = { has_country_flag = SOV_introduce_emergency_flag } }
+			NOT = { has_country_flag = rus_black_october_october_flag }
+		}
+		add_political_power = 75
+		if = {
+			limit = { country_exists = RUS }
+			RUS = {
+				add_opinion_modifier = { target = USA modifier = large_increase }
+				add_political_power = 75
+			}
+		}
+		if = {
+			limit = { country_exists = SOV }
+			SOV = {
+				add_opinion_modifier = { target = USA modifier = large_increase }
+				add_political_power = 75
+			}
+		}
+	}
+
+	option = {
+		name = usa.81.b
+		add_war_support = 0.05
+		add_political_power = 50
+		if = { 
+			limit = { 
+				country_exists = LIT
+			} 
+			give_guarantee = LIT 
+		}
+		if = { 
+			limit = { 
+				country_exists = BLR
+			} 
+			give_guarantee = BLR
+		}
+		if = { 
+			limit = { 
+				country_exists = UKR
+			} 
+			give_guarantee = UKR 
+		}
+	}
+}
+
+country_event = {
+	id = usa.82
+	title = usa.82.t
+	desc = usa.82.desc
+	picture = GFX_report_malta_summit
+
+	is_triggered_only = yes
+
+	option = {
+		name = usa.82.a
+		ai_chance = {
+			base = 90
+			modifier = {
+				add = 10
+				is_historical_focus_on = yes
+			}
+		}
+		set_global_flag = malta_cold_war_ended
+		add_threat = -10
+		remove_dynamic_modifier = { modifier = SOV_cold_war }
+		USA = {
+			remove_dynamic_modifier = { modifier = USA_cold_war }
+			add_opinion_modifier = { target = SOV modifier = large_increase }
+		}
+		news_event = { id = news.52 hours = 12 }
+	}
+
+	option = {
+		name = usa.82.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = -10
+				is_historical_focus_on = yes
+				NOT = { has_country_leader = { character = SOV_mikhail_gorbachev ruling_only = yes } }
+			}
+		}
+		add_threat = 15
+		add_war_support = 0.10
+		USA = {
+			add_war_support = 0.10
+			add_opinion_modifier = { target = SOV modifier = large_decrease }
+		}
+		news_event = { id = news.53 hours = 12 }
+	}
+}
+
+country_event = {
+	id = usa.83
+	title = usa.83.t
+	desc = usa.83.desc
+	picture = GFX_report_helsinki_summit
+
+	fire_only_once = yes
+
+	trigger = {
+		tag = USA
+		date > 1990.09.01
+		country_exists = SOV
+		NOT = { 
+			has_war_with = SOV 
+		}
+		OR = {
+			IRQ = { has_war_with = KUW }
+			IRQ = { controls_state = 656 }
+		}
+	}
+
+	mean_time_to_happen = { days = 5 }
+
+	option = {
+		name = usa.83.a
+		SOV = {
+			country_event = { id = usa.84 days = 2 }
+		}
+	}
+}
+
+country_event = {
+	id = usa.84
+	title = usa.84.t
+	desc = usa.84.desc
+	picture = GFX_report_helsinki_summit
+
+	is_triggered_only = yes
+
+	option = {
+		name = usa.84.a
+		ai_chance = {
+			base = 80
+			modifier = {
+				add = 100
+				is_historical_focus_on = yes
+			}
+		}
+		send_embargo = IRQ
+		IRQ = { 
+			add_opinion_modifier = { 
+				target = SOV 
+				modifier = medium_decrease 
+			} 
+		}
+		USA = {
+			add_opinion_modifier = { 
+				target = SOV 
+				modifier = medium_increase 
+			}
+			add_political_power = 50
+		}
+		add_political_power = 40
+		news_event = { id = news.54 hours = 12 }
+	}
+
+	option = {
+		name = usa.84.b
+		trigger = {
+			NOT = { has_completed_focus = SOV_new_gensec }
+		}
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		send_embargo = IRQ
+		add_timed_idea = {
+			idea = SOV_helsinki_economic_aid_idea
+			days = 365
+		}
+		USA = {
+			add_political_power = -35
+		}
+		news_event = { id = news.54 hours = 12 }
+	}
+
+	option = {
+		name = usa.84.c
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		add_named_threat = { threat = 5 name = helsinki_summit_split }
+		add_war_support = 0.05
+		IRQ = {
+			add_equipment_to_stockpile = { 
+				type = infantry_equipment 
+				amount = 3500 
+				producer = SOV 
+			}
+			add_equipment_to_stockpile = { 
+				type = mechanized_equipment 
+				amount = 1000 
+				producer = SOV 
+			}
+			add_equipment_to_stockpile = { 
+				type = modern_tank_chassis 
+				amount = 500 
+				producer = SOV 
+			}
+			add_opinion_modifier = { 
+				target = SOV 
+				modifier = medium_increase 
+			}
+		}
+		USA = {
+			add_opinion_modifier = { 
+				target = SOV 
+				modifier = medium_decrease 
+			}
+		}
+		news_event = { id = news.55 hours = 12 }
+	}
+}
+
+
 

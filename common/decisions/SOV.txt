@@ -371,11 +371,11 @@ SOV_prohibition_ussr = {
 		cost = 50
 		modifier = {
 			consumer_goods_factor = 0.1
-			stability_weekly = -0.002
+			stability_weekly = -0.001
 		}
 
 		remove_effect = {
-			add_stability = 0.08
+			add_stability = 0.1
 		}
 	}
 }
@@ -578,7 +578,7 @@ SOV_state_emergency_committee = {
 		}
 
 		ai_will_do = {
-			factor = 15
+			factor = 100
 		}
 		
 		days_remove = 10
@@ -611,7 +611,7 @@ SOV_state_emergency_committee = {
 		}
 
 		ai_will_do = {
-			factor = 15
+			factor = 100
 		}
 		
 		days_remove = 10
@@ -644,10 +644,16 @@ SOV_discontent_of_the_republics = {
 		activation = {
 			SOV = { has_global_flag = ussr_not_collapsed }
 			SOV = { has_variable = SOV.discontent_of_the_republics }
+			SOV = { NOT = { has_country_flag = SOV_ssg_consolidated } }
 		}
 		available = {
 			always = no
 		}
+
+		cancel_trigger = {
+			SOV = { has_country_flag = SOV_ssg_consolidated }
+		}
+		
 		icon = mission_icon
 		days_mission_timeout = 180
 		selectable_mission = no
@@ -937,14 +943,14 @@ SOV_separatism_in_the_soviet_union = {
 		activation = {
 			SOV = { has_war_with = AFS }
 			OR = {
-				SOV = { has_completed_focus = SOV_special_operations_in_afghanistan }
-				NOT = { has_completed_focus = SOV_suppress_the_partisans }
+				SOV = { has_completed_focus = SOV_romanov_special_op_afghanistan }
+				NOT = { has_completed_focus = SOV_romanov_crush_partisans }
 			}
 		}
 		available = {
 			OR = {
 				NOT = { SOV = { has_war_with = AFS } }
-				SOV = { has_completed_focus = SOV_suppress_the_partisans }
+				SOV = { has_completed_focus = SOV_romanov_crush_partisans }
 			}
 			has_country_flag = troops_into_kyiv
 			has_country_flag = kgb_activated
@@ -975,14 +981,14 @@ SOV_separatism_in_the_soviet_union = {
 		activation = {
 			SOV = { has_war_with = AFS }
 			OR = {
-				SOV = { has_completed_focus = SOV_special_operations_in_afghanistan }
-				NOT = { has_completed_focus = SOV_suppress_the_partisans }
+				SOV = { has_completed_focus = SOV_romanov_special_op_afghanistan }
+				NOT = { has_completed_focus = SOV_romanov_crush_partisans }
 			}
 		}
 		available = {
 			OR = {
 				NOT = { SOV = { has_war_with = AFS } }
-				SOV = { has_completed_focus = SOV_suppress_the_partisans }
+				SOV = { has_completed_focus = SOV_romanov_crush_partisans }
 			}
 			has_country_flag = troops_into_riga
 			has_country_flag = stabilization_measures_in_baltic_states
@@ -1021,7 +1027,7 @@ SOV_separatism_in_the_soviet_union = {
 
 		available = {
 			SOV = { has_war_with = AFS }
-			has_completed_focus = SOV_special_operations_in_afghanistan
+			has_completed_focus = SOV_romanov_special_op_afghanistan
 		}
 
 
@@ -1376,6 +1382,8 @@ SOV_august_coup_cat = {
 		}
 
 		activation = {
+			has_completed_focus = SOV_i_think_ill_stay_in_moscow
+			has_completed_focus = SOV_stick_to_yeltsins_side
 			has_country_flag = start_sec_country_flag
 		}
 
@@ -1389,6 +1397,7 @@ SOV_august_coup_cat = {
 
 		timeout_effect = {
 			clr_country_flag = start_sec_country_flag
+			country_event = { id = soviet_union.95 }
 			set_global_flag = ussr_not_collapsed
 		}
 	}
@@ -1454,6 +1463,176 @@ SOV_august_coup_cat = {
 		complete_effect = {
 			set_country_flag = SOV_coup_saved_alpha
 			add_political_power = 10
+		}
+	}
+}
+
+SOV_oil_crisis_1986_cat = {
+
+
+	SOV_oil_sell_gold_reserves = {
+		icon = generic_consumer_goods
+
+		cost = 50
+
+		ai_will_do = {
+			factor = 100
+		}
+		
+		days_remove = 30
+		days_re_enable = 60
+
+		remove_effect = {
+			if = {
+				limit = { has_idea = SOV_oil_price_collapse_idea }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_idea add_idea = SOV_oil_price_collapse_2 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_2 }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_2 add_idea = SOV_oil_price_collapse_3 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_3 }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_3 add_idea = SOV_oil_price_collapse_4 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_4 }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_4 add_idea = SOV_oil_price_collapse_5 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_5 }
+				remove_ideas = SOV_oil_price_collapse_5
+				custom_effect_tooltip = SOV_oil_crisis_completely_solved_tt
+			}
+			add_stability = -0.05
+		}
+	}
+
+	SOV_oil_tyumen_production_surge = {
+		icon = generic_industry
+
+		cost = 45
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		days_remove = 120
+		days_re_enable = 15
+
+		remove_effect = {
+			if = {
+				limit = { has_idea = SOV_oil_price_collapse_idea }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_idea add_idea = SOV_oil_price_collapse_2 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_2 }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_2 add_idea = SOV_oil_price_collapse_3 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_3 }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_3 add_idea = SOV_oil_price_collapse_4 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_4 }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_4 add_idea = SOV_oil_price_collapse_5 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_5 }
+				remove_ideas = SOV_oil_price_collapse_5
+				custom_effect_tooltip = SOV_oil_crisis_completely_solved_tt
+			}
+			403 = {
+				add_resource = {
+					type = oil
+					amount = 8
+				}
+			}
+		}
+	}
+
+	SOV_oil_western_credit_lines = {
+		icon = generic_political_discourse
+
+		cost = 50
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		days_remove = 15
+		days_re_enable = 100
+
+		available = {
+			NOT = { has_global_flag = SOV_gkchp_won }
+		}
+
+		remove_effect = {
+			if = {
+				limit = { has_idea = SOV_oil_price_collapse_idea }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_idea add_idea = SOV_oil_price_collapse_2 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_2 }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_2 add_idea = SOV_oil_price_collapse_3 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_3 }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_3 add_idea = SOV_oil_price_collapse_4 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_4 }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_4 add_idea = SOV_oil_price_collapse_5 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_5 }
+				remove_ideas = SOV_oil_price_collapse_5
+				custom_effect_tooltip = SOV_oil_crisis_completely_solved_tt
+			}
+			USA = { add_opinion_modifier = { target = SOV modifier = small_increase } }
+			WGR = { add_opinion_modifier = { target = SOV modifier = small_increase } }
+		}
+	}
+
+	SOV_oil_strict_austerity = {
+		icon = generic_ignite_civil_war
+
+		visible = {
+			has_country_leader = { character = SOV_grigory_romanov ruling_only = yes }
+		}
+
+		cost = 40
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		days_remove = 60
+		days_re_enable = 20
+
+		remove_effect = {
+			if = {
+				limit = { has_idea = SOV_oil_price_collapse_idea }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_idea add_idea = SOV_oil_price_collapse_2 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_2 }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_2 add_idea = SOV_oil_price_collapse_3 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_3 }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_3 add_idea = SOV_oil_price_collapse_4 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_4 }
+				swap_ideas = { remove_idea = SOV_oil_price_collapse_4 add_idea = SOV_oil_price_collapse_5 }
+			}
+			else_if = {
+				limit = { has_idea = SOV_oil_price_collapse_5 }
+				remove_ideas = SOV_oil_price_collapse_5
+				custom_effect_tooltip = SOV_oil_crisis_completely_solved_tt
+			}
+			add_war_support = -0.03
 		}
 	}
 }

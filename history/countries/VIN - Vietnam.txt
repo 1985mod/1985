@@ -1,5 +1,7 @@
 ﻿capital = 671 #Hanoi
 
+set_country_flag = soviet_sphere_of_influence
+
 oob = "VIN_1985"
 
 set_research_slots = 3

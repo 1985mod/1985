@@ -13,6 +13,8 @@ focus_tree = {
 
     continuous_focus_position = { x = 3000 y = 1200 }
 
+	shared_focus = USA_ww3_war_powers_act
+
     focus = {
         id = USA_reagans_second_presidency
         icon = GFX_focus_icon_USA_reagan_two_presidense
@@ -36,7 +38,7 @@ focus_tree = {
         cost = 5
 
         completion_reward = {
-			add_political_power = 50
+			add_war_support = 0.08
 			ROOT = {
 				add_opinion_modifier = {
 					target = SOV
@@ -170,12 +172,7 @@ focus_tree = {
 
         completion_reward = {
 	        army_experience = 15
-        	add_doctrine_cost_reduction = {
-    			name = USA_lessons_of_the_vietnam_war
-    			cost_reduction = 0.5
-     			uses = 1
-     			category = land_doctrine
-        	}
+			add_ideas = USA_powell_doctrine_idea
 	    }
 	}
 
@@ -191,6 +188,12 @@ focus_tree = {
         completion_reward = {
 		   army_experience = 10
 		   air_experience = 10
+	        	add_doctrine_cost_reduction = {
+    			name = USA_expand_military_bases
+    			cost_reduction = 0.5
+     			uses = 2
+     			category = land_doctrine
+        	}
 	    }
 	}
 
@@ -205,12 +208,7 @@ focus_tree = {
 
         completion_reward = {
             army_experience = 10
-        	add_doctrine_cost_reduction = {
-    			name = USA_expand_military_bases
-    			cost_reduction = 0.5
-     			uses = 1
-     			category = land_doctrine
-        	}
+			add_ideas = USA_global_military_bases_idea
 	    }
 	}
 
@@ -442,6 +440,7 @@ focus_tree = {
 
         completion_reward = {
 		    remove_opinion_modifier = { target = SOV modifier = evil_empire }
+			add_war_support = 0.05
 			set_country_flag = reconsider_relations_with_the_soviet_union_flag
 	    }
 	}
@@ -562,6 +561,7 @@ focus_tree = {
         cost = 10
 
         completion_reward = {
+			add_stability = 0.08
             unlock_decision_category_tooltip = USA_war_on_drugs
 	    }
 	}
@@ -585,6 +585,7 @@ focus_tree = {
                 uses = 1
                 category = industry
             }
+			add_ideas = USA_early_internet_idea
 	    }
 	}
 

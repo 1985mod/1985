@@ -1,5 +1,7 @@
 ﻿capital = 100 #Reykjavík
 
+set_country_flag = usa_sphere_of_influence
+
 set_oob = "GEN_1985"
 
 set_research_slots = 2

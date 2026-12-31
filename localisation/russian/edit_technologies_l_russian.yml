@@ -1,13 +1,4 @@
 ﻿l_russian:
- infantry_equipment_0:0 "Винтовка 60-х годов"
- infantry_equipment_1:0 "Винтовка 70-х годов"
- light_machine_guns:0 "Ручные пулемёты"
- infantry_equipment_2:0 "Винтовка 80-х годов"
- infantry_equipment_3:0 "Винтовка 90-х годов"
- modernized_mortars:0 "Модернизированные миномёты"
- infantry_equipment_4:0 "Винтовка 2000-х годов"
- infantry_equipment_5:0 "Винтовка 2010-х годов"
-
  anti_tank_grenade_launcher_equipment_0:0 "Противотанковый гранатомет 60-х"
  upgraded_grenade_launcher:0 "Улучшенные гранатомёты"
  light_atgms:0 "Лёгкие ПТРК"

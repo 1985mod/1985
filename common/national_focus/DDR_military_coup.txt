@@ -23,6 +23,7 @@ focus_tree = {
             add_political_power = 50
 			add_stability = 0.05
 			set_cosmetic_tag = DDR_german_socialist_republic
+			unlock_decision_category_tooltip = DDR_kessler_soviet_aid_cat
 	    }
 	}
 
@@ -77,6 +78,7 @@ focus_tree = {
         y = 1
         cost = 5
         completion_reward = {
+			unlock_decision_category_tooltip = DDR_kessler_industry_cat
 			add_manpower = 25000
 			army_experience = 10
 	    }

@@ -1,7 +1,10 @@
 ﻿capital = 276
+
+set_country_flag = usa_sphere_of_influence
+
 set_oob = "CAN_1936"
 
-set_research_slots = 4
+set_research_slots = 3
 set_stability = 0.8
 set_war_support = 0.1
 

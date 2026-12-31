@@ -1,5 +1,7 @@
 ﻿capital = 454
 
+set_country_flag = usa_sphere_of_influence
+
 set_oob = ISR_1985
  
 set_technology = {

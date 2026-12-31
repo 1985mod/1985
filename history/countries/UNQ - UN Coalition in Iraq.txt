@@ -1,5 +1,7 @@
 ﻿capital = 962 
 
+set_country_flag = usa_sphere_of_influence
+
 oob = "GEN_1985"
 
 set_war_support = 0.8

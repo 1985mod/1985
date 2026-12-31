@@ -338,6 +338,12 @@ scripted_gui = {
             debt_bg_control_right_click = {
                 subtract_from_variable = { var = current_debt value = 10 }
                 subtract_from_variable = { var = treasury value = 10 }
+                if = {
+                    limit = {
+                        check_variable = { current_debt < 0 } 
+                    }
+                    set_variable = { var = current_debt value = 0 }
+                }
             }
             debt_bg_control_click = {
                 add_to_variable = { var = current_debt value = 10 }
@@ -363,6 +369,25 @@ scripted_gui = {
                     set_variable = { var = current_debt value = 0 }
                 }
             }
+            debt_bg_control_shift_right_click = {
+                if = {
+                    limit = { check_variable = { treasury > 0 } }
+
+                    if = {
+                        limit = { NOT = { check_variable = { treasury < current_debt } } }
+                        subtract_from_variable = { var = treasury value = current_debt }
+                        set_variable = { var = current_debt value = 0 }
+                    }
+
+                    else = {
+                        subtract_from_variable = { var = current_debt value = treasury }
+                        set_variable = { var = treasury value = 0 }
+                    }
+                }
+
+                if = { limit = { check_variable = { treasury < 0 } } set_variable = { var = treasury value = 0 } }
+                if = { limit = { check_variable = { current_debt < 0 } } set_variable = { var = current_debt value = 0 } }
+            }
         }
         triggers = {
             debt_bg_right_click_enabled = {
@@ -378,6 +403,12 @@ scripted_gui = {
             debt_bg_shift_right_click_enabled = {
                 ROOT = {
                     check_variable = { treasury > 100 }
+                }
+            }
+            debt_bg_control_shift_right_click_enabled = {
+                ROOT = {
+                    check_variable = { treasury > 0 }
+                    check_variable = { current_debt > 0 }
                 }
             }
         }

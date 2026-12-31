@@ -13,6 +13,8 @@ focus_tree = {
 	
     continuous_focus_position = { x = 1800 y = 1900 }
 
+    shared_focus = USA_ww3_war_powers_act
+
     focus = { 
         id = USA_victory_of_the_democrats
         icon = GFX_focus_AFG_pashtunistan_referendum	

@@ -188,18 +188,7 @@ focus_tree = {
 		y = 1
 
 		completion_reward = {
-			every_country = {
-				limit = {
-					OR = {
-						tag = USA
-						tag = SOV
-						tag = ENG
-						tag = FRA
-						tag = DDR
-					}
-				}
-				country_event = { id = wgr.14 hours = 6 }
-			}
+			country_event = { id = wgr.14 hours = 6 }
 			ROOT = {
 				add_opinion_modifier = {
 					target = DDR

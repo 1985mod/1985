@@ -1,0 +1,60 @@
+scripted_map_modes = {
+	cold_war_spheres_map_mode = {
+		top = {
+			type = country
+			color = {
+				if = {
+					limit = {
+						FROM = {
+							has_country_flag = soviet_sphere_of_influence
+						}
+					}
+					set_temp_variable = { red = 0.8 }
+					set_temp_variable = { green = 0.1 }
+					set_temp_variable = { blue = 0.1 }
+					set_temp_variable = { alpha = 0.95 }
+				}
+
+				else_if = {
+					limit = {
+						FROM = {
+							has_country_flag = usa_sphere_of_influence
+						}
+					}
+					set_temp_variable = { red = 0.1 }
+					set_temp_variable = { green = 0.2 }
+					set_temp_variable = { blue = 0.8 }
+					set_temp_variable = { alpha = 0.95 }
+				}
+				
+				else_if = {
+					limit = {
+						FROM = {
+							has_country_flag = chinese_sphere_of_influence
+						}
+					}
+					set_temp_variable = { red = 0.95 }
+					set_temp_variable = { green = 0.75 }
+					set_temp_variable = { blue = 0.1 }
+					set_temp_variable = { alpha = 0.95 }
+				}
+
+				else = {
+					set_temp_variable = { red = 0.6 }
+					set_temp_variable = { green = 0.6 }
+					set_temp_variable = { blue = 0.6 }
+					set_temp_variable = { alpha = 0.7 }
+				}
+			}
+		}
+
+		bottom = {
+			type = none
+		}
+
+		far_text = country
+		near_text = country
+
+		update_daily = yes
+	}
+}

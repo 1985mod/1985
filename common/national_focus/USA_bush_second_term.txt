@@ -4,7 +4,7 @@ focus_tree = {
     country = {
         factor = 0
         modifier = {
-            add = 25
+            add = 1
             tag = USA
         }
     }
@@ -12,6 +12,8 @@ focus_tree = {
     default = no
 	
     continuous_focus_position = { x = 3000 y = 1200 }
+
+	shared_focus = USA_ww3_war_powers_act
 
     focus = { 
         id = USA_bush_second_term
@@ -22,6 +24,8 @@ focus_tree = {
 		
         completion_reward = {
 			load_focus_tree = usa_bush_second_term_focus
+			add_political_power = 100
+			add_stability = 0.05
 	    }
 	}
 
@@ -35,8 +39,9 @@ focus_tree = {
         cost = 5
 		
         completion_reward = {
-			add_war_support = 0.03
-            add_political_power = 50
+			add_war_support = 0.05
+			air_experience = 20
+			send_embargo = YUG
 	    }
 	}
 
@@ -51,7 +56,17 @@ focus_tree = {
 		
         completion_reward = {
 			add_war_support = 0.03
-            add_political_power = 50
+			if = {
+				limit = {
+					country_exists = YUG
+					YUG = { has_war = yes }
+				}
+				YUG = {
+					add_stability = -0.10
+					add_war_support = -0.10
+                    country_event = { id = usa.75 days = 2 }
+				}
+			}
 	    }
 	}
 
@@ -113,6 +128,7 @@ focus_tree = {
 					modifier = small_increase
 				}
 			}
+			country_event = { id = usa.79 }
 	    }
 	}
 
@@ -129,6 +145,7 @@ focus_tree = {
         completion_reward = {
 			add_war_support = 0.03
             add_political_power = 50
+			country_event = { id = usa.78 }
 	    }
 	}
 
@@ -254,6 +271,7 @@ focus_tree = {
 		
         completion_reward = {
 			custom_effect_tooltip = thanks_for_the_game_in_1985
+			add_ideas = USA_pax_americana_idea
 	    }
 	}
 }

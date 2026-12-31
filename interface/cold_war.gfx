@@ -1,0 +1,6 @@
+spriteTypes = {
+    spriteType = {
+      name = "GFX_onmap_soviet_influence"
+      textureFile = "gfx/interface/cold_war/onmap_soviet_influence.dds"
+    }
+}

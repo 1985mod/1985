@@ -96,7 +96,7 @@ country_event = {
                 character = SOV_grigory_romanov
                 ideology = communism
             }
-            load_focus_tree = SOV_soviet_romanov_focus
+            load_focus_tree = SOV_romanov_focus_tree
             set_politics = {
                 ruling_party = communism
                 elections_allowed = no
@@ -1282,6 +1282,7 @@ country_event = {
                 ruling_party = conservatism
                 elections_allowed = yes
             }
+			inherit_technology = SOV
         }
     }
 
@@ -1297,13 +1298,13 @@ country_event = {
 				is_ai = no
 			}
 		}
-		news_event = { id = news.32 hours = 12 }
+		news_event = { id = news.32 hours = 8 }
     }
 	option = {
 		name = soviet_union.38.b
 		trigger = { is_ai = no }
 		RUS = { change_tag_from = SOV }
-		news_event = { id = news.32 hours = 12 }
+		news_event = { id = news.32 hours = 8 }
 	}
 }
 
@@ -2365,6 +2366,13 @@ country_event = {
 			set_global_flag = sov_world_war_three_victory_flag
 			set_global_flag = super_event_visible
 			play_song = "armiya_moya_name"
+			if = {
+				limit = {
+					AUS = { is_subject_of = SOV }
+					country_exists = DDR
+				}
+				country_event = { id = soviet_union.101 days = 10 }
+			}
 		}
     }
 }
@@ -3481,7 +3489,7 @@ country_event = {
 	is_triggered_only = yes
 
 	option = {
-		name = sov_coup.95.a
+		name = soviet_union.95.a
 		retire_character = SOV_mikhail_gorbachev
 		promote_character = SOV_gennady_yanaev
 		complete_national_focus = SOV_victory
@@ -3532,6 +3540,110 @@ country_event = {
 		name = soviet_union.97.b
 		add_political_power = -50
 		add_war_support = 0.03
+	}
+}
+
+country_event = {
+	id = soviet_union.98
+	title = soviet_union.98.t
+	desc = soviet_union.98.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.98.a
+		army_experience = 30
+		add_political_power = 40
+	}
+
+	option = {
+		name = soviet_union.98.b
+		army_experience = 30
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = soviet_union.99
+	title = soviet_union.99.t
+	desc = soviet_union.99.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.99.a
+		ai_chance = { factor = 80 }
+		SOV = { add_to_faction = PRC }
+		news_event = { id = news.57 hours = 6 }
+	}
+
+	option = {
+		name = soviet_union.99.b
+		ai_chance = { factor = 20 }
+		SOV = { add_political_power = -25 }
+	}
+}
+
+country_event = {
+	id = soviet_union.100 ### Ультиматум Австрии ###
+	title = soviet_union.100.t
+	desc = soviet_union.100.d
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.100.a
+		ai_chance = { factor = 65 }
+		SOV = {
+			puppet = AUS
+		}
+	}
+
+	option = {
+		name = soviet_union.100.b
+		ai_chance = { factor = 35 }
+		SOV = {
+			declare_war_on = { target = AUS type = puppet_wargoal_focus }
+		}
+	}
+}
+
+country_event = {
+	id = soviet_union.101 ### Судьба Австрии ###
+	title = soviet_union.101.t
+	desc = soviet_union.101.desc
+
+	is_triggered_only = yes
+
+	option = {
+		name = soviet_union.101.a
+		ai_chance = {
+			base = 80
+		}
+		DDR = {
+			every_state = {
+				limit = { 
+					is_core_of = AUS 
+				}
+				add_core_of = DDR
+			}
+			annex_country = {
+				target = AUS
+				transfer_troops = yes
+			}
+		}
+		add_political_power = 25
+	}
+
+	option = {
+		name = soviet_union.101.b
+		ai_chance = {
+			base = 20
+		}
+		add_stability = 0.05
+		AUS = {
+			add_political_power = 50
+		}
 	}
 }
 

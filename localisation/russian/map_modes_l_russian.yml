@@ -11,3 +11,15 @@
 
  gdp_per_capita_map_mode_tooltip:0 "[FROM.owner.GetNameWithFlag]\nВВП на душу: §Y[?FROM.CONTROLLER:gdp_per_capita|1Y] тыс. $§!"
  gdp_per_capita_map_mode_tooltip_delayed:0 "§YЭкономический режим карты§!\nПоказывает уровень благосостояния граждан страны.(тыс. $) \n\n§RКрасный: §!1 - 2.5 (Бедность)\n§OОранжевый: §!2.5 - 5 (Низкий доход)\n§OПерсиковый: §!5 - 7.5 (Ниже среднего)\n§YЖелтый: §!7.5 - 10 (Средний доход)\n§GСветло-зеленый: §!10 - 15 (Выше среднего)\n§GЗеленый: §!15 - 25 (Развитые)\n§1Темно-зеленый: §!25 - 40 (Богатые)\n§BБирюзовый: §!Более 40 (Сверхбогатые)""
+
+ MAPMODE_COLD_WAR_SPHERES_MAP_MODE:0 "Сферы влияния"
+ MAPMODE_COLD_WAR_SPHERES_MAP_MODE_NAME:0 "Сферы влияния"
+ MAPMODE_COLD_WAR_SPHERES_MAP_MODE_DESCRIPTION:0 "Показывает разделение мира на блоки в период противостояния СССР и США."
+
+ cold_war_spheres_map_mode_tooltip:0 "[FROM.owner.GetNameWithFlag]\nСфера влияния: [FROM.owner.GetColdWarSphereStatus]"
+ cold_war_spheres_map_mode_tooltip_delayed:0 "§YРежим карты: Сферы влияния Холодной войны§!\nПоказывает принадлежность государств к военно-политическим блокам эпохи биполярного мира.\n\n§RКрасный:§! Советская сфера влияния\n§BСиний:§! Американская сфера влияния \n§YЖёлтый: §!Китайская сфера влияния\n§gСерый:§! Нейтральные страны и Движение неприсоединения"
+
+ COLD_WAR_SPHERE_SOVIET:0 "§RСоветский блок§!"
+ COLD_WAR_SPHERE_USA:0 "§BАмериканский блок§!"
+ COLD_WAR_SPHERE_CHINA:0 "§YКитайская сфера влияния§!"
+ COLD_WAR_SPHERE_NEUTRAL:0 "§gНейтральная страна§!"

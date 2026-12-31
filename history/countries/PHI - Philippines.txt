@@ -1,5 +1,7 @@
 ﻿capital = 327
 
+set_country_flag = usa_sphere_of_influence
+
 oob = "PHI_1936"
 if = {
 	limit = { has_dlc = "By Blood Alone" }

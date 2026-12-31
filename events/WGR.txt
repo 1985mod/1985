@@ -249,7 +249,7 @@ country_event = {
 }
 
 country_event = {
-	id = wgr.13 ## Договор подписан ##
+	id = wgr.13 ## Пражские беженцы ##
 	title = wgr.13.t
 	desc = wgr.13.desc
 
@@ -257,44 +257,68 @@ country_event = {
 
 	fire_only_once = yes
 
-    option = {
-        name = wgr.33.a
-		add_political_power = 100
-		add_stability = 0.05
-		add_war_support = 0.03
-		DDR = { country_event = DDR_unification.1 days = 30 }
+	option = {
+		name = wgr.13.a
+		add_manpower = 15000
+		add_political_power = 50
+		add_stability = -0.02
+		if = {
+			limit = { 
+				country_exists = DDR 
+			}
+			DDR = {
+				add_stability = -0.08
+				add_popularity = { ideology = conservatism popularity = 0.08 }
+			}
+			64 = {
+				add_manpower = -15000
+			}
+			42 = {
+				add_manpower = 15000
+			}
+		}
+		custom_effect_tooltip = WGR_prague_refugees_accepted_tt
+	}
+
+	option = {
+		name = wgr.13.b
+		64 = {
+			add_manpower = -5000
+		}
+		42 = {
+			add_manpower = 5000
+		}
+		add_political_power = -25
+		add_stability = 0.02
+		if = {
+			limit = { 
+				country_exists = DDR 
+			}
+			DDR = {
+				add_stability = -0.03
+			}
+		}
 	}
 }
 
 country_event = {
-	id = wgr.14 ## переговоры 2+4 ##
+	id = wgr.14
 	title = wgr.14.t
 	desc = wgr.14.desc
 
 	is_triggered_only = yes
 
-    option = {
-        name = wgr.14.a
-		ai_chance = {
-			base = 80
-			modifier = {
-				add = 20
-				is_historical_focus_on = yes
+	option = {
+		name = wgr.14.a
+		if = {
+			limit = { 
+				country_exists = FRA 
 			}
+			FRA = { country_event = { id = wgr.19 days = 2 } }
 		}
-		FROM = { country_event = wgr.17 }
-	}
-
-    option = {
-        name = wgr.14.b
-		ai_chance = {
-			base = 20
-			modifier = {
-				add = -20
-				is_historical_focus_on = yes
-			}
+		else = {
+			USA = { country_event = { id = wgr.20 days = 2 } }
 		}
-		FROM = { country_event = wgr.18 }
 	}
 }
 
@@ -341,7 +365,7 @@ country_event = {
 		set_global_flag = GER_unification1
 		annex_country = {
 			target = DDR
-			transfer_troops = yes
+			transfer_troops = no
 		}
 		add_state_core = 64
 		60 = {
@@ -404,117 +428,296 @@ country_event = {
 }
 
 country_event = {
-	id = wgr.17 ## страна соглашается ##
+	id = wgr.17
 	title = wgr.17.t
 	desc = wgr.17.desc
 
 	is_triggered_only = yes
 
-	immediate = {
-		hidden_effect = {
-			FROM = { country_event = { id = wgr.19 days = 10 } }
-		}		
-	}
 
     option = {
         name = wgr.17.a
-		add_political_power = 10
-		FROM = { set_country_flag = country_approved }
-		if = {
-			limit = {
-				NOT = { has_country_flag = country_approved }
+		trigger = {
+			OR = {
+				has_government = conservatism
+				has_government = liberalism
+				has_government = neutrality
+				has_government = fascism
 			}
-			set_country_flag = country_approved
+		}
+		add_stability = 0.05
+		add_war_support = 0.05
+		remove_ideas = WGR_divided_nation
+		add_ideas = WGR_united_but_at_what_cost
+		news_event = { id = news.28 hours = 12 }
+		set_global_flag = GER_unification1
+		annex_country = {
+			target = DDR
+			transfer_troops = yes
+		}
+		add_state_core = 64
+		60 = {
+			set_compliance = 40
+		}
+		61 = {
+			set_compliance = 40
+		}
+		62 = {
+			set_compliance = 40
+		}
+		65 = {
+			set_compliance = 40
+		}
+		if = {
+			limit = { has_country_flag = WGR_offered_neutrality }
+			leave_faction = yes
+		}
+		add_political_power = 150
+		set_capital = { state = 64 }
+		custom_effect_tooltip = new_focus_tree_will_open_up_tooltip_tt
+		hidden_effect = {
+			load_focus_tree = {
+				tree = WGR_part_four
+				keep_completed = yes
+			}	
+		}
+	}
+
+    option = {
+        name = wgr.16.b
+		trigger = {
+			OR = {
+				has_government = socialism
+				has_government = communism
+			}
+		}
+		add_stability = 0.05
+		add_war_support = 0.05
+		news_event = { id = news.28 hours = 12 }
+		set_global_flag = GER_unification1
+		custom_effect_tooltip = new_focus_tree_will_open_up_tooltip_tt
+		if = {
+			limit = { has_country_flag = WGR_offered_neutrality }
+			leave_faction = yes
+		}
+		add_political_power = 150
+		set_capital = { state = 1047 }
+		set_autonomy = {
+			target = DDR
+			autonomous_state = german_confederation
+			end_wars = no
+			end_civil_wars = no
+			keep_subjects = no
+		}
+		hidden_effect = {
+			load_focus_tree = {
+				tree = WGR_part_four
+				keep_completed = yes
+			}	
+			DDR = {
+				set_politics = {
+					ruling_party = communism
+					elections_allowed = yes
+					last_election = "1988.10.15"
+					election_frequency = 48
+				}
+			}
 		}
 	}
 }
 
 country_event = {
-	id = wgr.18 ## страна отказалась ##
+	id = wgr.18
 	title = wgr.18.t
 	desc = wgr.18.desc
 
 	is_triggered_only = yes
 
-    option = {
-        name = wgr.18.a
+	option = {
+		name = wgr.18.a
+		set_country_flag = WGR_2plus4_failed
+		add_stability = -0.10
+		add_political_power = -100
+		clr_country_flag = WGR_blocked_by_france
+		clr_country_flag = WGR_blocked_by_usa
+		clr_country_flag = WGR_blocked_by_ussr
+		clr_country_flag = WGR_blocked_by_poland
 	}
 }
 
 country_event = {
-	id = wgr.19 ## первый раунд ##
+	id = wgr.19
 	title = wgr.19.t
 	desc = wgr.19.desc
 
 	is_triggered_only = yes
 
-	immediate = {
-		hidden_effect = {
-			FROM = { country_event = { id = wgr.20 days = 5 } }
-		}		
+	option = {
+		name = wgr.19.a
+		ai_chance = {
+			base = 35
+			modifier = {
+				add = 65
+				is_historical_focus_on = yes
+			}
+			modifier = {
+				factor = 4
+				WGR = { has_country_flag = WGR_reassured_west_europe }
+			}
+			modifier = {
+				factor = 1.5
+				has_opinion = { target = WGR value > 40 }
+			}
+		}
+		USA = { country_event = { id = wgr.20 days = 3 } }
 	}
 
-    option = {
-        name = wgr.19.a
-		add_political_power = 10
+	option = {
+		name = wgr.19.b
+		ai_chance = {
+			base = 65
+			modifier = {
+				factor = -65
+				is_historical_focus_on = yes
+			}
+		}
+		WGR = {
+			set_country_flag = WGR_blocked_by_france
+			country_event = { id = wgr.18 days = 2 }
+		}
 	}
 }
 
 country_event = {
-	id = wgr.20 ## второй раунд ##
+	id = wgr.20
 	title = wgr.20.t
 	desc = wgr.20.desc
 
 	is_triggered_only = yes
 
-	immediate = {
-		hidden_effect = {
-			FROM = { country_event = { id = wgr.21 days = 5 } }
-		}		
+	option = {
+		name = wgr.20.a
+		ai_chance = {
+			base = 80
+			modifier = {
+				add = 20
+				is_historical_focus_on = yes
+			}
+			modifier = {
+				factor = 5
+				has_opinion = { target = WGR value > 25 }
+			}
+		}
+		SOV = { country_event = { id = wgr.21 days = 3 } }
 	}
 
-    option = {
-        name = wgr.20.a
-		add_political_power = 10
+	option = {
+		name = wgr.20.b
+		ai_chance = {
+			base = 20
+			modifier = {
+				factor = -20
+				is_historical_focus_on = yes
+			}
+			modifier = {
+				factor = 5
+				has_opinion = { target = WGR value < -20 }
+			}
+		}
+		WGR = {
+			set_country_flag = WGR_blocked_by_usa
+			country_event = { id = wgr.18 days = 2 }
+		}
 	}
 }
 
 country_event = {
-	id = wgr.21 ## третий раунд ##
+	id = wgr.21
 	title = wgr.21.t
 	desc = wgr.21.desc
 
 	is_triggered_only = yes
 
-	immediate = {
-		hidden_effect = {
-			FROM = { country_event = { id = wgr.22 days = 10 } }
-		}		
+	option = {
+		name = wgr.21.a
+		ai_chance = {
+			base = 25
+			modifier = {
+				add = 100
+				is_historical_focus_on = yes
+			}
+			modifier = {
+				factor = 5
+				WGR = { has_country_flag = WGR_paid_soviet_withdrawal }
+			}
+			modifier = {
+				factor = -105
+				OR = {
+					SOV = { has_country_flag = SOV_introduce_emergency_flag }
+					has_country_leader = { character = DDR_egon_krenz ruling_only = yes }
+				}
+			}
+		}
+		if = {
+			limit = { 
+				country_exists = POL 
+			}
+			POL = { country_event = { id = wgr.22 days = 3 } }
+		}
+		else = {
+			WGR = { country_event = { id = wgr.17 days = 2 } }
+		}
 	}
 
-    option = {
-        name = wgr.21.a
-		add_political_power = 10
-		add_stability = 0.02
+	option = {
+		name = wgr.21.b
+		ai_chance = {
+			base = 75
+			modifier = {
+				factor = -75
+				is_historical_focus_on = yes
+				NOT = { SOV = { has_country_flag = SOV_introduce_emergency_flag } }
+				NOT = { DDR = { has_country_leader = { character = DDR_egon_krenz ruling_only = yes } } }
+			}
+		}
+		WGR = {
+			set_country_flag = WGR_blocked_by_ussr
+			country_event = { id = wgr.18 days = 2 }
+		}
 	}
 }
 
 country_event = {
-	id = wgr.22 ## четвертый раунд ##
+	id = wgr.22
 	title = wgr.22.t
 	desc = wgr.22.desc
 
 	is_triggered_only = yes
 
-    option = {
-        name = wgr.22.a
-		add_political_power = 10
-		add_stability = 0.02
-		if = {
-			limit = {
-				SOV = { has_country_flag = country_approved }
+	option = {
+		name = wgr.22.a
+		ai_chance = {
+			base = 85
+			modifier = {
+				add = 15
+				is_historical_focus_on = yes
 			}
-			WGR = { country_event = { id = wgr.13 days = 5 } }
+		}
+		WGR = { country_event = { id = wgr.17 days = 2 } }
+	}
+
+	option = {
+		name = wgr.22.b
+		ai_chance = {
+			base = 15
+			modifier = {
+				factor = -15
+				is_historical_focus_on = yes
+			}
+		}
+		WGR = {
+			set_country_flag = WGR_blocked_by_poland
+			country_event = { id = wgr.18 days = 2 }
 		}
 	}
 }

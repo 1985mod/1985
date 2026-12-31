@@ -12,6 +12,8 @@ focus_tree = {
 	
     continuous_focus_position = { x = 2500 y = 1200 }
 
+	shared_focus = USA_ww3_war_powers_act
+
     focus = { 
         id = USA_republican_victory
         icon = GFX_focus_ARG_the_american_push	

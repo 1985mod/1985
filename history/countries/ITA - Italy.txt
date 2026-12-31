@@ -1,5 +1,7 @@
 ﻿capital = 2 # Rome
 
+set_country_flag = usa_sphere_of_influence
+
 set_oob = "ITA_1985"
 
 starting_train_buffer = 1.5

@@ -13,6 +13,8 @@ focus_tree = {
 	
     continuous_focus_position = { x = 2000 y = 1450 }
 
+    shared_focus = SOV_ww3_stavka_reactivation
+
     focus = { 
         id = SOV_introduce_troops_into_the_baltic_states
         icon = GFX_focus_generic_attack_baltics
@@ -528,7 +530,7 @@ focus_tree = {
         x = -4
         y = 1
         relative_position_id = SOV_victory
-        prerequisite = { focus = SOV_victory}
+        prerequisite = { focus = SOV_victory }
         cost = 5
         completion_reward = {
             delete_unit = {

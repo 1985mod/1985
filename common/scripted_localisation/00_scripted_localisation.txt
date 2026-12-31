@@ -1,0 +1,49 @@
+defined_text = {
+    name = GetColdWarSphereStatus
+
+    text = {
+        trigger = {
+            has_country_flag = soviet_sphere_of_influence
+        }
+        localization_key = COLD_WAR_SPHERE_SOVIET
+    }
+
+    text = {
+        trigger = {
+            has_country_flag = usa_sphere_of_influence
+        }
+        localization_key = COLD_WAR_SPHERE_USA
+    }
+
+    text = {
+        trigger = {
+            has_country_flag = chinese_sphere_of_influence
+        }
+        localization_key = COLD_WAR_SPHERE_CHINA
+    }
+
+    text = {
+        trigger = {
+            NOT = { has_country_flag = soviet_sphere_of_influence }
+            NOT = { has_country_flag = usa_sphere_of_influence }
+            NOT = { has_country_flag = chinese_sphere_of_influence }
+        }
+        localization_key = COLD_WAR_SPHERE_NEUTRAL
+    }
+}
+
+defined_text = {
+    name = GetCountryCoASprite
+
+    text = {
+        trigger = { tag = SOV }
+        localization_key = "GFX_coa_SOV"
+    }
+    text = {
+        trigger = { tag = GER }
+        localization_key = "GFX_coa_GER"
+    }
+    text = {
+        localization_key = "GFX_coa_default"
+    }
+}

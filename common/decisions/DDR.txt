@@ -461,3 +461,368 @@ DDR_struggle_for_power = {
 		}
 	}
 }
+
+DDR_krenz_reforms_cat = {
+
+	DDR_krenz_monday_dialogue = {
+		icon = generic_political_discourse
+
+		cost = 35
+		days_re_enable = 75
+
+		visible = { 
+			has_completed_focus = DDR_the_krenz_government 
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		complete_effect = {
+			add_stability = 0.05
+			add_popularity = { 
+				ideology = conservatism 
+				popularity = 0.03 
+			}
+		}
+	}
+
+	DDR_krenz_khozraschet_combines = {
+		icon = generic_industry
+
+		cost = 75
+		days_remove = 70
+		days_re_enable = 60
+
+		visible = { 
+			has_completed_focus = DDR_new_economic_system 
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		remove_effect = {
+            random_owned_controlled_state = {
+                limit = {					
+                    is_in_home_area = yes					
+                    free_building_slots = {
+                        building = industrial_complex
+                        size > 1
+                        include_locked = yes
+                    }
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+		}
+	}
+
+	DDR_krenz_reform_stasi_archives = {
+		icon = generic_break_treaty
+
+		cost = 50
+
+		fire_only_once = yes
+
+		visible = { 
+			has_completed_focus = DDR_reform_of_the_ministry_of_state_security 
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		complete_effect = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_political_power = -30
+		}
+	}
+
+	DDR_krenz_free_unions_pact = {
+		icon = generic_civil_support
+
+		cost = 35
+		days_re_enable = 90
+
+		visible = { 
+			has_completed_focus = DDR_independent_trade_unions
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		complete_effect = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	DDR_krenz_robotron_electronics = {
+		icon = generic_research
+
+		cost = 50
+		days_remove = 30
+		days_re_enable = 120
+
+		visible = { 
+			has_completed_focus = DDR_development_of_domestic_microelectronics 
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		remove_effect = {
+			add_tech_bonus = {
+				name = DDR_robotron_bonus
+				bonus = 0.75
+				uses = 1
+				category = electronics
+				category = computing_tech
+			}
+		}
+	}
+
+	DDR_krenz_demilitarize_border = {
+		icon = generic_army_support
+		
+		cost = 30
+
+		fire_only_once = yes
+
+		visible = { 
+			has_completed_focus = DDR_reform_of_the_border_troops 
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		complete_effect = {
+			add_manpower = 15000
+			WGR = { add_opinion_modifier = { target = DDR modifier = medium_increase } }
+			add_war_support = -0.05
+		}
+	}
+
+	DDR_krenz_green_modernization = {
+		icon = generic_construct_civ_factory
+
+		cost = 50
+		days_remove = 40
+		days_re_enable = 120
+
+		visible = { 
+			has_completed_focus = DDR_ecological_socialism 
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		remove_effect = {
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+			}
+			add_stability = 0.03
+		}
+	}
+
+	DDR_krenz_open_berlin_wall = {
+		icon = generic_political_actions
+
+		cost = 75
+		
+		fire_only_once = yes
+
+		visible = { 
+			has_completed_focus = DDR_freedom_of_movement 
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		complete_effect = {
+			add_stability = 0.1
+			add_political_power = 60
+			WGR = { add_opinion_modifier = { target = DDR modifier = large_increase } }
+			country_event = { id = ddr.27 hours = 2 }
+			custom_effect_tooltip = the_berlin_wall_has_finally_fallen
+		}
+	}
+}
+
+DDR_kessler_industry_cat = {
+
+	DDR_kessler_overtime_shifts = {
+		icon = generic_industry
+
+		cost = 35
+
+		days_re_enable = 90
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		complete_effect = {
+			add_timed_idea = {
+				idea = DDR_kessler_overtime_production_idea
+				days = 90
+			}
+			add_stability = -0.02
+		}
+	}
+
+	DDR_kessler_civilian_conversion = {
+		icon = generic_construct_mil_factory
+
+		cost = 60
+
+		fire_only_once = yes
+
+		available = {
+			num_of_civilian_factories > 5
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		complete_effect = {
+            random_owned_controlled_state = {
+                limit = {					
+                    is_in_home_area = yes					
+                    free_building_slots = {
+                        building = arms_factory
+                        size > 1
+                        include_locked = yes
+                    }
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = arms_factory
+                    level = 1
+                    instant_build = yes
+                }
+            }
+			add_war_support = 0.03
+		}
+	}
+
+	DDR_kessler_saxony_resource_drive = {
+		icon = generic_construction
+
+		cost = 45
+		days_re_enable = 120
+
+		visible = {
+			has_completed_focus = DDR_the_steel_shield_of_saxony
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		complete_effect = {
+			random_owned_controlled_state = {
+				add_resource = { type = steel amount = 6 }
+				add_resource = { type = tungsten amount = 4 }
+			}
+		}
+	}
+}
+
+DDR_kessler_soviet_aid_cat = {
+
+	DDR_kessler_request_soviet_arms = {
+		icon = generic_tank
+
+		cost = 50
+		days_remove = 15
+		days_re_enable = 120
+
+		available = {
+			SOV = { has_government = communism }
+		}
+
+		ai_will_do = {
+			factor = 30
+		}
+
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2500
+				producer = SOV
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 150
+				producer = SOV
+			}
+			add_equipment_to_stockpile = {
+				type = modern_tank_chassis
+				amount = 80
+				producer = SOV
+			}
+		}
+	}
+
+	DDR_kessler_joint_exercises_gsvg = {
+		icon = generic_army_support
+
+		cost = 75
+		days_remove = 30
+		days_re_enable = 150
+
+		available = {
+			SOV = { has_government = communism }
+		}
+
+		ai_will_do = {
+			factor = 20
+		}
+
+		remove_effect = {
+			army_experience = 20
+			air_experience = 10
+			add_doctrine_cost_reduction = {
+				name = DDR_gsvg_doctrine_bonus
+				cost_reduction = 0.35
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	DDR_kessler_soviet_military_advisors = {
+		icon = generic_officer
+		cost = 100
+		fire_only_once = yes
+
+		available = {
+			SOV = { has_government = communism }
+		}
+
+		ai_will_do = {
+			factor = 30
+		}
+
+		complete_effect = {
+			add_ideas = DDR_kessler_soviet_advisors_idea
+			SOV = {
+				add_opinion_modifier = { target = DDR modifier = medium_increase }
+			}
+		}
+	}
+}
+

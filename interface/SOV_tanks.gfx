@@ -1,0 +1,17 @@
+spriteTypes = {
+
+	SpriteType = {
+		name = "GFX_SOV_t64_icon"
+		texturefile = "gfx/interface/technologies/SOV/SOV_main_battle_tank_chassis.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_t64a_icon"
+		texturefile = "gfx/interface/technologies/SOV/SOV_t64a.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_t72a_icon"
+		texturefile = "gfx/interface/technologies/SOV/SOV_t72a.dds"
+	}
+}

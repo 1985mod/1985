@@ -1,0 +1,250 @@
+spriteTypes = {
+
+	#################################################################### MTG Navy Tree GFX ####################################################################
+
+	SpriteType = {
+		name = "GFX_SOV_early_ship_hull_light_medium"
+		texturefile = "gfx/interface/technologies/SOV_destroyer_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_basic_ship_hull_light_medium"
+		texturefile = "gfx/interface/technologies/SOV_destroyer_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_improved_ship_hull_light_medium"
+		texturefile = "gfx/interface/technologies/SOV_destroyer_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_advanced_ship_hull_light_medium"
+		texturefile = "gfx/interface/technologies/SOV_destroyer_4.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_early_ship_hull_cruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_light_cruiser_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_basic_ship_hull_cruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_light_cruiser_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_improved_ship_hull_cruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_light_cruiser_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_advanced_ship_hull_cruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_light_cruiser_4.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_early_ship_hull_heavy_medium"
+		texturefile = "gfx/interface/technologies/SOV_battleship_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_basic_ship_hull_heavy_medium"
+		texturefile = "gfx/interface/technologies/SOV_battleship_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_improved_ship_hull_heavy_medium"
+		texturefile = "gfx/interface/technologies/SOV_battleship_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_advanced_ship_hull_heavy_medium"
+		texturefile = "gfx/interface/technologies/SOV_battleship_4.dds"
+	}	
+
+	SpriteType = {
+		name = "GFX_SOV_early_ship_hull_carrier_medium"
+		texturefile = "gfx/interface/technologies/SOV_carrier_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_basic_ship_hull_carrier_medium"
+		texturefile = "gfx/interface/technologies/SOV_carrier_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_improved_ship_hull_carrier_medium"
+		texturefile = "gfx/interface/technologies/SOV_carrier_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_advanced_ship_hull_carrier_medium"
+		texturefile = "gfx/interface/technologies/SOV_carrier_4.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_early_ship_hull_submarine_medium"
+		texturefile = "gfx/interface/technologies/SOV_submarine_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_basic_ship_hull_submarine_medium"
+		texturefile = "gfx/interface/technologies/SOV_submarine_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_improved_ship_hull_submarine_medium"
+		texturefile = "gfx/interface/technologies/SOV_submarine_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_advanced_ship_hull_submarine_medium"
+		texturefile = "gfx/interface/technologies/SOV_submarine_4.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_ship_hull_cruiser_1_medium"
+		texturefile = "gfx/interface/technologies/SOV_light_cruiser_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_ship_hull_cruiser_2_medium"
+		texturefile = "gfx/interface/technologies/SOV_light_cruiser_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_ship_hull_cruiser_3_medium"
+		texturefile = "gfx/interface/technologies/SOV_light_cruiser_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_ship_hull_cruiser_4_medium"
+		texturefile = "gfx/interface/technologies/SOV_light_cruiser_4.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_ship_hull_cruiser_1_capital_medium"
+		texturefile = "gfx/interface/technologies/SOV_heavy_cruiser_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_ship_hull_cruiser_2_capital_medium"
+		texturefile = "gfx/interface/technologies/SOV_heavy_cruiser_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_ship_hull_cruiser_3_capital_medium"
+		texturefile = "gfx/interface/technologies/SOV_heavy_cruiser_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_ship_hull_cruiser_4_capital_medium"
+		texturefile = "gfx/interface/technologies/SOV_heavy_cruiser_4.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_ship_hull_super_heavy_1_medium"
+		texturefile = "gfx/interface/technologies/SOV_super_battleship_1.dds"
+	}
+
+	#################################################################### Navy Tree GFX ####################################################################
+
+	SpriteType = {
+		name = "GFX_SOV_early_destroyer_medium"
+		texturefile = "gfx/interface/technologies/SOV_destroyer_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_basic_destroyer_medium"
+		texturefile = "gfx/interface/technologies/SOV_destroyer_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_improved_destroyer_medium"
+		texturefile = "gfx/interface/technologies/SOV_destroyer_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_advanced_destroyer_medium"
+		texturefile = "gfx/interface/technologies/SOV_destroyer_4.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_early_light_cruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_light_cruiser_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_basic_light_cruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_light_cruiser_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_improved_light_cruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_light_cruiser_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_advanced_light_cruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_light_cruiser_4.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_early_heavy_cruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_heavy_cruiser_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_basic_heavy_cruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_heavy_cruiser_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_improved_heavy_cruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_heavy_cruiser_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_advanced_heavy_cruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_heavy_cruiser_4.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_early_battlecruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_battlecruiser_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_basic_battlecruiser_medium"
+		texturefile = "gfx/interface/technologies/SOV_battlecruiser_2.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_early_battleship_medium"
+		texturefile = "gfx/interface/technologies/SOV_battleship_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_basic_battleship_medium"
+		texturefile = "gfx/interface/technologies/SOV_battleship_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_improved_battleship_medium"
+		texturefile = "gfx/interface/technologies/SOV_battleship_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_advanced_battleship_medium"
+		texturefile = "gfx/interface/technologies/SOV_battleship_4.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_heavy_battleship_medium"
+		texturefile = "gfx/interface/technologies/SOV_super_battleship_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_heavy_battleship2_medium"
+		texturefile = "gfx/interface/technologies/SOV_super_battleship_2.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_early_carrier_medium"
+		texturefile = "gfx/interface/technologies/SOV_carrier_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_basic_carrier_medium"
+		texturefile = "gfx/interface/technologies/SOV_carrier_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_improved_carrier_medium"
+		texturefile = "gfx/interface/technologies/SOV_carrier_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_advanced_carrier_medium"
+		texturefile = "gfx/interface/technologies/SOV_carrier_4.dds"
+	}
+
+	SpriteType = {
+		name = "GFX_SOV_early_submarine_medium"
+		texturefile = "gfx/interface/technologies/SOV_submarine_1.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_basic_submarine_medium"
+		texturefile = "gfx/interface/technologies/SOV_submarine_2.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_improved_submarine_medium"
+		texturefile = "gfx/interface/technologies/SOV_submarine_3.dds"
+	}
+	SpriteType = {
+		name = "GFX_SOV_advanced_submarine_medium"
+		texturefile = "gfx/interface/technologies/SOV_submarine_4.dds"
+	}
+}

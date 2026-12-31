@@ -1,13 +1,21 @@
 focus_tree = {
 	id = SOV_yazov_focus_tree
+
 	country = {
 		factor = 0
+        modifier = {
+            add = 1
+            tag = SOV
+        }
 	}
 	default = no
+
 	continuous_focus_position = { x = 50 y = 1200 }
 
+	shared_focus = SOV_ww3_stavka_reactivation
+
 	focus = {
-		id = SOV_yazov_army_takes_command
+		id = SOV_army_takes_command
 		icon = GFX_goal_generic_axis_build_infantry
 		x = 12
 		y = 0
@@ -21,25 +29,25 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_yazov_sideline_party_bureaucrats
+		id = SOV_sideline_party_bureaucrats
 		icon = GFX_goal_generic_political_pressure
-		prerequisite = { focus = SOV_yazov_army_takes_command }
-		relative_position_id = SOV_yazov_army_takes_command
+		prerequisite = { focus = SOV_army_takes_command }
+		relative_position_id = SOV_army_takes_command
 		x = -3
 		y = 1
-		cost = 10 #
+		cost = 10
 
 		completion_reward = {
-			add_ideas = SOV_yazov_military_junta_idea
+			add_ideas = SOV_military_junta_idea
 			add_stability = -0.05
 		}
 	}
 
 	focus = {
-		id = SOV_yazov_mobilize_vpk
+		id = SOV_mobilize_vpk
 		icon = GFX_goal_generic_construct_mil_factory
-		prerequisite = { focus = SOV_yazov_sideline_party_bureaucrats }
-		relative_position_id = SOV_yazov_sideline_party_bureaucrats
+		prerequisite = { focus = SOV_sideline_party_bureaucrats }
+		relative_position_id = SOV_sideline_party_bureaucrats
 		x = -1
 		y = 1
 		cost = 10
@@ -55,15 +63,15 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = arms_factory level = 2 instant_build = yes }
 			}
-			add_ideas = SOV_yazov_vpk_priority
+			add_ideas = SOV_vpk_priority
 		}
 	}
 
 	focus = {
-		id = SOV_yazov_ogarkov_doctrine
+		id = SOV_ogarkov_doctrine
 		icon = GFX_goal_generic_army_tanks
-		prerequisite = { focus = SOV_yazov_sideline_party_bureaucrats }
-		relative_position_id = SOV_yazov_sideline_party_bureaucrats
+		prerequisite = { focus = SOV_sideline_party_bureaucrats }
+		relative_position_id = SOV_sideline_party_bureaucrats
 		x = 1
 		y = 1
 		cost = 10
@@ -85,26 +93,26 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_yazov_iron_discipline
+		id = SOV_iron_discipline
 		icon = GFX_focus_generic_manpower
-		prerequisite = { focus = SOV_yazov_mobilize_vpk }
-		prerequisite = { focus = SOV_yazov_ogarkov_doctrine }
-		relative_position_id = SOV_yazov_sideline_party_bureaucrats
+		prerequisite = { focus = SOV_mobilize_vpk }
+		prerequisite = { focus = SOV_ogarkov_doctrine }
+		relative_position_id = SOV_sideline_party_bureaucrats
 		x = 0
 		y = 2
 		cost = 10
 
 		completion_reward = {
-			add_ideas = SOV_yazov_iron_discipline_idea
+			add_ideas = SOV_iron_discipline_idea
 			add_stability = 0.10
 		}
 	}
 
 	focus = {
-		id = SOV_yazov_operation_dniester
+		id = SOV_operation_dniester
 		icon = GFX_goal_generic_territory_or_war
-		prerequisite = { focus = SOV_yazov_army_takes_command }
-		relative_position_id = SOV_yazov_army_takes_command
+		prerequisite = { focus = SOV_army_takes_command }
+		relative_position_id = SOV_army_takes_command
 		x = 3
 		y = 1
 		cost = 5
@@ -116,14 +124,14 @@ focus_tree = {
 			}
 			if = {
 				limit = { country_exists = PMR }
-                annex_country = {
-                    target = PMR
-                    transfer_troops = no
-                }
-                add_named_threat = {
-                    threat = 5
-                    name = SOV_kryuchkov_finish_what_started
-                }
+				annex_country = {
+					target = PMR
+					transfer_troops = no
+				}
+				add_named_threat = {
+					threat = 5
+					name = SOV_finish_what_started
+				}
 			}
 
 			army_experience = 10
@@ -131,10 +139,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_yazov_storm_caucasus
+		id = SOV_storm_caucasus
 		icon = GFX_goal_generic_occupy_states_ongoing_war
-		prerequisite = { focus = SOV_yazov_operation_dniester }
-		relative_position_id = SOV_yazov_operation_dniester
+		prerequisite = { focus = SOV_operation_dniester }
+		relative_position_id = SOV_operation_dniester
 		x = -1
 		y = 1
 		cost = 5
@@ -148,10 +156,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_yazov_yerevan_ultimatum
+		id = SOV_yerevan_ultimatum
 		icon = GFX_goal_generic_major_war
-		prerequisite = { focus = SOV_yazov_operation_dniester }
-		relative_position_id = SOV_yazov_operation_dniester
+		prerequisite = { focus = SOV_operation_dniester }
+		relative_position_id = SOV_operation_dniester
 		x = 1
 		y = 1
 		cost = 5
@@ -165,11 +173,11 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_yazov_fortress_ussr
+		id = SOV_fortress_ussr
 		icon = GFX_focus_chi_mission_to_the_soviet_union
-		prerequisite = { focus = SOV_yazov_storm_caucasus }
-		prerequisite = { focus = SOV_yazov_yerevan_ultimatum }
-		relative_position_id = SOV_yazov_operation_dniester
+		prerequisite = { focus = SOV_storm_caucasus }
+		prerequisite = { focus = SOV_yerevan_ultimatum }
+		relative_position_id = SOV_operation_dniester
 		x = 0
 		y = 2
 		cost = 10
@@ -197,17 +205,17 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_yazov_end_unilateral_disarmament
+		id = SOV_end_unilateral_disarmament
 		icon = GFX_goal_generic_forceful_treaty
-		prerequisite = { focus = SOV_yazov_iron_discipline }
-		prerequisite = { focus = SOV_yazov_fortress_ussr }
-		relative_position_id = SOV_yazov_army_takes_command
+		prerequisite = { focus = SOV_iron_discipline }
+		prerequisite = { focus = SOV_fortress_ussr }
+		relative_position_id = SOV_army_takes_command
 		x = 0
 		y = 4
 		cost = 10
 
 		completion_reward = {
-			add_named_threat = { threat = 15 name = SOV_yazov_end_unilateral_disarmament }
+			add_named_threat = { threat = 15 name = SOV_end_unilateral_disarmament }
 			add_war_support = 0.10
 			add_equipment_to_stockpile = {
 				type = infantry_equipment
@@ -228,36 +236,36 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_yazov_reinforce_gsvg
+		id = SOV_reinforce_gsvg
 		icon = GFX_goal_generic_soviet_construction
-		prerequisite = { focus = SOV_yazov_end_unilateral_disarmament }
-		relative_position_id = SOV_yazov_end_unilateral_disarmament
+		prerequisite = { focus = SOV_end_unilateral_disarmament }
+		relative_position_id = SOV_end_unilateral_disarmament
 		x = 0
 		y = 1
 		cost = 10
 
 		completion_reward = {
-            set_rule = {
-                desc = SOV_kryuchkov_restore_comecon
-                can_create_factions = yes
-            }
-            create_faction_from_template = faction_template_WARSAW_PACT
+			set_rule = {
+				desc = SOV_restore_comecon
+				can_create_factions = yes
+			}
+			create_faction_from_template = faction_template_WARSAW_PACT
 			if = {
 				limit = { 
-                    country_exists = DDR 
-                    DDR = {
-                        has_government = communism
-                    }
-                }
+					country_exists = DDR 
+					DDR = {
+						has_government = communism
+					}
+				}
 				DDR = { country_event = { id = soviet_union.94 days = 2 } }
 			}
 			if = {
 				limit = { 
-                    country_exists = DDR 
-                    DDR = {
+					country_exists = DDR 
+					DDR = {
 						NOT = { has_government = communism }
-                    }
-                }
+					}
+				}
 				create_wargoal = { type = puppet_wargoal_focus target = DDR }
 			}
 			add_political_power = 50
@@ -265,10 +273,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_yazov_return_to_kabul
+		id = SOV_return_to_kabul
 		icon = GFX_goal_generic_major_war
-		prerequisite = { focus = SOV_yazov_reinforce_gsvg }
-		relative_position_id = SOV_yazov_reinforce_gsvg
+		prerequisite = { focus = SOV_reinforce_gsvg }
+		relative_position_id = SOV_reinforce_gsvg
 		x = -2
 		y = 1
 		cost = 5
@@ -283,31 +291,43 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_yazov_restore_buffer_zone
+		id = SOV_restore_buffer_zone
 		icon = GFX_goal_generic_territory_or_war
-		prerequisite = { focus = SOV_yazov_reinforce_gsvg }
-		relative_position_id = SOV_yazov_reinforce_gsvg
+		prerequisite = { focus = SOV_reinforce_gsvg }
+		relative_position_id = SOV_reinforce_gsvg
 		x = 0
 		y = 1
 		cost = 7
 
 		completion_reward = {
-			if = {
-				limit = { country_exists = POL NOT = { is_in_faction_with = POL } }
-				create_wargoal = { type = puppet_wargoal_focus target = POL }
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = POL
 			}
-			if = {
-				limit = { country_exists = ROM NOT = { is_in_faction_with = ROM } }
-				create_wargoal = { type = puppet_wargoal_focus target = ROM }
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = CZE
+			}
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = HUN
+			}
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = ROM
+			}
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = ROM
 			}
 		}
 	}
 
 	focus = {
-		id = SOV_yazov_secure_northern_flank
+		id = SOV_secure_northern_flank
 		icon = GFX_goal_generic_occupy_states_ongoing_war
-		prerequisite = { focus = SOV_yazov_reinforce_gsvg }
-		relative_position_id = SOV_yazov_reinforce_gsvg
+		prerequisite = { focus = SOV_reinforce_gsvg }
+		relative_position_id = SOV_reinforce_gsvg
 		x = 2
 		y = 1
 		cost = 5
@@ -321,18 +341,22 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_yazov_seven_days_to_rhine
+		id = SOV_army_seven_days_to_rhine
 		icon = GFX_goal_generic_attack_allies
-		prerequisite = { focus = SOV_yazov_return_to_kabul }
-		prerequisite = { focus = SOV_yazov_restore_buffer_zone }
-		prerequisite = { focus = SOV_yazov_secure_northern_flank }
-		relative_position_id = SOV_yazov_reinforce_gsvg
+		prerequisite = { focus = SOV_return_to_kabul }
+		prerequisite = { focus = SOV_restore_buffer_zone }
+		prerequisite = { focus = SOV_secure_northern_flank }
+		relative_position_id = SOV_reinforce_gsvg
 		x = 0
 		y = 2
 		cost = 10
 
+		available = {
+			has_war = no
+		}
+
 		completion_reward = {
-			add_named_threat = { threat = 30 name = SOV_yazov_seven_days_to_rhine }
+			add_named_threat = { threat = 30 name = SOV_army_seven_days_to_rhine }
 			create_wargoal = {
 				type = puppet_wargoal_focus
 				target = WGR
@@ -346,23 +370,23 @@ focus_tree = {
 				target = USA
 			}
 			add_timed_idea = {
-				idea = SOV_yazov_rhine_offensive
+				idea = SOV_rhine_offensive
 				days = 240
 			}
 		}
 	}
 
 	focus = {
-		id = SOV_yazov_armed_neutrality
+		id = SOV_armed_neutrality
 		icon = GFX_goal_generic_defence
-		prerequisite = { focus = SOV_yazov_seven_days_to_rhine }
-		relative_position_id = SOV_yazov_seven_days_to_rhine
+		prerequisite = { focus = SOV_army_seven_days_to_rhine }
+		relative_position_id = SOV_army_seven_days_to_rhine
 		x = 0
 		y = 1
 		cost = 10
 
 		completion_reward = {
-			add_ideas = SOV_yazov_impregnable_bastion
+			add_ideas = SOV_impregnable_bastion
 			add_stability = 0.15
 		}
 	}

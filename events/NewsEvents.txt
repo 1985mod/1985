@@ -1155,3 +1155,281 @@ news_event = {
 		trigger = { TAG = ROM }
 	}
 }
+
+news_event = {
+	id = news.51 ## Кризис 1986 года ##
+	title = news.51.t
+	desc = news.51.desc
+	picture = GFX_news_1986_oil_crisis
+
+	major = yes
+
+	trigger = {
+		date > 1986.03.01
+		NOT = { has_global_flag = oil_crisis_1986_happened }
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = oil_crisis_1986_happened
+		}
+		every_country = {
+			set_variable = { var = oil_price_mod value = 0.4 }
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 15
+	}
+
+	option = {
+		name = news.51.a
+		trigger = {
+			tag = SOV
+		}
+		SOV = {
+			add_ideas = SOV_oil_price_collapse_idea
+			add_political_power = -50
+			unlock_decision_category_tooltip = SOV_oil_crisis_1986_cat
+		}
+	}
+
+	option = {
+		name = news.51.a
+		trigger = {
+			tag = DDR
+		}
+		DDR = {
+			add_timed_idea = {
+				idea = DDR_oil_reexport_loss_idea
+				days = 480
+			}
+			add_political_power = -25
+		}
+	}
+
+	option = {
+		name = news.51.b
+		trigger = {
+			tag = USA
+		}
+		USA = {
+			add_timed_idea = {
+				idea = USA_oil_bust_1986_idea
+				days = 365
+			}
+		}
+	}
+
+	option = {
+		name = news.51.b
+		trigger = {
+			tag = WGR
+		}
+		WGR = {
+			add_timed_idea = {
+				idea = WGR_cheap_oil_mixed_idea
+				days = 365
+			}
+		}
+	}
+
+	option = {
+		name = news.51.c
+		trigger = {
+			NOT = {
+				tag = SOV
+				tag = DDR
+				tag = USA
+				tag = WGR
+			}
+		}
+	}
+}
+
+news_event = {
+	id = news.52  ## Успешный Мальтийский саммит ##
+	title = news.52.t
+	desc = news.52.desc
+	picture = GFX_news_successful_malta_summit
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = news.52.a
+		trigger = { 
+			OR = { 
+				tag = USA 
+				tag = SOV 
+			} 
+		}
+	}
+
+	option = {
+		name = news.52.b
+		trigger = { 
+			NOT = { 
+				tag = USA
+				tag = SOV 
+			} 
+		}
+	}
+}
+
+news_event = {
+	id = news.53  ## Срыв Мальтийского саммита ##
+	title = news.53.t
+	desc = news.53.desc
+	picture = GFX_news_collapse_of_the_malta_summit
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = news.53.a
+	}
+}
+
+news_event = {
+	id = news.54 ### Единство в Хельсинки ###
+	title = news.54.t
+	desc = news.54.d
+	picture = GFX_news_helsinki_summit
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = news.54.a
+		trigger = { 
+			OR = { 
+				tag = USA 
+				tag = SOV 
+			} 
+		}
+	}
+
+	option = {
+		name = news.54.b
+		trigger = { 
+			NOT = { 
+				tag = USA 
+				tag = SOV 
+			} 
+		}
+	}
+}
+
+news_event = {
+	id = news.55 ### Раскол в Хельсинки ###
+	title = news.55.t
+	desc = news.55.d
+	picture = GFX_news_helsinki_summit_split
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = news.55.a
+	}
+}
+
+news_event = {
+	id = news.56 ### Полномасшабное вторжение СССР в Афганистан ###
+	title = news.56.t
+	desc = news.56.desc
+	picture = GFX_news_soviet_offensive_in_afghanistan
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = news.56.a
+	}
+}
+
+news_event = {
+	id = news.57 ### Союз СССР и Китая ###
+	title = news.57.t
+	desc = news.57.desc
+	picture = GFX_news_union_of_the_ussr_and_china
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = news.57.a
+	}
+}
+
+news_event = {
+	id = news.58 ### Война между Китаем и СССР ###
+	title = news.58.t
+	desc = news.58.desc
+	picture = GFX_news_war_between_china_and_the_ussr
+
+	trigger = {
+		SOV = { has_war_with = PRC }
+		NOT = { has_global_flag = war_between_china_and_the_ussr }
+	}
+	
+	immediate = {
+		set_global_flag = war_between_china_and_the_ussr
+	}
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = news.58.a
+	}
+}
+
+news_event = {
+	id = news.59  ### Большая война в Восточной Азии ###
+	title = news.59.t
+	desc = news.59.desc
+	picture = GFX_news_large_war_in_asia
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = news.59.a
+		trigger = { 
+			OR = { 
+				tag = PRC 
+				tag = PRK 
+				is_in_faction_with = SOV 
+			} 
+		}
+	}
+
+	option = {
+		name = news.59.b
+		trigger = { 
+			OR = { 
+				tag = KOR 
+				tag = JAP 
+				tag = CHI 
+				is_in_faction_with = USA 
+			} 
+		}
+	}
+
+	option = {
+		name = news.59.c
+		trigger = {
+			NOT = {
+				tag = PRC 
+				tag = PRK 
+				is_in_faction_with = SOV
+				tag = KOR
+				tag = JAP 
+				tag = CHI 
+				is_in_faction_with = USA
+			}
+		}
+	}
+}

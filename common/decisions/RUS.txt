@@ -921,3 +921,374 @@ RUS_post_soviet_conflicts = {
 	}
 }
 
+RUS_kremlin_clans = {
+
+	RUS_kremlin_power_struggle_mission = {
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = RUS
+		}
+
+		available = {
+			NOT = { has_country_flag = RUS_kremlin_clans_active }
+		}
+
+		activation = {
+			has_country_flag = RUS_kremlin_clans_active
+		}
+
+		is_good = yes
+		days_mission_timeout = 60
+
+		timeout_effect = {
+			remove_ideas = RUS_siloviki_dominance_idea
+			remove_ideas = RUS_reformers_dominance_idea
+			remove_ideas = RUS_industrialists_dominance_idea
+
+			if = {
+				limit = { check_variable = { RUS_clan_siloviki > 49 } }
+				add_ideas = RUS_siloviki_dominance_idea
+				custom_effect_tooltip = RUS_siloviki_lead_tt
+			}
+			else_if = {
+				limit = { check_variable = { RUS_clan_reformers > 49 } }
+				add_ideas = RUS_reformers_dominance_idea
+				custom_effect_tooltip = RUS_reformers_lead_tt
+			}
+			else_if = {
+				limit = { check_variable = { RUS_clan_industrialists > 49 } }
+				add_ideas = RUS_industrialists_dominance_idea
+				custom_effect_tooltip = RUS_industrialists_lead_tt
+			}
+			else = {
+				add_political_power = 25
+				custom_effect_tooltip = RUS_clans_balanced_tt
+			}
+		}
+	}
+
+	RUS_clan_siloviki_operation_most = {
+		icon = generic_operation
+		days_remove = 20
+		days_re_enable = 60
+		cost = 35
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		remove_effect = {
+			add_to_variable = { RUS_clan_siloviki = 12 }
+			subtract_from_variable = { RUS_clan_reformers = 8 }
+			subtract_from_variable = { RUS_clan_industrialists = 4 }
+			clamp_variable = { var = RUS_clan_siloviki min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_reformers min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_industrialists min = 0 max = 100 }
+
+			add_stability = 0.04
+			add_war_support = 0.04
+			custom_effect_tooltip = RUS_siloviki_plus_12_tt
+		}
+	}
+
+	RUS_clan_siloviki_army_funding = {
+		icon = generic_tank
+		days_remove = 30
+		days_re_enable = 75
+		cost = 40
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		remove_effect = {
+			add_to_variable = { RUS_clan_siloviki = 10 }
+			subtract_from_variable = { RUS_clan_reformers = 5 }
+			subtract_from_variable = { RUS_clan_industrialists = 5 }
+			clamp_variable = { var = RUS_clan_siloviki min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_reformers min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_industrialists min = 0 max = 100 }
+
+			army_experience = 20
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = RUS }
+			custom_effect_tooltip = RUS_siloviki_plus_10_tt
+		}
+	}
+
+	RUS_clan_reformers_gko_auction = {
+		icon = generic_consumer_goods
+		days_remove = 15
+		days_re_enable = 60
+		cost = 50
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		remove_effect = {
+			add_to_variable = { RUS_clan_reformers = 12 }
+			subtract_from_variable = { RUS_clan_siloviki = 6 }
+			subtract_from_variable = { RUS_clan_industrialists = 6 }
+			clamp_variable = { var = RUS_clan_siloviki min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_reformers min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_industrialists min = 0 max = 100 }
+
+			add_to_variable = {
+				var = treasury
+				value = 10
+				tooltip = add_10_billion_to_treasury_tt
+			}
+			add_timed_idea = { idea = RUS_gko_debt_burden_idea days = 75 }
+			custom_effect_tooltip = RUS_reformers_plus_12_tt
+		}
+	}
+
+	RUS_clan_reformers_imf_tranche = {
+		icon = generic_foreign_capital
+		days_remove = 30
+		days_re_enable = 75
+		cost = 45
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		remove_effect = {
+			add_to_variable = { RUS_clan_reformers = 10 }
+			subtract_from_variable = { RUS_clan_siloviki = 7 }
+			subtract_from_variable = { RUS_clan_industrialists = 3 }
+			clamp_variable = { var = RUS_clan_siloviki min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_reformers min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_industrialists min = 0 max = 100 }
+
+			add_timed_idea = { idea = RUS_imf_tranche_stabilization_idea days = 90 }
+			USA = { add_opinion_modifier = { target = RUS modifier = small_increase } }
+			custom_effect_tooltip = RUS_reformers_plus_10_tt
+		}
+	}
+
+	RUS_clan_industrialists_gas_credits = {
+		icon = generic_oil_refinery
+		days_remove = 25
+		days_re_enable = 60
+		cost = 35
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		remove_effect = {
+			add_to_variable = { RUS_clan_industrialists = 12 }
+			subtract_from_variable = { RUS_clan_reformers = 8 }
+			subtract_from_variable = { RUS_clan_siloviki = 4 }
+			clamp_variable = { var = RUS_clan_siloviki min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_reformers min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_industrialists min = 0 max = 100 }
+
+			add_timed_idea = { idea = RUS_barter_survival_idea days = 75 }
+			add_stability = 0.03
+			custom_effect_tooltip = RUS_industrialists_plus_12_tt
+		}
+	}
+
+	RUS_clan_industrialists_defense_orders = {
+		icon = generic_construct_civ_factory
+		days_remove = 35
+		days_re_enable = 75
+		cost = 45
+
+		ai_will_do = {
+			factor = 40
+		}
+
+		remove_effect = {
+			add_to_variable = { RUS_clan_industrialists = 10 }
+			subtract_from_variable = { RUS_clan_reformers = 5 }
+			subtract_from_variable = { RUS_clan_siloviki = 5 }
+			clamp_variable = { var = RUS_clan_siloviki min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_reformers min = 0 max = 100 }
+			clamp_variable = { var = RUS_clan_industrialists min = 0 max = 100 }
+
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = RUS
+					free_building_slots = { building = industrial_complex size > 0 include_locked = yes }
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = RUS_industrialists_plus_10_tt
+		}
+	}
+}
+
+RUS_wild_nineties = {
+
+	RUS_dec_gko_pyramid = {
+		icon = generic_consumer_goods
+		days_remove = 15
+		days_re_enable = 75
+		cost = 50
+
+		ai_will_do = {
+			factor = 30
+		}
+
+		remove_effect = {
+			add_to_variable = {
+				var = treasury
+				value = 10
+				tooltip = add_10_billion_to_treasury_tt
+			}
+			add_timed_idea = { idea = RUS_gko_debt_burden_idea days = 90 }
+		}
+	}
+
+	RUS_dec_media_loyal_oligarches = {
+		icon = generic_propaganda
+		fire_only_once = yes
+		days_remove = 30
+		cost = 45
+
+		ai_will_do = {
+			factor = 60
+		}
+
+		remove_effect = {
+			add_political_power = 60
+			add_stability = 0.05
+			add_popularity = { ideology = conservatism popularity = 0.05 }
+		}
+	}
+
+	RUS_dec_factory_barter_schemes = {
+		icon = generic_industry
+		days_remove = 20
+		days_re_enable = 75
+		cost = 35
+
+		ai_will_do = {
+			factor = 45
+		}
+
+		remove_effect = {
+			add_timed_idea = { idea = RUS_barter_survival_idea days = 90 }
+		}
+	}
+}
+
+RUS_chechnya_campaign = {
+
+	RUS_chechnya_war_weariness_mission = {
+		icon = generic_ignite_civil_war
+
+		allowed = {
+			original_tag = RUS
+		}
+
+		available = {
+			NOT = { country_exists = CHE }
+		}
+
+		activation = {
+			has_country_flag = RUS_chechnya_war_started
+			country_exists = CHE
+		}
+
+		is_good = no
+		days_mission_timeout = 90
+
+		complete_effect = {
+			clr_country_flag = RUS_chechnya_war_started
+			add_stability = 0.10
+			add_political_power = 75
+		}
+
+		timeout_effect = {
+			add_war_support = -0.05
+			add_stability = -0.04
+			country_event = { id = russia.43 }
+		}
+	}
+
+	RUS_che_use_heavy_artillery = {
+		icon = generic_tank
+		days_remove = 20
+		days_re_enable = 50
+		cost = 35
+
+		ai_will_do = {
+			factor = 70
+		}
+
+		available = {
+			RUS = { has_war_with = CHE }
+		}
+
+		remove_effect = {
+			add_timed_idea = { idea = RUS_grozny_artillery_assault_idea days = 60 }
+			add_stability = -0.03
+			army_experience = 10
+			add_days_mission_timeout = {
+				mission = RUS_chechnya_war_weariness_mission
+				days = 20
+			}
+		}
+	}
+
+	RUS_che_form_loyal_militia = {
+		icon = generic_operation
+		fire_only_once = yes
+		days_remove = 25
+		cost = 40
+
+		ai_will_do = {
+			factor = 80
+		}
+
+		available = {
+			RUS = { has_war_with = CHE }
+		}
+
+		remove_effect = {
+			add_manpower = 8000
+			CHE = {
+				add_stability = -0.10
+				add_war_support = -0.10
+			}
+			add_days_mission_timeout = {
+				mission = RUS_chechnya_war_weariness_mission
+				days = 25
+			}
+		}
+	}
+
+	RUS_che_air_blockade = {
+		icon = generic_air
+		days_remove = 20
+		days_re_enable = 50
+		cost = 50
+
+		ai_will_do = {
+			factor = 70
+		}
+
+		available = {
+			RUS = { has_war_with = CHE }
+		}
+
+		remove_effect = {
+			CHE = {
+				add_timed_idea = { idea = CHE_russian_air_blockade_debuff days = 60 }
+			}
+			air_experience = 15
+			add_days_mission_timeout = {
+				mission = RUS_chechnya_war_weariness_mission
+				days = 20
+			}
+		}
+	}
+}
+
+

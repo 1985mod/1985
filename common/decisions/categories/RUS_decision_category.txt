@@ -104,3 +104,42 @@ RUS_post_soviet_conflicts = {
 		original_tag = RUS
 	}
 }
+
+RUS_kremlin_clans = {
+	icon = generic_political_actions
+
+	priority = 90
+
+	allowed = { 
+		original_tag = RUS 
+	}
+
+	visible = {
+		has_country_flag = RUS_kremlin_clans_active
+	}
+}
+
+RUS_wild_nineties = {
+	icon = generic_economy
+
+	allowed = { 
+		original_tag = RUS 
+	}
+
+	visible = {
+		has_completed_focus = RUS_gangster_capitalism_wave
+	}
+}
+
+RUS_chechnya_campaign = {
+	icon = military_operation
+
+	allowed = { 
+		original_tag = RUS 
+	}
+	
+	visible = {
+		has_country_flag = RUS_chechnya_war_started
+		country_exists = CHE
+	}
+}

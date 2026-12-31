@@ -13,6 +13,8 @@ focus_tree = {
 	
     continuous_focus_position = { x = 3000 y = 1200 }
 
+	shared_focus = USA_ww3_war_powers_act
+
     focus = { 
         id = USA_lets_drink_to_the_democrats
         icon = GFX_goal_support_democracy	
@@ -134,7 +136,13 @@ focus_tree = {
         cost = 6
 		
         completion_reward = {
-
+			add_political_power = 30
+			add_manpower = 30000
+			add_popularity = {
+				ideology = liberalism
+				popularity = -0.07
+			}	
+			add_war_support = -0.03		
 	    }
 	}
 
@@ -213,6 +221,7 @@ focus_tree = {
 					modifier = medium_increase
 				}
 			}
+			country_event = { id = usa.80 }
 	    }
 	}
 
@@ -234,6 +243,7 @@ focus_tree = {
         }
 		
         completion_reward = {
+			country_event = { id = usa.81 }
 			ROOT = {
 				add_opinion_modifier = {
 					target = RUS

@@ -1,5 +1,7 @@
 ﻿capital = 757
 
+set_country_flag = usa_sphere_of_influence
+
 oob = "UNI_1985"
 
 if = { 

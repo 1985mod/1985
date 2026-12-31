@@ -298,7 +298,7 @@ technologies = {
 	rocket_artillery3 = {
 
 		category_rocket_artillery = {
-			soft_attack = 0.15
+			soft_attack = 0.1
 		}
 
 		enable_equipments = {

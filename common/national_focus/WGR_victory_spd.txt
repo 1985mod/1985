@@ -3,7 +3,7 @@ focus_tree = {
 	country = {
 		factor = 0
 		modifier = {
-			add = 2
+			add = 20000
 			tag = WGR
 		}
 	}

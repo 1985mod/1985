@@ -1,5 +1,7 @@
 ﻿capital = 147
 
+set_country_flag = usa_sphere_of_influence
+
 oob = "REN_1985"
 
 if = { 

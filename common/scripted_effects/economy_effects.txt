@@ -25,6 +25,8 @@ calculate_nominal_gdp_effect = {
             
             set_variable = { var = prev_real_gdp value = real_gdp }
             set_variable = { var = smooth_interest_rate value = 5 }
+
+            set_variable = { var = oil_price_mod value = 1 }
         }
 
         if = {
@@ -223,6 +225,13 @@ tax_effect = {
 
     set_variable = { var = export_oil value = resource_exported@oil }
     multiply_variable = { var = export_oil value = 0.018 }
+
+    if = {
+        limit = {
+            has_variable = oil_price_mod
+        }
+        multiply_variable = { var = export_oil value = oil_price_mod }
+    }
 
     set_variable = { var = export_tungsten value = resource_exported@tungsten }
     multiply_variable = { var = export_tungsten value = 0.02 }
@@ -767,21 +776,22 @@ velocity_effect = {
         set_temp_variable = { var = temp_velocity_interest_rate value = 0 }
 
         if = {
-            limit = { check_variable = { smooth_interest_rate >= 0 } }
+            limit = { check_variable = { smooth_interest_rate < 0 } }
+            
+            set_temp_variable = { var = rate_bonus value = smooth_interest_rate }
+            multiply_temp_variable = { var = rate_bonus value = 0.05 }
+            set_temp_variable = { var = temp_velocity_interest_rate value = rate_bonus }
+        }
+        else = {
             set_temp_variable = { var = rate_penalty value = smooth_interest_rate }
             multiply_temp_variable = { var = rate_penalty value = smooth_interest_rate }
-            divide_temp_variable = { var = rate_penalty value = 400 } 
+            divide_temp_variable = { var = rate_penalty value = 400 }
             
             if = {
                 limit = { check_variable = { rate_penalty > 0.8 } }
                 set_temp_variable = { var = rate_penalty value = 0.8 }
             }
             set_temp_variable = { var = temp_velocity_interest_rate value = rate_penalty }
-        }
-        else = {
-            set_temp_variable = { var = rate_bonus value = smooth_interest_rate }
-            multiply_temp_variable = { var = rate_bonus value = 0.05 }
-            set_temp_variable = { var = temp_velocity_interest_rate value = rate_bonus }
         }
 
         subtract_from_variable = { var = velocity value = temp_velocity_interest_rate }

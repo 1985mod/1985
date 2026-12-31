@@ -1,13 +1,22 @@
 focus_tree = {
 	id = SOV_kryuchkov_focus_tree
+
 	country = {
-		factor = 2
+		factor = 0
+		modifier = {
+			add = 1
+			tag = SOV
+		}
 	}
+	
 	default = no
+
 	continuous_focus_position = { x = 50 y = 1200 }
 
+	shared_focus = SOV_ww3_stavka_reactivation
+
 	focus = {
-		id = SOV_kryuchkov_resignation_health
+		id = SOV_resignation_health
 		icon = GFX_goal_generic_forceful_treaty
 		x = 12
 		y = 0
@@ -21,10 +30,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_kryuchkov_special_economic_zones
+		id = SOV_special_economic_zones
 		icon = GFX_goal_generic_construct_civ_factory
-		prerequisite = { focus = SOV_kryuchkov_resignation_health }
-		relative_position_id = SOV_kryuchkov_resignation_health
+		prerequisite = { focus = SOV_resignation_health }
+		relative_position_id = SOV_resignation_health
 		x = -3
 		y = 1
 		cost = 5
@@ -44,24 +53,24 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_kryuchkov_controlled_cooperation
+		id = SOV_controlled_cooperation
 		icon = GFX_goal_generic_consumer_goods
-		prerequisite = { focus = SOV_kryuchkov_special_economic_zones }
-		relative_position_id = SOV_kryuchkov_special_economic_zones
+		prerequisite = { focus = SOV_special_economic_zones }
+		relative_position_id = SOV_special_economic_zones
 		x = -1
 		y = 1
 		cost = 5
 
 		completion_reward = {
-			add_ideas = SOV_kryuchkov_coop_idea
+			add_ideas = SOV_coop_idea
 		}
 	}
 
 	focus = {
-		id = SOV_kryuchkov_rely_on_technocrats
+		id = SOV_rely_on_technocrats_kgb
 		icon = GFX_focus_research
-		prerequisite = { focus = SOV_kryuchkov_special_economic_zones }
-		relative_position_id = SOV_kryuchkov_special_economic_zones
+		prerequisite = { focus = SOV_special_economic_zones }
+		relative_position_id = SOV_special_economic_zones
 		x = 1
 		y = 1
 		cost = 5
@@ -74,31 +83,31 @@ focus_tree = {
 				category = electronics
 				category = industry
 			}
-			add_ideas = SOV_kryuchkov_ogas_revival
+			add_ideas = SOV_ogas_revival
 		}
 	}
 
 	focus = {
-		id = SOV_kryuchkov_kgb_watching_you
+		id = SOV_kgb_watching_you
 		icon = GFX_goal_generic_secret_weapon
-		prerequisite = { focus = SOV_kryuchkov_controlled_cooperation }
-		prerequisite = { focus = SOV_kryuchkov_rely_on_technocrats }
-		relative_position_id = SOV_kryuchkov_special_economic_zones
+		prerequisite = { focus = SOV_controlled_cooperation }
+		prerequisite = { focus = SOV_rely_on_technocrats_kgb }
+		relative_position_id = SOV_special_economic_zones
 		x = 0
 		y = 2
 		cost = 5
 
 		completion_reward = {
-			add_ideas = SOV_kryuchkov_kgb_control_idea
+			add_ideas = SOV_kgb_control_idea
 			add_stability = 0.05
 		}
 	}
 
 	focus = {
-		id = SOV_kryuchkov_finish_what_started
+		id = SOV_finish_what_started
 		icon = GFX_goal_generic_territory_or_war
-		prerequisite = { focus = SOV_kryuchkov_resignation_health }
-		relative_position_id = SOV_kryuchkov_resignation_health
+		prerequisite = { focus = SOV_resignation_health }
+		relative_position_id = SOV_resignation_health
 		x = 3
 		y = 1
 		cost = 5
@@ -110,14 +119,14 @@ focus_tree = {
 			}
 			if = {
 				limit = { country_exists = PMR }
-                annex_country = {
-                    target = PMR
-                    transfer_troops = no
-                }
-                add_named_threat = {
-                    threat = 5
-                    name = SOV_kryuchkov_finish_what_started
-                }
+				annex_country = {
+					target = PMR
+					transfer_troops = no
+				}
+				add_named_threat = {
+					threat = 5
+					name = SOV_finish_what_started
+				}
 			}
 
 			army_experience = 15
@@ -125,10 +134,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_kryuchkov_march_on_tbilisi
+		id = SOV_march_on_tbilisi
 		icon = GFX_goal_generic_occupy_states_ongoing_war
-		prerequisite = { focus = SOV_kryuchkov_finish_what_started }
-		relative_position_id = SOV_kryuchkov_finish_what_started
+		prerequisite = { focus = SOV_finish_what_started }
+		relative_position_id = SOV_finish_what_started
 		x = -1
 		y = 1
 		cost = 5
@@ -142,10 +151,10 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_kryuchkov_return_armenians
+		id = SOV_return_armenians
 		icon = GFX_goal_generic_major_war
-		prerequisite = { focus = SOV_kryuchkov_finish_what_started }
-		relative_position_id = SOV_kryuchkov_finish_what_started
+		prerequisite = { focus = SOV_finish_what_started }
+		relative_position_id = SOV_finish_what_started
 		x = 1
 		y = 1
 		cost = 5
@@ -159,11 +168,11 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_kryuchkov_renewed_union_treaty
+		id = SOV_renewed_union_treaty
 		icon = GFX_focus_chi_mission_to_the_soviet_union
-		prerequisite = { focus = SOV_kryuchkov_march_on_tbilisi }
-		prerequisite = { focus = SOV_kryuchkov_return_armenians }
-		relative_position_id = SOV_kryuchkov_finish_what_started
+		prerequisite = { focus = SOV_march_on_tbilisi }
+		prerequisite = { focus = SOV_return_armenians }
+		relative_position_id = SOV_finish_what_started
 		x = 0
 		y = 2
 		cost = 5
@@ -191,44 +200,44 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_kryuchkov_new_cold_war
+		id = SOV_new_cold_war
 		icon = GFX_goal_generic_propaganda
-		prerequisite = { focus = SOV_kryuchkov_kgb_watching_you }
-		prerequisite = { focus = SOV_kryuchkov_renewed_union_treaty }
-		relative_position_id = SOV_kryuchkov_resignation_health
+		prerequisite = { focus = SOV_kgb_watching_you }
+		prerequisite = { focus = SOV_renewed_union_treaty }
+		relative_position_id = SOV_resignation_health
 		x = 0
 		y = 4
 		cost = 10
 
 		completion_reward = {
-			add_named_threat = { threat = 10 name = SOV_kryuchkov_new_cold_war }
+			add_named_threat = { threat = 10 name = SOV_new_cold_war }
 			add_war_support = 0.10
-			add_ideas = SOV_kryuchkov_cold_war_mobilization
+			add_ideas = SOV_cold_war_mobilization
 		}
 	}
 
 	focus = {
-		id = SOV_kryuchkov_restore_comecon
+		id = SOV_restore_comecon
 		icon = GFX_goal_generic_soviet_construction
-		prerequisite = { focus = SOV_kryuchkov_new_cold_war }
-		relative_position_id = SOV_kryuchkov_new_cold_war
+		prerequisite = { focus = SOV_new_cold_war }
+		relative_position_id = SOV_new_cold_war
 		x = 0
 		y = 1
 		cost = 10
 
 		completion_reward = {
-            set_rule = {
-                desc = SOV_kryuchkov_restore_comecon
-                can_create_factions = yes
-            }
-            create_faction_from_template = faction_template_WARSAW_PACT
+			set_rule = {
+				desc = SOV_restore_comecon
+				can_create_factions = yes
+			}
+			create_faction_from_template = faction_template_WARSAW_PACT
 			if = {
 				limit = { 
-                    country_exists = DDR 
-                    DDR = {
-                        has_government = communism
-                    }
-                }
+					country_exists = DDR 
+					DDR = {
+						has_government = communism
+					}
+				}
 				DDR = { country_event = { id = soviet_union.94 days = 2 } }
 			}
 			add_political_power = 50
@@ -236,17 +245,17 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_kryuchkov_new_yalta
+		id = SOV_new_yalta
 		icon = GFX_goal_generic_improve_relations
-		prerequisite = { focus = SOV_kryuchkov_restore_comecon }
-		mutually_exclusive = { focus = SOV_kryuchkov_operation_thunder }
-		relative_position_id = SOV_kryuchkov_restore_comecon
+		prerequisite = { focus = SOV_restore_comecon }
+		mutually_exclusive = { focus = SOV_operation_thunder }
+		relative_position_id = SOV_restore_comecon
 		x = -2
 		y = 1
 		cost = 10
 
 		completion_reward = {
-			add_named_threat = { threat = -10 name = SOV_kryuchkov_new_yalta }
+			add_named_threat = { threat = -10 name = SOV_new_yalta }
 			USA = {
 				add_opinion_modifier = { target = SOV modifier = large_increase }
 			}
@@ -255,23 +264,31 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SOV_kryuchkov_operation_thunder
+		id = SOV_operation_thunder
 		icon = GFX_goal_generic_attack_allies
-		prerequisite = { focus = SOV_kryuchkov_restore_comecon }
-		mutually_exclusive = { focus = SOV_kryuchkov_new_yalta }
-		relative_position_id = SOV_kryuchkov_restore_comecon
+		prerequisite = { focus = SOV_restore_comecon }
+		mutually_exclusive = { focus = SOV_new_yalta }
+		relative_position_id = SOV_restore_comecon
 		x = 2
 		y = 1
 		cost = 10
 
 		completion_reward = {
-			add_named_threat = { threat = 20 name = SOV_kryuchkov_operation_thunder }
+			add_named_threat = { threat = 20 name = SOV_operation_thunder }
 			create_wargoal = {
 				type = puppet_wargoal_focus
 				target = WGR
 			}
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = POL
+			}
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = CZE
+			}
 			add_timed_idea = {
-				idea = SOV_kryuchkov_thunder_offensive
+				idea = SOV_thunder_offensive
 				days = 180
 			}
 		}

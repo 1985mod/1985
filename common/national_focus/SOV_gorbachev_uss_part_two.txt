@@ -13,6 +13,8 @@ focus_tree = {
 	
     continuous_focus_position = { x = 1500 y = 200 }
 
+    shared_focus = SOV_ww3_stavka_reactivation
+
     focus = { 
         id = SOV_national_elections_of_the_president_of_the_uss
         icon = GFX_focus_icon_SOV_gorbachev_the_new_general_secretary
@@ -396,7 +398,9 @@ focus_tree = {
                 desc = SOV_create_uss_defense_union
                 can_create_factions = yes
             }
-            create_faction_from_template = faction_template_UNION_USS      
+            create_faction_from_template = faction_template_UNION_USS
+            set_country_flag = SOV_ssg_consolidated     
+            custom_effect_tooltip = SOV_ssg_unrest_solved_tt 
             add_research_slot = 1      
         }
     }

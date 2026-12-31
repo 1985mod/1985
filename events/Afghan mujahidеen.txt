@@ -39,6 +39,7 @@ country_event = {
 			ideology = neutrality
 			popularity = 0.1
 		}
+        clr_country_flag = usa_sphere_of_influence
     }
 }
 

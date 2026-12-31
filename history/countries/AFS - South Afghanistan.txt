@@ -1,5 +1,7 @@
 ﻿capital = 267
 
+set_country_flag = usa_sphere_of_influence
+
 oob = "AFS_1985"
 
 set_research_slots = 2
